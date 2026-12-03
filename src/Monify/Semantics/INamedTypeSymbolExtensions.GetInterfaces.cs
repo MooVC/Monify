@@ -31,8 +31,18 @@ namespace Monify.Semantics
         /// <returns>
         /// The interfaces that can be forwarded from <paramref name="value"/>.
         /// </returns>
-        public static ImmutableArray<string> GetInterfaces(this INamedTypeSymbol value, Compilation compilation, ImmutableArray<ITypeSymbol> equatables, INamedTypeSymbol subject)
+        public static ImmutableArray<string> GetInterfaces(
+            this INamedTypeSymbol value,
+            Compilation compilation,
+            ImmutableArray<ITypeSymbol> equatables,
+            INamedTypeSymbol subject)
         {
+            // Enum interface implementations are inherited from System.Enum and are not available as declared passthrough members.
+            if (value.TypeKind == TypeKind.Enum)
+            {
+                return ImmutableArray<string>.Empty;
+            }
+
             INamedTypeSymbol cloneable = compilation.GetTypeByMetadataName(CloneableTypeName);
             INamedTypeSymbol comparable = compilation.GetTypeByMetadataName(ComparableTypeName);
             INamedTypeSymbol comparableGeneric = compilation.GetTypeByMetadataName(ComparableGenericTypeName);
@@ -50,7 +60,11 @@ namespace Monify.Semantics
                 .ToImmutableArray();
         }
 
-        private static bool CanForwardForSpecialType(this INamedTypeSymbol @interface, INamedTypeSymbol value, INamedTypeSymbol comparable, INamedTypeSymbol comparableGeneric)
+        private static bool CanForwardForSpecialType(
+            this INamedTypeSymbol @interface,
+            INamedTypeSymbol value,
+            INamedTypeSymbol comparable,
+            INamedTypeSymbol comparableGeneric)
         {
             return value.SpecialType == SpecialType.None
                 || @interface.IsComparable(comparable)

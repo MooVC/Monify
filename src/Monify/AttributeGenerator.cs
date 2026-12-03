@@ -90,13 +90,16 @@ namespace Monify
 
             if (isGeneric)
             {
-                foreach (string propertyName in new[] { "DebuggerDisplay", "Passthrough" })
+                foreach (string propertyName in new[] { "DebuggerDisplay", "Passthrough", "TypeConverter" })
                 {
-                    declaration = declaration.WithProperties(property => property
-                        .Named(propertyName)
-                        .OfType(typeof(bool))
-                        .WithBehaviours(accessors => accessors.WithSet(setter => setter.WithMode(Property.Methods.Setter.Modes.Set)))
-                        .WithDefault("true;"));
+                    declaration = declaration
+                        .WithProperties(property => property
+                            .Named(propertyName)
+                            .OfType(typeof(bool))
+                            .WithBehaviours(accessors => accessors
+                                .WithSet(setter => setter
+                                    .WithMode(Property.Methods.Setter.Modes.Set)))
+                            .WithDefault(propertyName == "TypeConverter" ? "false;" : "true;"));
                 }
             }
             else
@@ -104,9 +107,14 @@ namespace Monify
                 declaration = AddProperty(declaration, "DebuggerDisplay", "_debuggerDisplay", typeof(bool), "true");
                 declaration = AddProperty(declaration, "Passthrough", "_passthrough", typeof(bool), "true");
                 declaration = AddProperty(declaration, "Type", "_type", typeof(Type), Snippet.Empty);
+                declaration = AddProperty(declaration, "TypeConverter", "_typeConverter", typeof(bool), "false");
 
-                options = options.WithTypes(types => types.WithProperties(properties => properties
-                    .WithSnippets(snippets => snippets.WithBlock(block => block.WithInline(Snippet.Options.Blocks.Styles.MultiLine)))));
+                options = options
+                    .WithTypes(types => types
+                        .WithProperties(properties => properties
+                            .WithSnippets(snippets => snippets
+                                .WithBlock(block => block
+                                    .WithInline(Snippet.Options.Blocks.Styles.MultiLine)))));
             }
 
             string source = Definition.Undefined

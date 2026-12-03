@@ -48,13 +48,25 @@ namespace Monify.Syntax
             var type = symbol as INamedTypeSymbol;
 
             if (type is null
-             || !type.HasMonify(model, out ITypeSymbol value, out bool debuggerDisplay, out bool passthrough)
+             || !type.HasMonify(
+                 model,
+                 out ITypeSymbol value,
+                 out bool debuggerDisplay,
+                 out bool passthrough,
+                 out bool typeConverter)
              || !type.IsSupported(nesting))
             {
                 return default;
             }
 
-            return type.ToSubject(compilation, model, ImmutableArray.ToImmutableArray(nesting), value, debuggerDisplay: debuggerDisplay, passthrough: passthrough);
+            return type.ToSubject(
+                compilation,
+                model,
+                ImmutableArray.ToImmutableArray(nesting),
+                value,
+                debuggerDisplay: debuggerDisplay,
+                passthrough: passthrough,
+                typeConverter: typeConverter);
         }
     }
 }

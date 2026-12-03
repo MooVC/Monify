@@ -104,6 +104,11 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>GenerateJsonConverterWhenSerializationVisited.Resources.resx</DependentUpon>
     </Compile>
+    <Compile Update="Visitors\GenerateTypeConverterWhenTypeConversionVisited.Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>GenerateTypeConverterWhenTypeConversionVisited.Resources.resx</DependentUpon>
+    </Compile>
     <Compile Update="Syntax\PassthroughMemberSyntax.Resources.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -189,6 +194,10 @@
     <EmbeddedResource Update="Visitors\GenerateJsonConverterWhenSerializationVisited.Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>GenerateJsonConverterWhenSerializationVisited.Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Visitors\GenerateTypeConverterWhenTypeConversionVisited.Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>GenerateTypeConverterWhenTypeConversionVisited.Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Update="Syntax\PassthroughMemberSyntax.Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

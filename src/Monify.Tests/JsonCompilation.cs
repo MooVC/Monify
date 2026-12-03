@@ -15,7 +15,9 @@ internal static class JsonCompilation
     public static CSharpCompilation Create(params string[] declarations)
     {
         return CSharpCompilation.Create(
-            "MonifyJsonSerialization",
+            "MonifyRuntime" + Guid
+                .NewGuid()
+                .ToString("N"),
             declarations.Select(declaration => CSharpSyntaxTree.ParseText(declaration, _options)),
             _references,
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));

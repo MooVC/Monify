@@ -183,6 +183,12 @@ namespace Monify.Model
         public Serialization Serialization { get; set; } = new Serialization();
 
         /// <summary>
+        /// Gets or sets the component model conversion metadata associated with the subject.
+        /// </summary>
+        [Traverse(Scope = TraverseScope.Property)]
+        public TypeConversion TypeConversion { get; set; } = new TypeConversion();
+
+        /// <summary>
         /// Gets the qualified name of the value that is encapsulated by the subject.
         /// </summary>
         /// <value>

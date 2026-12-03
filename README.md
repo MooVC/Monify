@@ -61,6 +61,7 @@ When applied, Monify generates the boilerplate needed for a lightweight value ob
 - Overrides of `Equals(object)`, `GetHashCode()`, and `ToString()`.
 - A debugger display that shows the wrapper type name and encapsulated value.
 - A nested `Converter` and a `JsonConverter` attribute for `System.Text.Json` serialization when the library is available.
+- An optional nested `ComponentTypeConverter` and a `TypeConverter` attribute for supported scalar values when `TypeConverter = true` and `System.ComponentModel` conversion APIs are available.
 - Supported public and internal interfaces, methods, and properties from the encapsulated type.
 
 Debugger display generation is enabled by default. Set `DebuggerDisplay = false` to disable it for a type:
@@ -114,6 +115,35 @@ Age restored = JsonSerializer.Deserialize<Age>(json);
 ```
 
 The converter forwards serializer options to the encapsulated value. If your type already has a `JsonConverter` attribute, Monify preserves it and does not generate a converter. Generic wrappers and wrappers nested inside generic types use a generated converter factory that creates their nested `Converter`.
+
+### Configuration and component conversion
+
+Component converter generation is disabled by default. Enable it for individual wrappers with `TypeConverter = true` to let frameworks such as the .NET configuration binder create them from text:
+
+```csharp
+using System.ComponentModel;
+using Monify;
+
+[Monify<int>(TypeConverter = true)]
+public partial struct ConfiguredAge { }
+```
+
+The converter is then available through `TypeDescriptor`:
+
+```csharp
+TypeConverter converter = TypeDescriptor.GetConverter(typeof(ConfiguredAge));
+ConfiguredAge age = (ConfiguredAge)converter.ConvertFromInvariantString("42");
+```
+
+For language versions earlier than C# 11, use `[Monify(Type = typeof(int), TypeConverter = true)]`. Omitting the option or setting it to `false` leaves component conversion unchanged.
+
+Supported values are strings, primitive numeric types, `decimal`, `bool`, `char`, `Guid`, `DateTime`, `DateTimeOffset`, `TimeSpan`, and enums. Nullable scalar values and nested Monify wrappers ending in a supported scalar are supported; only the outer wrapper needs to enable the option. `DateOnly` and `TimeOnly` are supported on frameworks providing those types. Collections, other complex values, and chains containing a nullable Monify wrapper are excluded.
+
+Conversions are limited to text and the underlying values in the wrapper chain. Each wrapper's conversion operators are used, so custom normalization and validation remain effective. Numeric conversions preserve the supplied culture. Temporal text uses invariant round-trip formats: `O` for date/time values and `c` for `TimeSpan`, preserving fractional precision, `DateTime.Kind`, and offsets. Designer `InstanceDescriptor` conversions are not supported.
+
+If the wrapper, its base class, or a public interface already declares a `TypeConverter` attribute, Monify preserves that converter. Generic wrappers and wrappers nested inside generic types use a generated adapter so `TypeDescriptor` can resolve the converter for the closed wrapper type. These adapters use reflection; validate trimming and Native AOT deployments separately or supply a custom converter.
+
+Enabling component conversion also affects other consumers of `TypeDescriptor`. For example, Newtonsoft.Json can serialize the wrapper as a JSON string, and ASP.NET Core can bind it as a simple value. Enable the option only where those behaviors are intended.
 
 ### Why engineers building monads care
 

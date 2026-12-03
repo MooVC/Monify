@@ -36,6 +36,9 @@ namespace Monify.Semantics
         /// <param name="debuggerDisplay">
         /// A value indicating whether the debugger display should be generated.
         /// </param>
+        /// <param name="typeConverter">
+        /// A value indicating whether a component model converter should be generated.
+        /// </param>
         /// <returns>
         /// An instance of <see cref="Subject"/> containing the required semantics.
         /// </returns>
@@ -49,7 +52,8 @@ namespace Monify.Semantics
             ImmutableArray<Nesting> nesting,
             ITypeSymbol value,
             bool debuggerDisplay = true,
-            bool passthrough = true)
+            bool passthrough = true,
+            bool typeConverter = false)
         {
             string @namespace = subject.ContainingNamespace.IsGlobalNamespace
                ? string.Empty
@@ -85,7 +89,8 @@ namespace Monify.Semantics
                 .WithNesting(nesting.ToArray())
                 .WithQualification(qualification)
                 .WithQualifiedName(subject.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat))
-                .WithSerialization(subject.ToSerialization(compilation));
+                .WithSerialization(subject.ToSerialization(compilation))
+                .WithTypeConversion(subject.ToTypeConversion(compilation, value, typeConverter));
         }
 
         private static void RemoveDuplicateOperators(ImmutableArray<Encapsulated> encapsulated, string qualification)
@@ -101,6 +106,7 @@ namespace Monify.Semantics
                         binary.IsLeftSubject ? qualification : binary.Left,
                         binary.IsRightSubject ? qualification : binary.Right)))
                     .ToImmutableArray();
+
                 value.UnaryOperators = value.UnaryOperators
                     .Where(unary => unarySignatures.Add(unary.Operator))
                     .ToImmutableArray();

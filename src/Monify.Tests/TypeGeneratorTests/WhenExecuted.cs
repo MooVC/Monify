@@ -1,5 +1,6 @@
 ﻿namespace Monify.TypeGeneratorTests;
 
+using System.Collections.Immutable;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Testing;
@@ -31,9 +32,12 @@ public sealed partial class WhenExecuted
         Attributes.IsExpectedIn(test.TestState, language);
         Internal.HashCode.IsExpectedIn(test.TestState);
         Internal.SequenceEqualityComparer.IsExpectedIn(test.TestState);
-        var references = await assembly.ResolveAsync(LanguageNames.CSharp, CancellationToken.None);
-        bool supportsJsonSerialization = references.OfType<PortableExecutableReference>()
+        ImmutableArray<MetadataReference> references = await assembly.ResolveAsync(LanguageNames.CSharp, CancellationToken.None);
+
+        bool supportsJsonSerialization = references
+            .OfType<PortableExecutableReference>()
             .Any(reference => Path.GetFileName(reference.FilePath) == "System.Text.Json.dll");
+
         expectations.IsDeclaredIn(test.TestState, supportsJsonSerialization);
 
         // Act

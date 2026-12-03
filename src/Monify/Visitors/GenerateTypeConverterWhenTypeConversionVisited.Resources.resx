@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AdapterCanConvertFromBody" xml:space="preserve"><value>return _converter.CanConvertFrom(context, sourceType);</value></data>
+  <data name="AdapterCanConvertToBody" xml:space="preserve"><value>return _converter.CanConvertTo(context, destinationType);</value></data>
+  <data name="AdapterConstructorBody" xml:space="preserve"><value>global::System.Type converter = type.GetNestedType(
+    "{0}",
+    global::System.Reflection.BindingFlags.Public | global::System.Reflection.BindingFlags.NonPublic);
+
+converter = converter.MakeGenericType(type.GetGenericArguments());
+
+_converter = (global::System.ComponentModel.TypeConverter)global::System.Activator.CreateInstance(converter);</value></data>
+  <data name="AdapterConvertFromBody" xml:space="preserve"><value>return _converter.ConvertFrom(context, culture, value);</value></data>
+  <data name="AdapterConvertToBody" xml:space="preserve"><value>return _converter.ConvertTo(context, culture, value, destinationType);</value></data>
+  <data name="CapabilityConditionSource" xml:space="preserve"><value>{0} == typeof({1})</value></data>
+  <data name="CastSource" xml:space="preserve"><value>({0}){1}</value></data>
+  <data name="ConvertFromNullBody" xml:space="preserve"><value>if (value == null
+    &amp;&amp; (!typeof({0}).IsValueType || global::System.Nullable.GetUnderlyingType(typeof({0})) != null))
+{{
+    return {1};
+}}</value></data>
+  <data name="ConvertFromStringBody" xml:space="preserve"><value>if (value is string)
+{{
+{0}
+}}</value></data>
+  <data name="ConvertFromValueBody" xml:space="preserve"><value>if (typeof({0}).IsInstanceOfType(value))
+{{
+    return {1};
+}}</value></data>
+  <data name="ConvertToBody" xml:space="preserve"><value>if (destinationType == null)
+{{
+    throw new global::System.ArgumentNullException("destinationType");
+}}
+
+if (value == null &amp;&amp; destinationType == typeof(string))
+{{
+    return string.Empty;
+}}
+
+if (value is {0})
+{{
+    {0} subject = ({0})value;
+
+{1}    if (destinationType == typeof(string))
+    {{
+{2}
+    }}
+}}
+
+throw GetConvertToException(value, destinationType);</value></data>
+  <data name="ConvertToValueBody" xml:space="preserve"><value>if (destinationType == typeof({0}))
+{{
+    return {1};
+}}</value></data>
+  <data name="DateTimeParseStylesSource" xml:space="preserve"><value>,
+    global::System.Globalization.DateTimeStyles.RoundtripKind</value></data>
+  <data name="NullableFormatBody" xml:space="preserve"><value>if (!scalar.HasValue)
+{
+    return string.Empty;
+}</value></data>
+  <data name="NullableParseBody" xml:space="preserve"><value>if (text.Length == 0)
+{{
+    return {0};
+}}</value></data>
+  <data name="NullableScalarCapabilityConditionSource" xml:space="preserve"><value>{0} == global::System.Nullable.GetUnderlyingType(typeof({1}))</value></data>
+  <data name="ReturnSource" xml:space="preserve"><value>return {0};</value></data>
+  <data name="ScalarDeclarationSource" xml:space="preserve"><value>{0} scalar = {1};</value></data>
+  <data name="ScalarDefaultSource" xml:space="preserve"><value>default({0})</value></data>
+  <data name="ScalarFormatBody" xml:space="preserve"><value>{0} scalar = {1};
+
+return _valueConverter.ConvertTo(context, culture, scalar, typeof(string));</value></data>
+  <data name="ScalarParseSource" xml:space="preserve"><value>_valueConverter.ConvertFrom(context, culture, value)</value></data>
+  <data name="StringFormatBody" xml:space="preserve"><value>return {0} ?? string.Empty;</value></data>
+  <data name="TemporalFormatSource" xml:space="preserve"><value>{0}.ToString("{1}", global::System.Globalization.CultureInfo.InvariantCulture)</value></data>
+  <data name="TemporalParseSource" xml:space="preserve"><value>global::System.{0}.Parse(
+    text,
+    global::System.Globalization.CultureInfo.InvariantCulture{1})</value></data>
+  <data name="TextDeclarationSource" xml:space="preserve"><value>string text = (string)value;</value></data>
+  <data name="ThrowConvertFromSource" xml:space="preserve"><value>throw GetConvertFromException(value);</value></data>
+  <data name="ValueConverterSource" xml:space="preserve"><value>global::System.ComponentModel.TypeDescriptor
+    .GetConverter(typeof({0}))</value></data>
+</root>

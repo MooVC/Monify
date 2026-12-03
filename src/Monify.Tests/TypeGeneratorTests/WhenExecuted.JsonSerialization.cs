@@ -1,10 +1,13 @@
 namespace Monify.TypeGeneratorTests;
 
+using System.Collections.Immutable;
 using System.Reflection;
+using System.Runtime.Loader;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.Emit;
 using Monify.Semantics;
 
 public sealed partial class WhenExecuted
@@ -29,17 +32,33 @@ public sealed partial class WhenExecuted
             """;
 
         // Act
-        var (assembly, result) = Generate(code);
-        var type = assembly.GetType("Sample").ShouldNotBeNull();
-        var instance = Activator.CreateInstance(type, SampleValue).ShouldNotBeNull();
+        (Assembly assembly, GeneratorDriverRunResult result) = Generate(code);
+
+        Type type = assembly
+            .GetType("Sample")
+            .ShouldNotBeNull();
+
+        object instance = Activator
+            .CreateInstance(type, SampleValue)
+            .ShouldNotBeNull();
+
         string json = JsonSerializer.Serialize(instance, type);
-        var restored = JsonSerializer.Deserialize(json, type).ShouldNotBeNull();
+
+        object restored = JsonSerializer
+            .Deserialize(json, type)
+            .ShouldNotBeNull();
 
         // Assert
-        result.Results.SelectMany(generator => generator.GeneratedSources)
+        result.Results
+            .SelectMany(generator => generator.GeneratedSources)
             .ShouldContain(source => source.HintName == JsonConverterHint);
-        type.GetCustomAttribute<JsonConverterAttribute>().ShouldNotBeNull()
-            .ConverterType.ShouldBe(type.GetNestedType("Converter"));
+
+        type
+            .GetCustomAttribute<JsonConverterAttribute>()
+            .ShouldNotBeNull()
+            .ConverterType
+            .ShouldBe(type.GetNestedType("Converter"));
+
         json.ShouldBe(Json);
         restored.ShouldBe(instance);
     }
@@ -52,10 +71,12 @@ public sealed partial class WhenExecuted
     {
         // Arrange
         const string namespaceName = "MooVC.Syntax.CSharp";
+
         declaration = declaration.Replace(
             "public partial class Sample",
             "[Monify<int>(Passthrough = false)] public partial class Sample",
             StringComparison.Ordinal);
+
         string code = $$"""
             using Monify;
 
@@ -68,18 +89,30 @@ public sealed partial class WhenExecuted
             """;
 
         // Act
-        var (assembly, _) = Generate(code);
-        var type = assembly.GetType(namespaceName + "." + typeName).ShouldNotBeNull();
+        (Assembly assembly, GeneratorDriverRunResult _) = Generate(code);
+
+        Type type = assembly
+            .GetType(namespaceName + "." + typeName)
+            .ShouldNotBeNull();
 
         if (type.IsGenericTypeDefinition)
         {
-            var arguments = Enumerable.Repeat(typeof(int), type.GetGenericArguments().Length).ToArray();
+            Type[] arguments = Enumerable
+                .Repeat(typeof(int), type.GetGenericArguments().Length)
+                .ToArray();
+
             type = type.MakeGenericType(arguments);
         }
 
-        var instance = Activator.CreateInstance(type, SampleValue).ShouldNotBeNull();
+        object instance = Activator
+            .CreateInstance(type, SampleValue)
+            .ShouldNotBeNull();
+
         string json = JsonSerializer.Serialize(instance, type);
-        var restored = JsonSerializer.Deserialize(json, type).ShouldNotBeNull();
+
+        object restored = JsonSerializer
+            .Deserialize(json, type)
+            .ShouldNotBeNull();
 
         // Assert
         json.ShouldBe(Json);
@@ -88,28 +121,63 @@ public sealed partial class WhenExecuted
 
     [Test]
     [Arguments("Sample`1", "public partial class Sample<T> { }", "Sample_1JsonConverterFactory")]
-    [Arguments("Outer`1+Sample", "public partial class Outer<T> { public partial class Sample { } }", "Outer_1_SampleJsonConverterFactory")]
-    [Arguments("Outer`1+Sample`1", "public partial class Outer<T> { public partial class Sample<TValue> { } }", "Outer_1_Sample_1JsonConverterFactory")]
-    [Arguments("Outer`1+Sample", "public partial class Outer<T> { private partial class Sample { } }", "Outer_1_SampleJsonConverterFactory")]
+    [Arguments(
+        "Outer`1+Sample",
+        "public partial class Outer<T> { public partial class Sample { } }",
+        "Outer_1_SampleJsonConverterFactory")]
+    [Arguments(
+        "Outer`1+Sample`1",
+        "public partial class Outer<T> { public partial class Sample<TValue> { } }",
+        "Outer_1_Sample_1JsonConverterFactory")]
+    [Arguments(
+        "Outer`1+Sample",
+        "public partial class Outer<T> { private partial class Sample { } }",
+        "Outer_1_SampleJsonConverterFactory")]
     public void GivenGenericTypeThenFactoryRoundTripsValue(string typeName, string declaration, string factoryName)
     {
         // Arrange
         string code = "using Monify; " + declaration;
-        code = code.Replace("public partial class Sample", "[Monify<int>(Passthrough = false)] public partial class Sample", StringComparison.Ordinal)
-            .Replace("private partial class Sample", "[Monify<int>(Passthrough = false)] private partial class Sample", StringComparison.Ordinal);
+
+        code = code
+            .Replace(
+                "public partial class Sample",
+                "[Monify<int>(Passthrough = false)] public partial class Sample",
+                StringComparison.Ordinal)
+            .Replace(
+                "private partial class Sample",
+                "[Monify<int>(Passthrough = false)] private partial class Sample",
+                StringComparison.Ordinal);
 
         // Act
-        var (assembly, _) = Generate(code);
-        var definition = assembly.GetType(typeName).ShouldNotBeNull();
-        var arguments = Enumerable.Repeat(typeof(int), definition.GetGenericArguments().Length).ToArray();
-        var type = definition.MakeGenericType(arguments);
-        var instance = Activator.CreateInstance(type, SampleValue).ShouldNotBeNull();
+        (Assembly assembly, GeneratorDriverRunResult _) = Generate(code);
+
+        Type definition = assembly
+            .GetType(typeName)
+            .ShouldNotBeNull();
+
+        Type[] arguments = Enumerable
+            .Repeat(typeof(int), definition.GetGenericArguments().Length)
+            .ToArray();
+
+        Type type = definition.MakeGenericType(arguments);
+
+        object instance = Activator
+            .CreateInstance(type, SampleValue)
+            .ShouldNotBeNull();
+
         string json = JsonSerializer.Serialize(instance, type);
-        var restored = JsonSerializer.Deserialize(json, type).ShouldNotBeNull();
+
+        object restored = JsonSerializer
+            .Deserialize(json, type)
+            .ShouldNotBeNull();
 
         // Assert
-        type.GetCustomAttribute<JsonConverterAttribute>().ShouldNotBeNull()
-            .ConverterType.ShouldBe(assembly.GetType(factoryName));
+        type
+            .GetCustomAttribute<JsonConverterAttribute>()
+            .ShouldNotBeNull()
+            .ConverterType
+            .ShouldBe(assembly.GetType(factoryName));
+
         json.ShouldBe(Json);
         restored.ShouldBe(instance);
     }
@@ -119,6 +187,7 @@ public sealed partial class WhenExecuted
     {
         // Arrange
         const string customJson = "\"custom\"";
+
         const string code = """
             using System;
             using System.Text.Json;
@@ -135,22 +204,53 @@ public sealed partial class WhenExecuted
                 public override void Write(Utf8JsonWriter writer, Sample value, JsonSerializerOptions options) => writer.WriteStringValue("custom");
             }
             """;
-        var compilation = JsonCompilation.Create(code);
-        var symbol = compilation.GetTypeByMetadataName("Sample").ShouldNotBeNull();
-        var subject = symbol.ToSubject(compilation, compilation.GetSemanticModel(compilation.SyntaxTrees.Single()), [], compilation.GetSpecialType(SpecialType.System_Int32));
+
+        CSharpCompilation compilation = JsonCompilation.Create(code);
+
+        INamedTypeSymbol symbol = compilation
+            .GetTypeByMetadataName("Sample")
+            .ShouldNotBeNull();
+
+        var subject = symbol.ToSubject(
+            compilation,
+            compilation.GetSemanticModel(
+                compilation.SyntaxTrees
+                    .Single()),
+            [],
+            compilation.GetSpecialType(SpecialType.System_Int32));
 
         // Act
-        var (assembly, result) = Generate(code);
-        var type = assembly.GetType("Sample").ShouldNotBeNull();
-        var instance = Activator.CreateInstance(type, SampleValue).ShouldNotBeNull();
+        (Assembly assembly, GeneratorDriverRunResult result) = Generate(code);
+
+        Type type = assembly
+            .GetType("Sample")
+            .ShouldNotBeNull();
+
+        object instance = Activator
+            .CreateInstance(type, SampleValue)
+            .ShouldNotBeNull();
+
         string json = JsonSerializer.Serialize(instance, type);
-        var restored = JsonSerializer.Deserialize(json, type).ShouldNotBeNull();
+
+        object restored = JsonSerializer
+            .Deserialize(json, type)
+            .ShouldNotBeNull();
 
         // Assert
-        subject.ShouldNotBeNull().Serialization.HasJsonConverter.ShouldBeTrue();
-        result.Results.SelectMany(generator => generator.GeneratedSources)
+        subject
+            .ShouldNotBeNull()
+            .Serialization
+            .HasJsonConverter
+            .ShouldBeTrue();
+
+        result.Results
+            .SelectMany(generator => generator.GeneratedSources)
             .ShouldNotContain(source => source.HintName.Contains("JsonConverter", StringComparison.Ordinal));
-        type.GetNestedType("Converter").ShouldBeNull();
+
+        type
+            .GetNestedType("Converter")
+            .ShouldBeNull();
+
         json.ShouldBe(customJson);
         restored.ShouldBe(instance);
     }
@@ -170,9 +270,16 @@ public sealed partial class WhenExecuted
             """;
 
         // Act
-        var (assembly, _) = Generate(code);
-        var type = assembly.GetType("Sample").ShouldNotBeNull();
-        var restored = JsonSerializer.Deserialize(json, type).ShouldNotBeNull();
+        (Assembly assembly, GeneratorDriverRunResult _) = Generate(code);
+
+        Type type = assembly
+            .GetType("Sample")
+            .ShouldNotBeNull();
+
+        object restored = JsonSerializer
+            .Deserialize(json, type)
+            .ShouldNotBeNull();
+
         string actual = JsonSerializer.Serialize(restored, type);
 
         // Assert
@@ -184,30 +291,43 @@ public sealed partial class WhenExecuted
     {
         // Arrange
         const string expectedJson = "\"42\"";
+
         const string code = """
             using Monify;
             [Monify<int>(Passthrough = false)]
             public partial struct Sample { }
             """;
+
         var options = new JsonSerializerOptions
         {
             NumberHandling = JsonNumberHandling.AllowReadingFromString | JsonNumberHandling.WriteAsString,
         };
 
         // Act
-        var (assembly, _) = Generate(code);
-        var type = assembly.GetType("Sample").ShouldNotBeNull();
-        var restored = JsonSerializer.Deserialize(expectedJson, type, options).ShouldNotBeNull();
+        (Assembly assembly, GeneratorDriverRunResult _) = Generate(code);
+
+        Type type = assembly
+            .GetType("Sample")
+            .ShouldNotBeNull();
+
+        object restored = JsonSerializer
+            .Deserialize(expectedJson, type, options)
+            .ShouldNotBeNull();
+
         string actual = JsonSerializer.Serialize(restored, type, options);
 
         // Assert
         actual.ShouldBe(expectedJson);
-        restored.ToString().ShouldBe(Json);
+
+        restored
+            .ToString()
+            .ShouldBe(Json);
     }
 
     private static (Assembly Assembly, GeneratorDriverRunResult Result) Generate(string code)
     {
-        var compilation = JsonCompilation.Create(code);
+        CSharpCompilation compilation = JsonCompilation.Create(code);
+
         ISourceGenerator[] generators =
         [
             new AttributeGenerator().AsSourceGenerator(),
@@ -215,16 +335,29 @@ public sealed partial class WhenExecuted
             new SequenceEqualityComparerGenerator().AsSourceGenerator(),
             new TypeGenerator().AsSourceGenerator(),
         ];
-        var options = (CSharpParseOptions)compilation.SyntaxTrees.Single().Options;
+
+        var options = (CSharpParseOptions)compilation.SyntaxTrees
+            .Single()
+            .Options;
+
         GeneratorDriver driver = CSharpGeneratorDriver.Create(generators, parseOptions: options);
-        driver = driver.RunGeneratorsAndUpdateCompilation(compilation, out var output, out var diagnostics);
+        driver = driver.RunGeneratorsAndUpdateCompilation(compilation, out Compilation output, out ImmutableArray<Diagnostic> diagnostics);
         diagnostics.ShouldBeEmpty();
 
         using var stream = new MemoryStream();
-        var emitted = output.Emit(stream);
-        emitted.Diagnostics.Where(diagnostic => diagnostic.Severity == DiagnosticSeverity.Error).ShouldBeEmpty();
+        EmitResult emitted = output.Emit(stream);
+
+        emitted.Diagnostics
+            .Where(diagnostic => diagnostic.Severity == DiagnosticSeverity.Error)
+            .ShouldBeEmpty();
+
         emitted.Success.ShouldBeTrue();
 
-        return (Assembly.Load(stream.ToArray()), driver.GetRunResult());
+        stream.Position = 0;
+
+        return (
+            AssemblyLoadContext.Default
+                .LoadFromStream(stream),
+            driver.GetRunResult());
     }
 }

@@ -16,6 +16,7 @@ namespace Monify.Semantics
         private const int ExpectedGenericArgumentCountForMonifyAttribute = 1;
         private const int OffsetForEncapsulatedTypeOnMonifyAttribute = 0;
         private const string PassthroughArgumentName = "Passthrough";
+        private const string TypeConverterArgumentName = "TypeConverter";
 
         /// <summary>
         /// Determines whether or not the <paramref name="subject"/> provided is annotated with the Monify attribute.
@@ -81,7 +82,33 @@ namespace Monify.Semantics
         /// <returns>
         /// <see langword="true"/> if the Monify attribute is present on the <paramref name="subject"/>, otherwise <see langword="false"/>.
         /// </returns>
-        public static bool HasMonify(this INamedTypeSymbol subject, SemanticModel model, out ITypeSymbol value, out bool debuggerDisplay, out bool passthrough)
+        public static bool HasMonify(
+            this INamedTypeSymbol subject,
+            SemanticModel model,
+            out ITypeSymbol value,
+            out bool debuggerDisplay,
+            out bool passthrough)
+        {
+            return subject.HasMonify(model, out value, out debuggerDisplay, out passthrough, out _);
+        }
+
+        /// <summary>
+        /// Determines whether the subject has a Monify attribute and identifies its generation options.
+        /// </summary>
+        /// <param name="subject">The symbol to inspect.</param>
+        /// <param name="model">The semantic model used to resolve attribute arguments.</param>
+        /// <param name="value">The type encapsulated by the subject.</param>
+        /// <param name="debuggerDisplay">Whether a debugger display should be generated.</param>
+        /// <param name="passthrough">Whether passthrough members should be generated.</param>
+        /// <param name="typeConverter">Whether a component model converter should be generated.</param>
+        /// <returns>Whether the subject is annotated with the Monify attribute.</returns>
+        public static bool HasMonify(
+            this INamedTypeSymbol subject,
+            SemanticModel model,
+            out ITypeSymbol value,
+            out bool debuggerDisplay,
+            out bool passthrough,
+            out bool typeConverter)
         {
             AttributeData data = subject
                 .GetAttributes()
@@ -91,14 +118,16 @@ namespace Monify.Semantics
 
             if (data is object)
             {
-                debuggerDisplay = GetBoolean(data, DebuggerDisplayArgumentName);
-                passthrough = GetBoolean(data, PassthroughArgumentName);
+                debuggerDisplay = GetBoolean(data, DebuggerDisplayArgumentName, model);
+                passthrough = GetBoolean(data, PassthroughArgumentName, model);
+                typeConverter = GetBoolean(data, TypeConverterArgumentName, model, defaultValue: false);
 
                 return GetEncapsulatedValueType(data.AttributeClass, data, model, out value);
             }
 
             debuggerDisplay = true;
             passthrough = true;
+            typeConverter = false;
             value = subject;
 
             return false;
@@ -167,7 +196,7 @@ namespace Monify.Semantics
             return true;
         }
 
-        private static bool GetBoolean(AttributeData attribute, string name)
+        private static bool GetBoolean(AttributeData attribute, string name, SemanticModel model, bool defaultValue = true)
         {
             foreach (KeyValuePair<string, TypedConstant> argument in attribute.NamedArguments)
             {
@@ -179,7 +208,26 @@ namespace Monify.Semantics
                 }
             }
 
-            return true;
+            var syntax = attribute.ApplicationSyntaxReference?.GetSyntax() as AttributeSyntax;
+
+            AttributeArgumentSyntax expression = syntax?.ArgumentList?.Arguments
+                .FirstOrDefault(argument => argument.NameEquals?.Name.Identifier.Text == name);
+
+            if (expression is object)
+            {
+                SemanticModel expressionModel = expression.SyntaxTree == model.SyntaxTree
+                    ? model
+                    : model.Compilation.GetSemanticModel(expression.SyntaxTree);
+
+                Optional<object> constant = expressionModel.GetConstantValue(expression.Expression);
+
+                if (constant.HasValue && constant.Value is bool value)
+                {
+                    return value;
+                }
+            }
+
+            return defaultValue;
         }
     }
 }

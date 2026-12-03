@@ -4,6 +4,17 @@ All notable changes to Monify will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+# [1.9.0] - 2026-12-03
+
+## Added
+
+- Add opt-in component type converters for supported scalar wrappers with `TypeConverter = true`, enabling configuration binding from text while preserving custom converters, conversion operators, and existing default behavior.
+
+## Fixed
+
+- Honor boolean attribute options when Monify's attribute is generated in the same compilation.
+- Avoid forwarding unsupported inherited interfaces from enum values.
+
 # [1.8.1] - 2026-11-24
 
 ## Fixed

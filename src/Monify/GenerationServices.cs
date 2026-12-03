@@ -42,6 +42,7 @@ namespace Monify
                 new GenerateGetHashCodeOverrideWhenSubjectVisited(),
                 new GenerateInequalityOperatorsWhenSubjectVisited(),
                 new GenerateToStringOverrideWhenSubjectVisited());
+
             Register<EncapsulatedNode>(
                 visitors,
                 new GenerateConstructorsWhenEncapsulatedVisited(),
@@ -58,6 +59,7 @@ namespace Monify
             Register<MethodNode>(visitors, new GeneratePassthroughMethodWhenPassthroughMethodVisited());
             Register<PropertyNode>(visitors, new GeneratePassthroughPropertyWhenPassthroughPropertyVisited());
             Register<Subject.Graph.Serialization>(visitors, new GenerateJsonConverterWhenSerializationVisited());
+            Register<Subject.Graph.TypeConversion>(visitors, new GenerateTypeConverterWhenTypeConversionVisited());
             Register<UnaryOperatorNode>(visitors, new GenerateUnaryOperatorWhenUnaryOperatorVisited());
 
             return visitors;
