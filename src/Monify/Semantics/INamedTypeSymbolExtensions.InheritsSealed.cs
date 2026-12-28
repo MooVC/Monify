@@ -1,7 +1,10 @@
 namespace Monify.Semantics
 {
     using System;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Monify.Semantics.INamedTypeSymbolExtensions_InheritsSealed_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -31,6 +34,9 @@ namespace Monify.Semantics
         /// </remarks>
         public static bool InheritsSealed(this INamedTypeSymbol subject, string name, SpecialType @return, Predicate<IMethodSymbol> predicate = default)
         {
+            _ = subject.MustNotBeNull(message: InheritsSealedSubjectRequired);
+            _ = name.MustNotBeNullOrWhiteSpace(message: InheritsSealedNameRequired);
+
             if (predicate is null)
             {
                 predicate = method => method.Parameters.Length == DefaultParameterCountOnMethodOverrides;

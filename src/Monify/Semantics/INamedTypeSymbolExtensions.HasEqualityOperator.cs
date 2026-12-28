@@ -1,6 +1,9 @@
 namespace Monify.Semantics
 {
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Monify.Semantics.INamedTypeSymbolExtensions_HasEqualityOperator_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -23,6 +26,8 @@ namespace Monify.Semantics
         /// </returns>
         public static bool HasEqualityOperator(this INamedTypeSymbol subject, ITypeSymbol type = default)
         {
+            _ = subject.MustNotBeNull(message: HasEqualityOperatorSubjectRequired);
+
             return subject.HasOperator(EqualityOperatorName, type: type);
         }
     }

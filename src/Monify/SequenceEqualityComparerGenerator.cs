@@ -1,6 +1,7 @@
 namespace Monify
 {
     using System.Collections;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using MooVC.Syntax;
     using MooVC.Syntax.CSharp;
@@ -22,6 +23,8 @@ namespace Monify
         /// <inheritdoc/>
         public void Initialize(IncrementalGeneratorInitializationContext context)
         {
+            _ = context.MustNotBeDefault(message: InitializeContextRequired);
+
             context.RegisterPostInitializationOutput(productionContext => productionContext.AddSource("Monify.Internal.SequenceEqualityComparer.g.cs", Content));
         }
 

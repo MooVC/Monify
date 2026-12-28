@@ -68,5 +68,15 @@ namespace Monify.Visitors {
                 return ResourceManager.GetString("EqualsSource", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A graph node is required to generate the Equals override.
+        /// </summary>
+        internal static string ObserveInstanceRequired {
+            get {
+                return ResourceManager.GetString("ObserveInstanceRequired", resourceCulture);
+            }
+        }
+
     }
 }

@@ -1,6 +1,9 @@
 namespace Monify.Semantics
 {
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Monify.Semantics.ISymbolExtensions_IsMonify_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="ISymbol"/>.
@@ -18,6 +21,8 @@ namespace Monify.Semantics
         /// </returns>
         public static bool IsMonify(this ISymbol subject)
         {
+            _ = subject.MustNotBeNull(message: IsMonifySubjectRequired);
+
             return subject.IsAttribute(AttributeGenerator.Name);
         }
     }

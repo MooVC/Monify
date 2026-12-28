@@ -7,6 +7,16 @@ using PropertyNode = Monify.Model.Subject.Graph.EncapsulatedValues.Encapsulated.
 public sealed class WhenObserveIsCalled
 {
     [Test]
+    public void GivenNullInstanceThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => new GeneratePassthroughPropertyWhenPassthroughPropertyVisited().Observe(null!);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "instance", GeneratePassthroughPropertyWhenPassthroughPropertyVisited_Resources.ObserveInstanceRequired);
+    }
+
+    [Test]
     public void GivenPropertiesThenSourcesAreGenerated()
     {
         // Arrange

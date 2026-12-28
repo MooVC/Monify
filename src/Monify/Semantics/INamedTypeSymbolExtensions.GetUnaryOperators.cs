@@ -3,8 +3,11 @@ namespace Monify.Semantics
     using System.Collections.Generic;
     using System.Collections.Immutable;
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Monify.Model;
+
+    using static Monify.Semantics.INamedTypeSymbolExtensions_GetUnaryOperators_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -37,6 +40,10 @@ namespace Monify.Semantics
             Compilation compilation,
             INamedTypeSymbol subject)
         {
+            _ = encapsulated.MustNotBeNull(message: GetUnaryOperatorsEncapsulatedRequired);
+            _ = compilation.MustNotBeNull(message: GetUnaryOperatorsCompilationRequired);
+            _ = subject.MustNotBeNull(message: GetUnaryOperatorsSubjectRequired);
+
             ImmutableArray<UnaryOperator>.Builder unaryOperators = ImmutableArray.CreateBuilder<UnaryOperator>();
 
             AddBuiltInUnaryOperators(unaryOperators, compilation, encapsulated, subject);

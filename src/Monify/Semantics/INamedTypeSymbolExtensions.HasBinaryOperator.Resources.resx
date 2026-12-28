@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="HasBinaryOperatorLeftRequired" xml:space="preserve">
+    <value>The type of the left operand is required.</value>
+  </data>
+  <data name="HasBinaryOperatorNameRequired" xml:space="preserve">
+    <value>An operator name is required.</value>
+  </data>
+  <data name="HasBinaryOperatorRightRequired" xml:space="preserve">
+    <value>The type of the right operand is required.</value>
+  </data>
+  <data name="HasBinaryOperatorSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check for a binary operator.</value>
+  </data>
+</root>

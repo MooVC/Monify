@@ -7,6 +7,16 @@ using ConversionsNode = Monify.Model.Subject.Graph.EncapsulatedValues.Encapsulat
 public sealed class WhenObserveIsCalled
 {
     [Test]
+    public void GivenNullInstanceThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => new GenerateConversionOperatorWhenConversionVisited().Observe(null!);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "instance", GenerateConversionOperatorWhenConversionVisited_Resources.ObserveInstanceRequired);
+    }
+
+    [Test]
     [Arguments(0, "Conversions.01")]
     [Arguments(1, "Conversions.Passthrough.Level01.01")]
     public void GivenExplicitConversionToSubjectThenSourceIsGenerated(int index, string hint)

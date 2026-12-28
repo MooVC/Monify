@@ -1,6 +1,9 @@
 namespace Monify.Semantics
 {
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Monify.Semantics.ISymbolExtensions_IsAttribute_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="ISymbol"/>.
@@ -29,6 +32,9 @@ namespace Monify.Semantics
         /// </returns>
         public static bool IsAttribute(this ISymbol subject, string name)
         {
+            _ = subject.MustNotBeNull(message: IsAttributeSubjectRequired);
+            _ = name.MustNotBeNullOrWhiteSpace(message: IsAttributeNameRequired);
+
             string qualifiedName = $"{name}Attribute";
             string fullyQualifiedName = $"Monify.{qualifiedName}";
             string globalQualifiedName = $"global::{fullyQualifiedName}";
@@ -45,8 +51,7 @@ namespace Monify.Semantics
                 return displayName == qualifiedName || displayName == fullyQualifiedName || displayName == globalQualifiedName;
             }
 
-            return subject is object
-                && (IsQualified() || IsGlobal() || subject.Name == name);
+            return IsQualified() || IsGlobal() || subject.Name == name;
         }
     }
 }

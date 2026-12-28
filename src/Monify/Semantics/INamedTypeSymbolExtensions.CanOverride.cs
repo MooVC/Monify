@@ -1,7 +1,10 @@
 namespace Monify.Semantics
 {
     using System;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Monify.Semantics.INamedTypeSymbolExtensions_CanOverride_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -33,6 +36,9 @@ namespace Monify.Semantics
         /// </remarks>
         public static bool CanOverride(this INamedTypeSymbol subject, string name, SpecialType @return, Predicate<IMethodSymbol> predicate = default)
         {
+            _ = subject.MustNotBeNull(message: CanOverrideSubjectRequired);
+            _ = name.MustNotBeNullOrWhiteSpace(message: CanOverrideNameRequired);
+
             if (predicate is null)
             {
                 predicate = method => method.Parameters.Length == DefaultParameterCountOnMethodOverrides;

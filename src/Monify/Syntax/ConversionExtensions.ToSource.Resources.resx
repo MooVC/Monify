@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="ToSourceConversionRequired" xml:space="preserve">
+    <value>A conversion is required to generate source.</value>
+  </data>
+  <data name="ToSourceHintRequired" xml:space="preserve">
+    <value>A source file hint is required.</value>
+  </data>
+  <data name="ToSourceSubjectRequired" xml:space="preserve">
+    <value>A subject is required to render the declaration.</value>
+  </data>
+</root>

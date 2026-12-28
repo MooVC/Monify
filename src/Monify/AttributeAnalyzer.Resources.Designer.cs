@@ -167,5 +167,15 @@ namespace Monify {
                 return ResourceManager.GetString("SelfReferenceTitle", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to An analysis context is required.
+        /// </summary>
+        internal static string InitializeContextRequired {
+            get {
+                return ResourceManager.GetString("InitializeContextRequired", resourceCulture);
+            }
+        }
+
     }
 }

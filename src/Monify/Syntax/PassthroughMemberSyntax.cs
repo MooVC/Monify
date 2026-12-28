@@ -2,6 +2,7 @@ namespace Monify.Syntax
 {
     using System.Collections.Immutable;
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis.CSharp;
     using Monify.Model;
     using Monify.Visitors;
@@ -20,6 +21,9 @@ namespace Monify.Syntax
 
         public static Source Create(Subject subject, PassthroughMethod method)
         {
+            _ = subject.MustNotBeNull(message: CreateSubjectRequired);
+            _ = method.MustNotBeNull(message: CreateMethodRequired);
+
             Snippet body = ToSnippet(CreateMethodBody(subject, method));
             string hint = GetMethodHint(method);
 
@@ -42,6 +46,9 @@ namespace Monify.Syntax
 
         public static Source Create(Subject subject, PassthroughProperty property)
         {
+            _ = subject.MustNotBeNull(message: CreateSubjectRequired);
+            _ = property.MustNotBeNull(message: CreatePropertyRequired);
+
             string hint = GetPropertyHint(property);
             string target = CreatePropertyAccess(property);
             Snippet getter = ToSnippet(string.Format(ReturnMethodBodySource, target));

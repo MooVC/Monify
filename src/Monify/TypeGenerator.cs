@@ -3,6 +3,7 @@ namespace Monify
     using System;
     using System.Linq;
     using System.Threading;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.CSharp;
     using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -24,6 +25,8 @@ namespace Monify
         /// <inheritdoc/>
         public void Initialize(IncrementalGeneratorInitializationContext context)
         {
+            _ = context.MustNotBeDefault(message: InitializeContextRequired);
+
             IncrementalValuesProvider<TypeDeclarationSyntax> classes = context
                 .SyntaxProvider
                 .CreateSyntaxProvider(predicate: IsMatch, transform: Transform)

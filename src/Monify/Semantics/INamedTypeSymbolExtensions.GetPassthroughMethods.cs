@@ -3,8 +3,11 @@ namespace Monify.Semantics
     using System;
     using System.Collections.Immutable;
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Monify.Model;
+
+    using static Monify.Semantics.INamedTypeSymbolExtensions_GetPassthroughMethods_Resources;
     using LanguageVersion = Microsoft.CodeAnalysis.CSharp.LanguageVersion;
 
     /// <summary>
@@ -44,6 +47,12 @@ namespace Monify.Semantics
             LanguageVersion languageVersion,
             INamedTypeSymbol subject)
         {
+            _ = encapsulated.MustNotBeNull(message: GetPassthroughMethodsEncapsulatedRequired);
+            _ = compilation.MustNotBeNull(message: GetPassthroughMethodsCompilationRequired);
+            _ = equatables.MustNotBeDefault(message: GetPassthroughMethodsEquatablesRequired);
+            _ = interfaces.MustNotBeDefault(message: GetPassthroughMethodsInterfacesRequired);
+            _ = subject.MustNotBeNull(message: GetPassthroughMethodsSubjectRequired);
+
             INamedTypeSymbol equatable = compilation.GetTypeByMetadataName(EquatableTypeName);
 
             return encapsulated

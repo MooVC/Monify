@@ -114,5 +114,42 @@ namespace Monify.Syntax {
                 return ResourceManager.GetString("SubjectEqualitySource", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A function that supplies the equality implementation is required.
+        /// </summary>
+        internal static string CreateImplementationRequired {
+            get {
+                return ResourceManager.GetString("CreateImplementationRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A name is required for the equality member.
+        /// </summary>
+        internal static string CreateNameRequired {
+            get {
+                return ResourceManager.GetString("CreateNameRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A subject is required to generate the member.
+        /// </summary>
+        internal static string CreateSubjectRequired {
+            get {
+                return ResourceManager.GetString("CreateSubjectRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A type name is required.
+        /// </summary>
+        internal static string CreateTypeRequired {
+            get {
+                return ResourceManager.GetString("CreateTypeRequired", resourceCulture);
+            }
+        }
+
     }
 }

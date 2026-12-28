@@ -5,6 +5,16 @@ using Monify.Model;
 public sealed class WhenObserveIsCalled
 {
     [Test]
+    public void GivenNullInstanceThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => new GenerateValueFieldWhenEncapsulatedVisited().Observe(null!);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "instance", GenerateValueFieldWhenEncapsulatedVisited_Resources.ObserveInstanceRequired);
+    }
+
+    [Test]
     public void GivenSubjectWhenHasFieldThenNoSourceIsGenerated()
     {
         // Arrange

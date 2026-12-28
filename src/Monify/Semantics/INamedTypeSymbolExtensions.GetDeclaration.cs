@@ -1,6 +1,9 @@
 namespace Monify.Semantics
 {
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Monify.Semantics.INamedTypeSymbolExtensions_GetDeclaration_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -24,6 +27,8 @@ namespace Monify.Semantics
         /// </remarks>
         public static string GetDeclaration(this INamedTypeSymbol subject, bool isNesting = false)
         {
+            _ = subject.MustNotBeNull(message: GetDeclarationSubjectRequired);
+
             string prefix = subject.IdentifyPrefix(isNesting);
             string type = subject.IdentifyType();
 

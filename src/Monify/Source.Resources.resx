@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="SourceCodeRequired" xml:space="preserve">
+    <value>A source code snippet is required.</value>
+  </data>
+  <data name="SourceHintRequired" xml:space="preserve">
+    <value>A source file hint is required.</value>
+  </data>
+</root>

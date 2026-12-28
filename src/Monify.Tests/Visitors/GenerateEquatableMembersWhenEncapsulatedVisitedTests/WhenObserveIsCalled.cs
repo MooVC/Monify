@@ -5,6 +5,16 @@ using Monify.Model;
 public sealed class WhenObserveIsCalled
 {
     [Test]
+    public void GivenNullInstanceThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => new GenerateEquatableMembersWhenEncapsulatedVisited().Observe(null!);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "instance", GenerateEquatableMembersWhenEncapsulatedVisited_Resources.ObserveInstanceRequired);
+    }
+
+    [Test]
     public void GivenPassthroughEncapsulatedSequenceThenSequenceComparerIsUsed()
     {
         // Arrange

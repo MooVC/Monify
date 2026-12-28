@@ -1,7 +1,10 @@
 namespace Monify.Semantics
 {
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Monify.Semantics.ITypeSymbolExtensions_HasConstructorFor_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="ITypeSymbol"/>.
@@ -25,6 +28,9 @@ namespace Monify.Semantics
         /// </returns>
         public static bool HasConstructorFor(this ITypeSymbol value, IMethodSymbol[] constructors)
         {
+            _ = value.MustNotBeNull(message: HasConstructorForValueRequired);
+            _ = constructors.MustNotBeNull(message: HasConstructorForConstructorsRequired);
+
             return constructors.Any(member =>
                 member.Parameters.Length == ExpectedParametersForConstructorWhenDefined
              && SymbolEqualityComparer.IncludeNullability.Equals(member.Parameters[OffsetForConstructorParameterWhenDefined].Type, value));

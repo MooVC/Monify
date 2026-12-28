@@ -6,6 +6,16 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 public sealed class WhenIsPartialIsCalled
 {
     [Test]
+    public void GivenNullSyntaxThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => TypeDeclarationSyntaxExtensions.IsPartial(null!);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "syntax", TypeDeclarationSyntaxExtensions_IsPartial_Resources.IsPartialSyntaxRequired);
+    }
+
+    [Test]
     public void GivenNonPartialTypeDeclarationThenReturnsFalse()
     {
         // Arrange

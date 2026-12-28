@@ -1,8 +1,11 @@
 namespace Monify.Semantics
 {
     using System.Collections.Generic;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Monify.Model;
+
+    using static Monify.Semantics.INamedTypeSymbolExtensions_ToSerialization_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -25,6 +28,9 @@ namespace Monify.Semantics
         /// </returns>
         public static Serialization ToSerialization(this INamedTypeSymbol subject, Compilation compilation)
         {
+            _ = subject.MustNotBeNull(message: ToSerializationSubjectRequired);
+            _ = compilation.MustNotBeNull(message: ToSerializationCompilationRequired);
+
             string factoryName = string.Empty;
             string factoryTarget = string.Empty;
 

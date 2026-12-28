@@ -1,6 +1,7 @@
 namespace Monify.Visitors
 {
     using System.Collections.Generic;
+    using Light.GuardClauses;
     using Monify.Model;
     using Monify.Syntax;
     using MooVC.Syntax.CSharp;
@@ -23,6 +24,13 @@ namespace Monify.Visitors
 
         /// <inheritdoc/>
         public IEnumerable<Source> Observe(InterfaceNode instance)
+        {
+            _ = instance.MustNotBeNull(message: ObserveInstanceRequired);
+
+            return Generate(instance);
+        }
+
+        private static IEnumerable<Source> Generate(InterfaceNode instance)
         {
             if (instance.Interfaces.Encapsulated._Index != IndexForEncapsulatedValue)
             {

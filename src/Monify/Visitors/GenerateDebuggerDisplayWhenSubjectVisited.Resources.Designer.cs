@@ -68,5 +68,15 @@ namespace Monify.Visitors {
                 return ResourceManager.GetString("DebuggerDisplaySource", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A graph node is required to generate the debugger display.
+        /// </summary>
+        internal static string ObserveInstanceRequired {
+            get {
+                return ResourceManager.GetString("ObserveInstanceRequired", resourceCulture);
+            }
+        }
+
     }
 }

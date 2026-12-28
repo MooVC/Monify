@@ -36,6 +36,16 @@ public sealed class WhenHasJsonConverterIsCalled
         """;
 
     [Test]
+    public void GivenNullSubjectThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => INamedTypeSymbolExtensions.HasJsonConverter(null!);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_HasJsonConverter_Resources.HasJsonConverterSubjectRequired);
+    }
+
+    [Test]
     [Arguments("Sample.Decorated")]
     [Arguments("Sample.Aliased")]
     [Arguments("Sample.Derived")]

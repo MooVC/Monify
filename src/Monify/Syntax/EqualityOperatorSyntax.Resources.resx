@@ -8,4 +8,14 @@ if (global::System.Object.ReferenceEquals(left, null) || global::System.Object.R
     return false;
 }
 
-return left.Equals(right);</value></data></root>
+return left.Equals(right);</value></data>
+  <data name="CreateHintRequired" xml:space="preserve">
+    <value>A source file hint is required.</value>
+  </data>
+  <data name="CreateRightTypeRequired" xml:space="preserve">
+    <value>The type of the right operand is required.</value>
+  </data>
+  <data name="CreateSubjectRequired" xml:space="preserve">
+    <value>A subject is required to generate the member.</value>
+  </data>
+</root>

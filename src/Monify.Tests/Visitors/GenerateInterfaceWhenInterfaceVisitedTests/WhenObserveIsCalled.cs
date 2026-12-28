@@ -7,6 +7,16 @@ using InterfaceNode = Monify.Model.Subject.Graph.EncapsulatedValues.Encapsulated
 public sealed class WhenObserveIsCalled
 {
     [Test]
+    public void GivenNullInstanceThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => new GenerateInterfaceWhenInterfaceVisited().Observe(null!);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "instance", GenerateInterfaceWhenInterfaceVisited_Resources.ObserveInstanceRequired);
+    }
+
+    [Test]
     public void GivenInterfacesThenDeclarationsAreGenerated()
     {
         // Arrange

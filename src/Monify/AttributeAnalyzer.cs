@@ -1,6 +1,7 @@
 namespace Monify
 {
     using System.Collections.Immutable;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.CSharp;
     using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -93,6 +94,8 @@ namespace Monify
         /// <inheritdoc/>
         public sealed override void Initialize(AnalysisContext context)
         {
+            _ = context.MustNotBeNull(message: InitializeContextRequired);
+
             context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
             context.EnableConcurrentExecution();
             context.RegisterSyntaxNodeAction(AnalyzeNode, SyntaxKind.Attribute);

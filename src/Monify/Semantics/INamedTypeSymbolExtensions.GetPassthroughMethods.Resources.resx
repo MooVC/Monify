@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="GetPassthroughMethodsCompilationRequired" xml:space="preserve">
+    <value>A compilation is required to resolve symbols.</value>
+  </data>
+  <data name="GetPassthroughMethodsEncapsulatedRequired" xml:space="preserve">
+    <value>The encapsulated type is required.</value>
+  </data>
+  <data name="GetPassthroughMethodsEquatablesRequired" xml:space="preserve">
+    <value>The list of equatable types must be initialized.</value>
+  </data>
+  <data name="GetPassthroughMethodsInterfacesRequired" xml:space="preserve">
+    <value>The list of interfaces must be initialized.</value>
+  </data>
+  <data name="GetPassthroughMethodsSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to identify the methods to forward.</value>
+  </data>
+</root>

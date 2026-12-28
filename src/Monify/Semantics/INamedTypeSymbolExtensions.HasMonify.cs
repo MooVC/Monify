@@ -3,8 +3,11 @@ namespace Monify.Semantics
     using System;
     using System.Collections.Generic;
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.CSharp.Syntax;
+
+    using static Monify.Semantics.INamedTypeSymbolExtensions_HasMonify_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="ISymbol"/>.
@@ -110,6 +113,9 @@ namespace Monify.Semantics
             out bool passthrough,
             out bool typeConverter)
         {
+            _ = subject.MustNotBeNull(message: HasMonifySubjectRequired);
+            _ = model.MustNotBeNull(message: HasMonifyModelRequired);
+
             AttributeData data = subject
                 .GetAttributes()
                 .Where(attribute => attribute.AttributeClass is object && attribute.AttributeClass.IsMonify())

@@ -4,4 +4,8 @@
 {0}
 
 #pragma warning restore CS8625
-#nullable restore</value></data></root>
+#nullable restore</value></data>
+  <data name="InitializeContextRequired" xml:space="preserve">
+    <value>The generator requires a context supplied by Roslyn.</value>
+  </data>
+</root>

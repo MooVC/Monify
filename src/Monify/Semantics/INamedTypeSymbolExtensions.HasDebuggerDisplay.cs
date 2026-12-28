@@ -1,6 +1,9 @@
 namespace Monify.Semantics
 {
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Monify.Semantics.INamedTypeSymbolExtensions_HasDebuggerDisplay_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -20,6 +23,8 @@ namespace Monify.Semantics
         /// </returns>
         public static bool HasDebuggerDisplay(this INamedTypeSymbol subject)
         {
+            _ = subject.MustNotBeNull(message: HasDebuggerDisplaySubjectRequired);
+
             return subject.HasAttribute(candidate => candidate.AttributeClass is object
                                                   && candidate.AttributeClass.ToDisplayString(format: SymbolDisplayFormat.FullyQualifiedFormat) == DebuggerDisplayAttributeTypeName);
         }

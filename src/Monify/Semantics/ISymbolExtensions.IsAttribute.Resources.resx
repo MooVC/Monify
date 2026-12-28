@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="IsAttributeNameRequired" xml:space="preserve">
+    <value>An attribute name is required.</value>
+  </data>
+  <data name="IsAttributeSubjectRequired" xml:space="preserve">
+    <value>A symbol is required to identify the attribute.</value>
+  </data>
+</root>

@@ -1,7 +1,29 @@
 namespace Monify.SourceTests;
 
+using MooVC.Syntax;
+
 public sealed class WhenConstructed
 {
+    [Test]
+    public void GivenNullCodeThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => _ = new Source(null!, "Sample");
+
+        // Act & Assert
+        GuardAssertions.Null(act, "code", Source_Resources.SourceCodeRequired);
+    }
+
+    [Test]
+    public void GivenInvalidHintThenArgumentIsRejected()
+    {
+        // Arrange
+        Action<string> act = text => _ = new Source(Snippet.Empty, text);
+
+        // Act & Assert
+        GuardAssertions.RequiredText(act, "hint", Source_Resources.SourceHintRequired);
+    }
+
     [Test]
     public void GivenCodeAndHintThenPropertiesAreSet()
     {

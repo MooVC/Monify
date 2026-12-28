@@ -41,6 +41,16 @@ public sealed class WhenHasDebuggerDisplayIsCalled
         """;
 
     [Test]
+    public void GivenNullSubjectThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => INamedTypeSymbolExtensions.HasDebuggerDisplay(null!);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_HasDebuggerDisplay_Resources.HasDebuggerDisplaySubjectRequired);
+    }
+
+    [Test]
     public void GivenDebuggerDisplayAttributeThenTrueIsReturned()
     {
         // Arrange

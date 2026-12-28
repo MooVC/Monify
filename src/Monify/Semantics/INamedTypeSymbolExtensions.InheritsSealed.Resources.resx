@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="InheritsSealedNameRequired" xml:space="preserve">
+    <value>A method name is required.</value>
+  </data>
+  <data name="InheritsSealedSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check for a sealed override.</value>
+  </data>
+</root>

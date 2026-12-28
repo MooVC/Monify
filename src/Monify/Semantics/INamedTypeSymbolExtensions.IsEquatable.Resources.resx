@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="IsEquatableCompilationRequired" xml:space="preserve">
+    <value>A compilation is required to resolve symbols.</value>
+  </data>
+  <data name="IsEquatableSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check for an IEquatable implementation.</value>
+  </data>
+</root>

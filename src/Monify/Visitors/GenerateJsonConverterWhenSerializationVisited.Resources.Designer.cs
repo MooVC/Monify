@@ -95,5 +95,15 @@ namespace Monify.Visitors {
                 return ResourceManager.GetString("WriteBody", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A graph node is required to generate the JSON converter.
+        /// </summary>
+        internal static string ObserveInstanceRequired {
+            get {
+                return ResourceManager.GetString("ObserveInstanceRequired", resourceCulture);
+            }
+        }
+
     }
 }

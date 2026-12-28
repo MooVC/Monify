@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="GetSelfTypeSubjectRequired" xml:space="preserve">
+    <value>A subject is required to determine the generated type name.</value>
+  </data>
+  <data name="ToSourceAttributesRequired" xml:space="preserve">
+    <value>The list of attributes cannot be null.</value>
+  </data>
+  <data name="ToSourceContractRequired" xml:space="preserve">
+    <value>An interface is required for the declaration.</value>
+  </data>
+  <data name="ToSourceHintRequired" xml:space="preserve">
+    <value>A source file hint is required.</value>
+  </data>
+  <data name="ToSourceMemberRequired" xml:space="preserve">
+    <value>A member is required to generate source.</value>
+  </data>
+  <data name="ToSourceSubjectRequired" xml:space="preserve">
+    <value>A subject is required to render the declaration.</value>
+  </data>
+</root>

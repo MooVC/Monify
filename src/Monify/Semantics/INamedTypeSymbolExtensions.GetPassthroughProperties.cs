@@ -2,8 +2,11 @@ namespace Monify.Semantics
 {
     using System.Collections.Immutable;
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Monify.Model;
+
+    using static Monify.Semantics.INamedTypeSymbolExtensions_GetPassthroughProperties_Resources;
     using LanguageVersion = Microsoft.CodeAnalysis.CSharp.LanguageVersion;
 
     /// <summary>
@@ -35,6 +38,10 @@ namespace Monify.Semantics
             LanguageVersion languageVersion,
             INamedTypeSymbol subject)
         {
+            _ = encapsulated.MustNotBeNull(message: GetPassthroughPropertiesEncapsulatedRequired);
+            _ = interfaces.MustNotBeDefault(message: GetPassthroughPropertiesInterfacesRequired);
+            _ = subject.MustNotBeNull(message: GetPassthroughPropertiesSubjectRequired);
+
             return encapsulated
                 .GetMembers()
                 .OfType<IPropertySymbol>()

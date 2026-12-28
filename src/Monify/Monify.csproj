@@ -16,6 +16,7 @@
     <!-- Graphify runs at build time and uses the compiler host's immutable collections. -->
     <PackageDownload Include="Graphify" Version="[$(GraphifyBootstrapVersion)]" />
     <Analyzer Include="$(NuGetPackageRoot)/graphify/$(GraphifyBootstrapVersion)/analyzers/dotnet/cs/Graphify.dll" />
+    <PackageReference Include="Light.GuardClauses" PrivateAssets="all" />
     <PackageReference Include="MooVC.Syntax.CSharp" PrivateAssets="all" />
     <PackageReference Include="System.Collections.Immutable" PrivateAssets="all" />
     <PackageReference Include="Valuify">
@@ -214,6 +215,14 @@
     <EmbeddedResource Update="TypeGenerator.Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>TypeGenerator.Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Generate accessors at build time for resources without a checked-in designer. -->
+    <EmbeddedResource Update="**/*.Resources.resx">
+      <StronglyTypedLanguage Condition="'%(Generator)' == ''">C#</StronglyTypedLanguage>
+      <StronglyTypedClassName Condition="'%(Generator)' == ''">%(Filename)</StronglyTypedClassName>
+      <StronglyTypedNamespace Condition="'%(Generator)' == ''">$([System.String]::Copy('$(RootNamespace).%(RelativeDir)').Replace('\','.').Replace('/','.').TrimEnd('.'))</StronglyTypedNamespace>
     </EmbeddedResource>
   </ItemGroup>
   <Target Name="ResolveAnalyzerDependencies" DependsOnTargets="ResolveReferences">

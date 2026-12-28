@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="CanOverrideEqualsSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check whether Equals can be overridden.</value>
+  </data>
+</root>

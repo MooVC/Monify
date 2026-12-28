@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="NormalizeLineEndingsInputRequired" xml:space="preserve">
+    <value>The text to normalize cannot be null.</value>
+  </data>
+</root>

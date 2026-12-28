@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="HasUnaryOperatorNameRequired" xml:space="preserve">
+    <value>An operator name is required.</value>
+  </data>
+  <data name="HasUnaryOperatorReturnTypeRequired" xml:space="preserve">
+    <value>The return type of the unary operator is required.</value>
+  </data>
+  <data name="HasUnaryOperatorSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check for a unary operator.</value>
+  </data>
+</root>

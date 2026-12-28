@@ -234,5 +234,33 @@ namespace Monify.Syntax {
                 return ResourceManager.GetString("VoidMethodBodySource", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A method to forward is required.
+        /// </summary>
+        internal static string CreateMethodRequired {
+            get {
+                return ResourceManager.GetString("CreateMethodRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A property to forward is required.
+        /// </summary>
+        internal static string CreatePropertyRequired {
+            get {
+                return ResourceManager.GetString("CreatePropertyRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A subject is required to generate the member.
+        /// </summary>
+        internal static string CreateSubjectRequired {
+            get {
+                return ResourceManager.GetString("CreateSubjectRequired", resourceCulture);
+            }
+        }
+
     }
 }

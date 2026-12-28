@@ -3,8 +3,11 @@ namespace Monify.Semantics
     using System;
     using System.Collections.Immutable;
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Monify.Model;
+
+    using static Monify.Semantics.INamedTypeSymbolExtensions_GetConversions_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -19,6 +22,10 @@ namespace Monify.Semantics
         /// <returns>The conversions that should be forwarded to the subject.</returns>
         public static ImmutableArray<Conversion> GetConversions(this INamedTypeSymbol encapsulated, SemanticModel model, INamedTypeSymbol subject)
         {
+            _ = encapsulated.MustNotBeNull(message: GetConversionsEncapsulatedRequired);
+            _ = model.MustNotBeNull(message: GetConversionsModelRequired);
+            _ = subject.MustNotBeNull(message: GetConversionsSubjectRequired);
+
             ImmutableArray<Conversion>.Builder conversions = ImmutableArray.CreateBuilder<Conversion>();
 
             foreach (IMethodSymbol method in encapsulated.GetMembers().OfType<IMethodSymbol>())

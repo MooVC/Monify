@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="HasConversionOperatorNameRequired" xml:space="preserve">
+    <value>A conversion operator name is required.</value>
+  </data>
+  <data name="HasConversionParameterRequired" xml:space="preserve">
+    <value>The conversion parameter type is required.</value>
+  </data>
+  <data name="HasConversionResultRequired" xml:space="preserve">
+    <value>The conversion result type is required.</value>
+  </data>
+  <data name="HasConversionSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check for a conversion.</value>
+  </data>
+</root>

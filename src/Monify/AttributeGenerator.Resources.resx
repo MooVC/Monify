@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="InitializeContextRequired" xml:space="preserve">
+    <value>The generator requires a context supplied by Roslyn.</value>
+  </data>
+</root>

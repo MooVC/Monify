@@ -3,4 +3,8 @@
     return Equals(({0})other);
 }}
 
-return false;</value></data></root>
+return false;</value></data>
+  <data name="ObserveInstanceRequired" xml:space="preserve">
+    <value>A graph node is required to generate the Equals override.</value>
+  </data>
+</root>

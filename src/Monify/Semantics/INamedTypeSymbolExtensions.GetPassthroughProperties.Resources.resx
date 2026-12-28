@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="GetPassthroughPropertiesEncapsulatedRequired" xml:space="preserve">
+    <value>The encapsulated type is required.</value>
+  </data>
+  <data name="GetPassthroughPropertiesInterfacesRequired" xml:space="preserve">
+    <value>The list of interfaces must be initialized.</value>
+  </data>
+  <data name="GetPassthroughPropertiesSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to identify the properties to forward.</value>
+  </data>
+</root>

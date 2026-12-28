@@ -2,7 +2,10 @@ namespace Monify.Semantics
 {
     using System;
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Monify.Semantics.INamedTypeSymbolExtensions_IsEquatable_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -33,6 +36,9 @@ namespace Monify.Semantics
         /// </remarks>
         public static bool IsEquatable(this INamedTypeSymbol subject, Compilation compilation, ITypeSymbol type = default)
         {
+            _ = subject.MustNotBeNull(message: IsEquatableSubjectRequired);
+            _ = compilation.MustNotBeNull(message: IsEquatableCompilationRequired);
+
             INamedTypeSymbol equatable = compilation.GetTypeByMetadataName(EquatableTypeName);
 
             if (equatable is null)

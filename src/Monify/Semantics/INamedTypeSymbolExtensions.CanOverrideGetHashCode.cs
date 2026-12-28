@@ -1,6 +1,9 @@
 namespace Monify.Semantics
 {
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Monify.Semantics.INamedTypeSymbolExtensions_CanOverrideGetHashCode_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -18,6 +21,8 @@ namespace Monify.Semantics
         /// </returns>
         public static bool CanOverrideGetHashCode(this INamedTypeSymbol subject)
         {
+            _ = subject.MustNotBeNull(message: CanOverrideGetHashCodeSubjectRequired);
+
             return subject.CanOverride(nameof(GetHashCode), SpecialType.System_Int32);
         }
     }

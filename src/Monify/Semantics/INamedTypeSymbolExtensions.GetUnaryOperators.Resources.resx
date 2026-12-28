@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="GetUnaryOperatorsCompilationRequired" xml:space="preserve">
+    <value>A compilation is required to resolve symbols.</value>
+  </data>
+  <data name="GetUnaryOperatorsEncapsulatedRequired" xml:space="preserve">
+    <value>The encapsulated type is required.</value>
+  </data>
+  <data name="GetUnaryOperatorsSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to identify unary operators.</value>
+  </data>
+</root>

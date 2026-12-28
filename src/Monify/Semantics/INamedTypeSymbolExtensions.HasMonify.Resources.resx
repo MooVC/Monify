@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="HasMonifyModelRequired" xml:space="preserve">
+    <value>A semantic model is required to resolve symbols.</value>
+  </data>
+  <data name="HasMonifySubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check for the Monify attribute.</value>
+  </data>
+</root>

@@ -3,8 +3,11 @@ namespace Monify
     using System;
     using System.Collections.Generic;
     using Graphify;
+    using Light.GuardClauses;
     using Monify.Model;
     using Monify.Visitors;
+
+    using static Monify.GenerationServices_Resources;
     using BinaryOperatorNode = Monify.Model.Subject.Graph.EncapsulatedValues.Encapsulated.BinaryOperators.BinaryOperator;
     using ConversionNode = Monify.Model.Subject.Graph.EncapsulatedValues.Encapsulated.Conversions.Conversion;
     using EncapsulatedNode = Monify.Model.Subject.Graph.EncapsulatedValues.Encapsulated;
@@ -24,6 +27,8 @@ namespace Monify
         /// <inheritdoc/>
         public object GetService(Type serviceType)
         {
+            _ = serviceType.MustNotBeNull(message: GetServiceServiceTypeRequired);
+
             _ = _visitors.TryGetValue(serviceType, out object visitors);
 
             return visitors;

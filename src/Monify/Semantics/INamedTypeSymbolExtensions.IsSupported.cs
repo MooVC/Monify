@@ -2,10 +2,13 @@ namespace Monify.Semantics
 {
     using System.Collections.Generic;
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.CSharp.Syntax;
     using Monify.Model;
     using Monify.Syntax;
+
+    using static Monify.Semantics.INamedTypeSymbolExtensions_IsSupported_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -26,6 +29,9 @@ namespace Monify.Semantics
         /// </returns>
         public static bool IsSupported(this INamedTypeSymbol subject, Stack<Nesting> nesting)
         {
+            _ = subject.MustNotBeNull(message: IsSupportedSubjectRequired);
+            _ = nesting.MustNotBeNull(message: IsSupportedNestingRequired);
+
             INamedTypeSymbol current = subject;
 
             do

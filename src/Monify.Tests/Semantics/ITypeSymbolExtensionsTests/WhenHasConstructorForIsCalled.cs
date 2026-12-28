@@ -8,6 +8,26 @@ using Monify.Semantics;
 public sealed class WhenHasConstructorForIsCalled
 {
     [Test]
+    public void GivenNullValueThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => ITypeSymbolExtensions.HasConstructorFor(null!, []);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "value", ITypeSymbolExtensions_HasConstructorFor_Resources.HasConstructorForValueRequired);
+    }
+
+    [Test]
+    public void GivenNullConstructorsThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => ITypeSymbolExtensions.HasConstructorFor(GuardInputs.Symbol, null!);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "constructors", ITypeSymbolExtensions_HasConstructorFor_Resources.HasConstructorForConstructorsRequired);
+    }
+
+    [Test]
     public void GivenMatchingConstructorThenTrueIsReturned()
     {
         // Arrange

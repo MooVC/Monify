@@ -2,7 +2,10 @@ namespace Monify.Semantics
 {
     using System.Collections.Immutable;
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Monify.Semantics.INamedTypeSymbolExtensions_GetInterfaces_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -37,6 +40,11 @@ namespace Monify.Semantics
             ImmutableArray<ITypeSymbol> equatables,
             INamedTypeSymbol subject)
         {
+            _ = value.MustNotBeNull(message: GetInterfacesValueRequired);
+            _ = compilation.MustNotBeNull(message: GetInterfacesCompilationRequired);
+            _ = equatables.MustNotBeDefault(message: GetInterfacesEquatablesRequired);
+            _ = subject.MustNotBeNull(message: GetInterfacesSubjectRequired);
+
             // Enum interface implementations are inherited from System.Enum and are not available as declared passthrough members.
             if (value.TypeKind == TypeKind.Enum)
             {

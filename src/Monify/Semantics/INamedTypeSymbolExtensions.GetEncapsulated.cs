@@ -4,8 +4,11 @@ namespace Monify.Semantics
     using System.Collections.Generic;
     using System.Collections.Immutable;
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Monify.Model;
+
+    using static Monify.Semantics.INamedTypeSymbolExtensions_GetEncapsulated_Resources;
     using CSharpParseOptions = Microsoft.CodeAnalysis.CSharp.CSharpParseOptions;
     using LanguageVersion = Microsoft.CodeAnalysis.CSharp.LanguageVersion;
 
@@ -36,6 +39,11 @@ namespace Monify.Semantics
             ITypeSymbol value,
             bool generatePassthrough = true)
         {
+            _ = subject.MustNotBeNull(message: GetEncapsulatedSubjectRequired);
+            _ = compilation.MustNotBeNull(message: GetEncapsulatedCompilationRequired);
+            _ = model.MustNotBeNull(message: GetEncapsulatedModelRequired);
+            _ = value.MustNotBeNull(message: GetEncapsulatedValueRequired);
+
             ImmutableArray<Encapsulated>.Builder builder = ImmutableArray.CreateBuilder<Encapsulated>();
             IMethodSymbol[] constructors = subject.GetConstructors();
             ImmutableArray<ITypeSymbol> encapsulated = GetEncapsulatedValues(subject, value);

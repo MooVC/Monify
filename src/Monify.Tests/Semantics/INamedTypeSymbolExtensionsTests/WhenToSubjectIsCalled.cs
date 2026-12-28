@@ -7,6 +7,61 @@ using Monify.Semantics;
 public sealed class WhenToSubjectIsCalled
 {
     [Test]
+    public void GivenNullSubjectThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => INamedTypeSymbolExtensions.ToSubject(null!, GuardInputs.Compilation, GuardInputs.Model, [], GuardInputs.Symbol);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_ToSubject_Resources.ToSubjectSubjectRequired);
+    }
+
+    [Test]
+    public void GivenNullCompilationThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => INamedTypeSymbolExtensions.ToSubject(GuardInputs.Symbol, null!, GuardInputs.Model, [], GuardInputs.Symbol);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "compilation", INamedTypeSymbolExtensions_ToSubject_Resources.ToSubjectCompilationRequired);
+    }
+
+    [Test]
+    public void GivenNullModelThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => INamedTypeSymbolExtensions.ToSubject(GuardInputs.Symbol, GuardInputs.Compilation, null!, [], GuardInputs.Symbol);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "model", INamedTypeSymbolExtensions_ToSubject_Resources.ToSubjectModelRequired);
+    }
+
+    [Test]
+    public void GivenDefaultNestingThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => INamedTypeSymbolExtensions.ToSubject(
+            GuardInputs.Symbol,
+            GuardInputs.Compilation,
+            GuardInputs.Model,
+            default,
+            GuardInputs.Symbol);
+
+        // Act & Assert
+        GuardAssertions.Default(act, "nesting", INamedTypeSymbolExtensions_ToSubject_Resources.ToSubjectNestingRequired);
+    }
+
+    [Test]
+    public void GivenNullValueThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => INamedTypeSymbolExtensions.ToSubject(GuardInputs.Symbol, GuardInputs.Compilation, GuardInputs.Model, [], null!);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "value", INamedTypeSymbolExtensions_ToSubject_Resources.ToSubjectValueRequired);
+    }
+
+    [Test]
     public void GivenStatefulTypeThenSubjectIsStillCreated()
     {
         // Arrange

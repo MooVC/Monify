@@ -1,7 +1,10 @@
 namespace Monify.Semantics
 {
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Monify.Semantics.INamedTypeSymbolExtensions_HasConversion_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -36,6 +39,11 @@ namespace Monify.Semantics
             ITypeSymbol result,
             string operatorName = ImplicitOperatorName)
         {
+            _ = subject.MustNotBeNull(message: HasConversionSubjectRequired);
+            _ = parameter.MustNotBeNull(message: HasConversionParameterRequired);
+            _ = result.MustNotBeNull(message: HasConversionResultRequired);
+            _ = operatorName.MustNotBeNullOrWhiteSpace(message: HasConversionOperatorNameRequired);
+
             return subject
                 .GetMembers()
                 .OfType<IMethodSymbol>()

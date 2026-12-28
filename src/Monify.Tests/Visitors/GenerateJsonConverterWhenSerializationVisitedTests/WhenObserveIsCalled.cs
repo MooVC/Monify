@@ -5,6 +5,16 @@ using Monify.Model;
 public sealed class WhenObserveIsCalled
 {
     [Test]
+    public void GivenNullInstanceThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => new GenerateJsonConverterWhenSerializationVisited().Observe(null!);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "instance", GenerateJsonConverterWhenSerializationVisited_Resources.ObserveInstanceRequired);
+    }
+
+    [Test]
     [Arguments("sealed partial class")]
     [Arguments("sealed partial record")]
     [Arguments("partial struct")]

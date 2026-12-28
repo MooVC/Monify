@@ -4,8 +4,11 @@ namespace Monify.Semantics
     using System.Collections.Generic;
     using System.Collections.Immutable;
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Monify.Model;
+
+    using static Monify.Semantics.INamedTypeSymbolExtensions_ToSubject_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -55,6 +58,12 @@ namespace Monify.Semantics
             bool passthrough = true,
             bool typeConverter = false)
         {
+            _ = subject.MustNotBeNull(message: ToSubjectSubjectRequired);
+            _ = compilation.MustNotBeNull(message: ToSubjectCompilationRequired);
+            _ = model.MustNotBeNull(message: ToSubjectModelRequired);
+            _ = nesting.MustNotBeDefault(message: ToSubjectNestingRequired);
+            _ = value.MustNotBeNull(message: ToSubjectValueRequired);
+
             string @namespace = subject.ContainingNamespace.IsGlobalNamespace
                ? string.Empty
                : subject.ContainingNamespace.ToDisplayString();

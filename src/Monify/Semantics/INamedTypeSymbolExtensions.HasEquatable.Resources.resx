@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="HasEquatableSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check for an Equals method.</value>
+  </data>
+</root>

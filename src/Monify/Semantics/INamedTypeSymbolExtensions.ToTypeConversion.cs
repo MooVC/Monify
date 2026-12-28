@@ -6,8 +6,11 @@ namespace Monify.Semantics
     using System.Linq;
     using System.Security.Cryptography;
     using System.Text;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Monify.Model;
+
+    using static Monify.Semantics.INamedTypeSymbolExtensions_ToTypeConversion_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -30,6 +33,10 @@ namespace Monify.Semantics
             ITypeSymbol value,
             bool generateTypeConverter = false)
         {
+            _ = subject.MustNotBeNull(message: ToTypeConversionSubjectRequired);
+            _ = compilation.MustNotBeNull(message: ToTypeConversionCompilationRequired);
+            _ = value.MustNotBeNull(message: ToTypeConversionValueRequired);
+
             ImmutableArray<ITypeSymbol> values = generateTypeConverter
                 ? GetTypeConversionValues(subject, value, compilation)
                 : ImmutableArray<ITypeSymbol>.Empty;

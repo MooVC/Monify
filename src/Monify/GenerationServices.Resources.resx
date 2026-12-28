@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="GetServiceServiceTypeRequired" xml:space="preserve">
+    <value>The type of service to look up is required.</value>
+  </data>
+</root>

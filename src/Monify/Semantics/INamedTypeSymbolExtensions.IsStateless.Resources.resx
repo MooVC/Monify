@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="IsStatelessSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check for instance state.</value>
+  </data>
+  <data name="IsStatelessValueRequired" xml:space="preserve">
+    <value>The encapsulated type is required.</value>
+  </data>
+</root>

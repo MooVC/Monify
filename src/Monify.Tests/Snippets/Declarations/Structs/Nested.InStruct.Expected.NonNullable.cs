@@ -46,6 +46,16 @@ internal static partial class Nested
 
                                     public override void Write(global::System.Text.Json.Utf8JsonWriter writer, global::Monify.Testing.Structs.Outter<T>.Inner value, global::System.Text.Json.JsonSerializerOptions options)
                                     {
+                                        if (global::System.Object.ReferenceEquals(writer, null))
+                                        {
+                                            throw new global::System.ArgumentNullException("writer", "The JSON writer cannot be null.");
+                                        }
+
+                                        if (global::System.Object.ReferenceEquals(value, null))
+                                        {
+                                            throw new global::System.ArgumentNullException("value", "The value to serialize cannot be null.");
+                                        }
+
                                         global::System.Text.Json.JsonSerializer.Serialize<int>(writer, value._value, options);
                                     }
                                 }
@@ -66,11 +76,21 @@ internal static partial class Nested
                         {
                             public override bool CanConvert(global::System.Type typeToConvert)
                             {
+                                if (global::System.Object.ReferenceEquals(typeToConvert, null))
+                                {
+                                    throw new global::System.ArgumentNullException("typeToConvert", "The type to convert cannot be null.");
+                                }
+
                                 return typeToConvert.IsGenericType && typeToConvert.GetGenericTypeDefinition().FullName == "Monify.Testing.Structs.Outter`1+Inner";
                             }
 
                             public override global::System.Text.Json.Serialization.JsonConverter CreateConverter(global::System.Type typeToConvert, global::System.Text.Json.JsonSerializerOptions options)
                             {
+                                if (global::System.Object.ReferenceEquals(typeToConvert, null))
+                                {
+                                    throw new global::System.ArgumentNullException("typeToConvert", "The type to convert cannot be null.");
+                                }
+
                                 global::System.Type converter = typeToConvert.GetNestedType("Converter");
                                 converter = converter.MakeGenericType(typeToConvert.GetGenericArguments());
 
@@ -95,7 +115,7 @@ internal static partial class Nested
                                 {
                                     if (global::System.Object.ReferenceEquals(subject, null))
                                     {
-                                        throw new global::System.ArgumentNullException("subject");
+                                        throw new global::System.ArgumentNullException("subject", "The subject cannot be null.");
                                     }
 
                                     return subject._value;
@@ -403,12 +423,12 @@ internal static partial class Nested
                                 {
                                     if (global::System.Object.ReferenceEquals(left, null))
                                     {
-                                        throw new global::System.ArgumentNullException("left");
+                                        throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                                     }
 
                                     if (global::System.Object.ReferenceEquals(right, null))
                                     {
-                                        throw new global::System.ArgumentNullException("right");
+                                        throw new global::System.ArgumentNullException("right", "The right operand cannot be null.");
                                     }
 
                                     return new global::Monify.Testing.Structs.Outter<T>.Inner(left._value + right._value);
@@ -432,12 +452,12 @@ internal static partial class Nested
                                 {
                                     if (global::System.Object.ReferenceEquals(left, null))
                                     {
-                                        throw new global::System.ArgumentNullException("left");
+                                        throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                                     }
 
                                     if (global::System.Object.ReferenceEquals(right, null))
                                     {
-                                        throw new global::System.ArgumentNullException("right");
+                                        throw new global::System.ArgumentNullException("right", "The right operand cannot be null.");
                                     }
 
                                     return new global::Monify.Testing.Structs.Outter<T>.Inner(left._value & right._value);
@@ -461,12 +481,12 @@ internal static partial class Nested
                                 {
                                     if (global::System.Object.ReferenceEquals(left, null))
                                     {
-                                        throw new global::System.ArgumentNullException("left");
+                                        throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                                     }
 
                                     if (global::System.Object.ReferenceEquals(right, null))
                                     {
-                                        throw new global::System.ArgumentNullException("right");
+                                        throw new global::System.ArgumentNullException("right", "The right operand cannot be null.");
                                     }
 
                                     return new global::Monify.Testing.Structs.Outter<T>.Inner(left._value | right._value);
@@ -490,12 +510,12 @@ internal static partial class Nested
                                 {
                                     if (global::System.Object.ReferenceEquals(left, null))
                                     {
-                                        throw new global::System.ArgumentNullException("left");
+                                        throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                                     }
 
                                     if (global::System.Object.ReferenceEquals(right, null))
                                     {
-                                        throw new global::System.ArgumentNullException("right");
+                                        throw new global::System.ArgumentNullException("right", "The right operand cannot be null.");
                                     }
 
                                     return new global::Monify.Testing.Structs.Outter<T>.Inner(left._value / right._value);
@@ -519,12 +539,12 @@ internal static partial class Nested
                                 {
                                     if (global::System.Object.ReferenceEquals(left, null))
                                     {
-                                        throw new global::System.ArgumentNullException("left");
+                                        throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                                     }
 
                                     if (global::System.Object.ReferenceEquals(right, null))
                                     {
-                                        throw new global::System.ArgumentNullException("right");
+                                        throw new global::System.ArgumentNullException("right", "The right operand cannot be null.");
                                     }
 
                                     return new global::Monify.Testing.Structs.Outter<T>.Inner(left._value ^ right._value);
@@ -548,12 +568,12 @@ internal static partial class Nested
                                 {
                                     if (global::System.Object.ReferenceEquals(left, null))
                                     {
-                                        throw new global::System.ArgumentNullException("left");
+                                        throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                                     }
 
                                     if (global::System.Object.ReferenceEquals(right, null))
                                     {
-                                        throw new global::System.ArgumentNullException("right");
+                                        throw new global::System.ArgumentNullException("right", "The right operand cannot be null.");
                                     }
 
                                     return (bool)(left._value > right._value);
@@ -577,12 +597,12 @@ internal static partial class Nested
                                 {
                                     if (global::System.Object.ReferenceEquals(left, null))
                                     {
-                                        throw new global::System.ArgumentNullException("left");
+                                        throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                                     }
 
                                     if (global::System.Object.ReferenceEquals(right, null))
                                     {
-                                        throw new global::System.ArgumentNullException("right");
+                                        throw new global::System.ArgumentNullException("right", "The right operand cannot be null.");
                                     }
 
                                     return (bool)(left._value >= right._value);
@@ -606,7 +626,7 @@ internal static partial class Nested
                                 {
                                     if (global::System.Object.ReferenceEquals(left, null))
                                     {
-                                        throw new global::System.ArgumentNullException("left");
+                                        throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                                     }
 
                                     return new global::Monify.Testing.Structs.Outter<T>.Inner(left._value << right);
@@ -630,12 +650,12 @@ internal static partial class Nested
                                 {
                                     if (global::System.Object.ReferenceEquals(left, null))
                                     {
-                                        throw new global::System.ArgumentNullException("left");
+                                        throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                                     }
 
                                     if (global::System.Object.ReferenceEquals(right, null))
                                     {
-                                        throw new global::System.ArgumentNullException("right");
+                                        throw new global::System.ArgumentNullException("right", "The right operand cannot be null.");
                                     }
 
                                     return (bool)(left._value < right._value);
@@ -659,12 +679,12 @@ internal static partial class Nested
                                 {
                                     if (global::System.Object.ReferenceEquals(left, null))
                                     {
-                                        throw new global::System.ArgumentNullException("left");
+                                        throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                                     }
 
                                     if (global::System.Object.ReferenceEquals(right, null))
                                     {
-                                        throw new global::System.ArgumentNullException("right");
+                                        throw new global::System.ArgumentNullException("right", "The right operand cannot be null.");
                                     }
 
                                     return (bool)(left._value <= right._value);
@@ -688,12 +708,12 @@ internal static partial class Nested
                                 {
                                     if (global::System.Object.ReferenceEquals(left, null))
                                     {
-                                        throw new global::System.ArgumentNullException("left");
+                                        throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                                     }
 
                                     if (global::System.Object.ReferenceEquals(right, null))
                                     {
-                                        throw new global::System.ArgumentNullException("right");
+                                        throw new global::System.ArgumentNullException("right", "The right operand cannot be null.");
                                     }
 
                                     return new global::Monify.Testing.Structs.Outter<T>.Inner(left._value % right._value);
@@ -717,12 +737,12 @@ internal static partial class Nested
                                 {
                                     if (global::System.Object.ReferenceEquals(left, null))
                                     {
-                                        throw new global::System.ArgumentNullException("left");
+                                        throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                                     }
 
                                     if (global::System.Object.ReferenceEquals(right, null))
                                     {
-                                        throw new global::System.ArgumentNullException("right");
+                                        throw new global::System.ArgumentNullException("right", "The right operand cannot be null.");
                                     }
 
                                     return new global::Monify.Testing.Structs.Outter<T>.Inner(left._value * right._value);
@@ -746,7 +766,7 @@ internal static partial class Nested
                                 {
                                     if (global::System.Object.ReferenceEquals(left, null))
                                     {
-                                        throw new global::System.ArgumentNullException("left");
+                                        throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                                     }
 
                                     return new global::Monify.Testing.Structs.Outter<T>.Inner(left._value >> right);
@@ -770,12 +790,12 @@ internal static partial class Nested
                                 {
                                     if (global::System.Object.ReferenceEquals(left, null))
                                     {
-                                        throw new global::System.ArgumentNullException("left");
+                                        throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                                     }
 
                                     if (global::System.Object.ReferenceEquals(right, null))
                                     {
-                                        throw new global::System.ArgumentNullException("right");
+                                        throw new global::System.ArgumentNullException("right", "The right operand cannot be null.");
                                     }
 
                                     return new global::Monify.Testing.Structs.Outter<T>.Inner(left._value - right._value);
@@ -799,7 +819,7 @@ internal static partial class Nested
                                 {
                                     if (global::System.Object.ReferenceEquals(subject, null))
                                     {
-                                        throw new global::System.ArgumentNullException("subject");
+                                        throw new global::System.ArgumentNullException("subject", "The subject cannot be null.");
                                     }
 
                                     int value = subject._value;
@@ -825,7 +845,7 @@ internal static partial class Nested
                                 {
                                     if (global::System.Object.ReferenceEquals(subject, null))
                                     {
-                                        throw new global::System.ArgumentNullException("subject");
+                                        throw new global::System.ArgumentNullException("subject", "The subject cannot be null.");
                                     }
 
                                     int value = subject._value;
@@ -851,7 +871,7 @@ internal static partial class Nested
                                 {
                                     if (global::System.Object.ReferenceEquals(subject, null))
                                     {
-                                        throw new global::System.ArgumentNullException("subject");
+                                        throw new global::System.ArgumentNullException("subject", "The subject cannot be null.");
                                     }
 
                                     return new global::Monify.Testing.Structs.Outter<T>.Inner(~subject._value);
@@ -875,7 +895,7 @@ internal static partial class Nested
                                 {
                                     if (global::System.Object.ReferenceEquals(subject, null))
                                     {
-                                        throw new global::System.ArgumentNullException("subject");
+                                        throw new global::System.ArgumentNullException("subject", "The subject cannot be null.");
                                     }
 
                                     return new global::Monify.Testing.Structs.Outter<T>.Inner(-subject._value);
@@ -899,7 +919,7 @@ internal static partial class Nested
                                 {
                                     if (global::System.Object.ReferenceEquals(subject, null))
                                     {
-                                        throw new global::System.ArgumentNullException("subject");
+                                        throw new global::System.ArgumentNullException("subject", "The subject cannot be null.");
                                     }
 
                                     return new global::Monify.Testing.Structs.Outter<T>.Inner(+subject._value);

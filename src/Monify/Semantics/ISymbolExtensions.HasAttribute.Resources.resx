@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="HasAttributePredicateRequired" xml:space="preserve">
+    <value>An attribute selection predicate is required.</value>
+  </data>
+  <data name="HasAttributeSubjectRequired" xml:space="preserve">
+    <value>A symbol is required to check for matching attributes.</value>
+  </data>
+</root>

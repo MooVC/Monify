@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="ToTypeConversionCompilationRequired" xml:space="preserve">
+    <value>A compilation is required to resolve symbols.</value>
+  </data>
+  <data name="ToTypeConversionSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to determine type conversion support.</value>
+  </data>
+  <data name="ToTypeConversionValueRequired" xml:space="preserve">
+    <value>The encapsulated type is required.</value>
+  </data>
+</root>

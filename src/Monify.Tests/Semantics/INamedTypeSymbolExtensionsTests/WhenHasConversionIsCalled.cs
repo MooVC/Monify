@@ -7,6 +7,46 @@ using Monify.Semantics;
 public sealed class WhenHasConversionIsCalled
 {
     [Test]
+    public void GivenNullSubjectThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => INamedTypeSymbolExtensions.HasConversion(null!, GuardInputs.Symbol, GuardInputs.Symbol);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_HasConversion_Resources.HasConversionSubjectRequired);
+    }
+
+    [Test]
+    public void GivenNullParameterThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => INamedTypeSymbolExtensions.HasConversion(GuardInputs.Symbol, null!, GuardInputs.Symbol);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "parameter", INamedTypeSymbolExtensions_HasConversion_Resources.HasConversionParameterRequired);
+    }
+
+    [Test]
+    public void GivenNullResultThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => INamedTypeSymbolExtensions.HasConversion(GuardInputs.Symbol, GuardInputs.Symbol, null!);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "result", INamedTypeSymbolExtensions_HasConversion_Resources.HasConversionResultRequired);
+    }
+
+    [Test]
+    public void GivenInvalidOperatorNameThenArgumentIsRejected()
+    {
+        // Arrange
+        Action<string> act = text => INamedTypeSymbolExtensions.HasConversion(GuardInputs.Symbol, GuardInputs.Symbol, GuardInputs.Symbol, text);
+
+        // Act & Assert
+        GuardAssertions.RequiredText(act, "operatorName", INamedTypeSymbolExtensions_HasConversion_Resources.HasConversionOperatorNameRequired);
+    }
+
+    [Test]
     public void GivenNullableValueTypeThenConversionIsNotDetectedForNonNullableValueType()
     {
         // Arrange

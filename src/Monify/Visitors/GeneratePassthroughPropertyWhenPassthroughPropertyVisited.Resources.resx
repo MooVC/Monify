@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="ObserveInstanceRequired" xml:space="preserve">
+    <value>A graph node is required to generate the passthrough property.</value>
+  </data>
+</root>

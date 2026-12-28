@@ -63,7 +63,7 @@ namespace Monify.Visitors {
         /// <summary>
         ///   Looks up a localized string similar to if (global::System.Object.ReferenceEquals(subject, null))
         ///{{
-        ///    throw new global::System.ArgumentNullException(&quot;subject&quot;);
+        ///    throw new global::System.ArgumentNullException(&quot;subject&quot;, &quot;The subject cannot be null.&quot;);
         ///}}
         ///
         ///return ({0})subject._value;.
@@ -82,5 +82,15 @@ namespace Monify.Visitors {
                 return ResourceManager.GetString("ValueConversionSource", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A graph node is required to generate the conversion operator.
+        /// </summary>
+        internal static string ObserveInstanceRequired {
+            get {
+                return ResourceManager.GetString("ObserveInstanceRequired", resourceCulture);
+            }
+        }
+
     }
 }

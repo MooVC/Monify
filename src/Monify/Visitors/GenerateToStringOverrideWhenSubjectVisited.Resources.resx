@@ -3,4 +3,8 @@
     return string.Empty;
 }}
 
-return {0}.ToString();</value></data></root>
+return {0}.ToString();</value></data>
+  <data name="ObserveInstanceRequired" xml:space="preserve">
+    <value>A graph node is required to generate the ToString override.</value>
+  </data>
+</root>

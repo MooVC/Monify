@@ -1,6 +1,7 @@
 namespace Monify.Visitors
 {
     using System.Collections.Generic;
+    using Light.GuardClauses;
     using Monify.Model;
     using Monify.Syntax;
     using MooVC.Syntax;
@@ -21,6 +22,13 @@ namespace Monify.Visitors
 
         /// <inheritdoc/>
         public IEnumerable<Source> Observe(ConversionNode instance)
+        {
+            _ = instance.MustNotBeNull(message: ObserveInstanceRequired);
+
+            return Generate(instance);
+        }
+
+        private static IEnumerable<Source> Generate(ConversionNode instance)
         {
             Conversion conversion = instance._Value;
             Subject subject = instance._Root;

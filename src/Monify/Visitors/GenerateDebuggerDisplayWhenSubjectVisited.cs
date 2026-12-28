@@ -2,6 +2,7 @@ namespace Monify.Visitors
 {
     using System.Collections.Generic;
     using Graphify;
+    using Light.GuardClauses;
     using Monify.Model;
     using Monify.Syntax;
     using MooVC.Syntax;
@@ -17,6 +18,13 @@ namespace Monify.Visitors
     {
         /// <inheritdoc/>
         public IEnumerable<Source> Observe(Subject.Graph instance)
+        {
+            _ = instance.MustNotBeNull(message: ObserveInstanceRequired);
+
+            return Generate(instance);
+        }
+
+        private static IEnumerable<Source> Generate(Subject.Graph instance)
         {
             Subject subject = ((IGraph<Subject>)instance).Root;
 

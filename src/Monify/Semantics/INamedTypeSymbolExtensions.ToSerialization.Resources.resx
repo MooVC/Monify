@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="ToSerializationCompilationRequired" xml:space="preserve">
+    <value>A compilation is required to resolve symbols.</value>
+  </data>
+  <data name="ToSerializationSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to determine serialization support.</value>
+  </data>
+</root>

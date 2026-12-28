@@ -1,7 +1,10 @@
 namespace Monify
 {
+    using Light.GuardClauses;
     using Monify.Syntax;
     using MooVC.Syntax;
+
+    using static Monify.Source_Resources;
 
     /// <summary>
     /// Represents a unit of source code to be added to the output.
@@ -22,6 +25,9 @@ namespace Monify
         /// </param>
         public Source(Snippet code, string hint, bool isNested = true)
         {
+            _ = code.MustNotBeNull(message: SourceCodeRequired);
+            _ = hint.MustNotBeNullOrWhiteSpace(message: SourceHintRequired);
+
             Content = code;
             Hint = hint;
             IsNested = isNested;

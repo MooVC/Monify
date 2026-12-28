@@ -2,7 +2,10 @@ namespace Monify.Semantics
 {
     using System;
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Monify.Semantics.ISymbolExtensions_HasAttribute_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="ISymbol"/>.
@@ -23,6 +26,9 @@ namespace Monify.Semantics
         /// </returns>
         public static bool HasAttribute(this ISymbol subject, Predicate<AttributeData> predicate)
         {
+            _ = subject.MustNotBeNull(message: HasAttributeSubjectRequired);
+            _ = predicate.MustNotBeNull(message: HasAttributePredicateRequired);
+
             return subject
                 .GetAttributes()
                 .Any(attribute => predicate(attribute));

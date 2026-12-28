@@ -68,5 +68,15 @@ namespace Monify.Visitors {
                 return ResourceManager.GetString("ConversionSource", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The encapsulated value node is required to generate a conversion from the underlying type.
+        /// </summary>
+        internal static string ObserveInstanceRequired {
+            get {
+                return ResourceManager.GetString("ObserveInstanceRequired", resourceCulture);
+            }
+        }
+
     }
 }

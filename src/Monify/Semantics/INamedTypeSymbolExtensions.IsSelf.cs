@@ -1,7 +1,10 @@
 namespace Monify.Semantics
 {
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Monify.Model;
+
+    using static Monify.Semantics.INamedTypeSymbolExtensions_IsSelf_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -22,6 +25,9 @@ namespace Monify.Semantics
         /// </returns>
         public static bool IsSelf(this INamedTypeSymbol subject, ITypeSymbol value)
         {
+            _ = subject.MustNotBeNull(message: IsSelfSubjectRequired);
+            _ = value.MustNotBeNull(message: IsSelfValueRequired);
+
             return SymbolEqualityComparer.Default.Equals(subject, value);
         }
     }

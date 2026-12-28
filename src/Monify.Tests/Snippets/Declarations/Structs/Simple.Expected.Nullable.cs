@@ -48,6 +48,16 @@ internal static partial class Simple
 
                             public override void Write(global::System.Text.Json.Utf8JsonWriter writer, global::Monify.Testing.Structs.Simple value, global::System.Text.Json.JsonSerializerOptions options)
                             {
+                                if (global::System.Object.ReferenceEquals(writer, null))
+                                {
+                                    throw new global::System.ArgumentNullException("writer", "The JSON writer cannot be null.");
+                                }
+
+                                if (global::System.Object.ReferenceEquals(value, null))
+                                {
+                                    throw new global::System.ArgumentNullException("value", "The value to serialize cannot be null.");
+                                }
+
                                 global::System.Text.Json.JsonSerializer.Serialize<int>(writer, value._value, options);
                             }
                         }
@@ -74,7 +84,7 @@ internal static partial class Simple
                         {
                             if (global::System.Object.ReferenceEquals(subject, null))
                             {
-                                throw new global::System.ArgumentNullException("subject");
+                                throw new global::System.ArgumentNullException("subject", "The subject cannot be null.");
                             }
 
                             return subject._value;
@@ -427,12 +437,12 @@ internal static partial class Simple
                         {
                             if (global::System.Object.ReferenceEquals(left, null))
                             {
-                                throw new global::System.ArgumentNullException("left");
+                                throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             if (global::System.Object.ReferenceEquals(right, null))
                             {
-                                throw new global::System.ArgumentNullException("right");
+                                throw new global::System.ArgumentNullException("right", "The right operand cannot be null.");
                             }
 
                             return new global::Monify.Testing.Structs.Simple(left._value + right._value);
@@ -459,12 +469,12 @@ internal static partial class Simple
                         {
                             if (global::System.Object.ReferenceEquals(left, null))
                             {
-                                throw new global::System.ArgumentNullException("left");
+                                throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             if (global::System.Object.ReferenceEquals(right, null))
                             {
-                                throw new global::System.ArgumentNullException("right");
+                                throw new global::System.ArgumentNullException("right", "The right operand cannot be null.");
                             }
 
                             return new global::Monify.Testing.Structs.Simple(left._value & right._value);
@@ -491,12 +501,12 @@ internal static partial class Simple
                         {
                             if (global::System.Object.ReferenceEquals(left, null))
                             {
-                                throw new global::System.ArgumentNullException("left");
+                                throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             if (global::System.Object.ReferenceEquals(right, null))
                             {
-                                throw new global::System.ArgumentNullException("right");
+                                throw new global::System.ArgumentNullException("right", "The right operand cannot be null.");
                             }
 
                             return new global::Monify.Testing.Structs.Simple(left._value | right._value);
@@ -523,12 +533,12 @@ internal static partial class Simple
                         {
                             if (global::System.Object.ReferenceEquals(left, null))
                             {
-                                throw new global::System.ArgumentNullException("left");
+                                throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             if (global::System.Object.ReferenceEquals(right, null))
                             {
-                                throw new global::System.ArgumentNullException("right");
+                                throw new global::System.ArgumentNullException("right", "The right operand cannot be null.");
                             }
 
                             return new global::Monify.Testing.Structs.Simple(left._value / right._value);
@@ -555,12 +565,12 @@ internal static partial class Simple
                         {
                             if (global::System.Object.ReferenceEquals(left, null))
                             {
-                                throw new global::System.ArgumentNullException("left");
+                                throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             if (global::System.Object.ReferenceEquals(right, null))
                             {
-                                throw new global::System.ArgumentNullException("right");
+                                throw new global::System.ArgumentNullException("right", "The right operand cannot be null.");
                             }
 
                             return new global::Monify.Testing.Structs.Simple(left._value ^ right._value);
@@ -587,12 +597,12 @@ internal static partial class Simple
                         {
                             if (global::System.Object.ReferenceEquals(left, null))
                             {
-                                throw new global::System.ArgumentNullException("left");
+                                throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             if (global::System.Object.ReferenceEquals(right, null))
                             {
-                                throw new global::System.ArgumentNullException("right");
+                                throw new global::System.ArgumentNullException("right", "The right operand cannot be null.");
                             }
 
                             return (bool)(left._value > right._value);
@@ -619,12 +629,12 @@ internal static partial class Simple
                         {
                             if (global::System.Object.ReferenceEquals(left, null))
                             {
-                                throw new global::System.ArgumentNullException("left");
+                                throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             if (global::System.Object.ReferenceEquals(right, null))
                             {
-                                throw new global::System.ArgumentNullException("right");
+                                throw new global::System.ArgumentNullException("right", "The right operand cannot be null.");
                             }
 
                             return (bool)(left._value >= right._value);
@@ -651,7 +661,7 @@ internal static partial class Simple
                         {
                             if (global::System.Object.ReferenceEquals(left, null))
                             {
-                                throw new global::System.ArgumentNullException("left");
+                                throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             return new global::Monify.Testing.Structs.Simple(left._value << right);
@@ -678,12 +688,12 @@ internal static partial class Simple
                         {
                             if (global::System.Object.ReferenceEquals(left, null))
                             {
-                                throw new global::System.ArgumentNullException("left");
+                                throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             if (global::System.Object.ReferenceEquals(right, null))
                             {
-                                throw new global::System.ArgumentNullException("right");
+                                throw new global::System.ArgumentNullException("right", "The right operand cannot be null.");
                             }
 
                             return (bool)(left._value < right._value);
@@ -710,12 +720,12 @@ internal static partial class Simple
                         {
                             if (global::System.Object.ReferenceEquals(left, null))
                             {
-                                throw new global::System.ArgumentNullException("left");
+                                throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             if (global::System.Object.ReferenceEquals(right, null))
                             {
-                                throw new global::System.ArgumentNullException("right");
+                                throw new global::System.ArgumentNullException("right", "The right operand cannot be null.");
                             }
 
                             return (bool)(left._value <= right._value);
@@ -742,12 +752,12 @@ internal static partial class Simple
                         {
                             if (global::System.Object.ReferenceEquals(left, null))
                             {
-                                throw new global::System.ArgumentNullException("left");
+                                throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             if (global::System.Object.ReferenceEquals(right, null))
                             {
-                                throw new global::System.ArgumentNullException("right");
+                                throw new global::System.ArgumentNullException("right", "The right operand cannot be null.");
                             }
 
                             return new global::Monify.Testing.Structs.Simple(left._value % right._value);
@@ -774,12 +784,12 @@ internal static partial class Simple
                         {
                             if (global::System.Object.ReferenceEquals(left, null))
                             {
-                                throw new global::System.ArgumentNullException("left");
+                                throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             if (global::System.Object.ReferenceEquals(right, null))
                             {
-                                throw new global::System.ArgumentNullException("right");
+                                throw new global::System.ArgumentNullException("right", "The right operand cannot be null.");
                             }
 
                             return new global::Monify.Testing.Structs.Simple(left._value * right._value);
@@ -806,7 +816,7 @@ internal static partial class Simple
                         {
                             if (global::System.Object.ReferenceEquals(left, null))
                             {
-                                throw new global::System.ArgumentNullException("left");
+                                throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             return new global::Monify.Testing.Structs.Simple(left._value >> right);
@@ -833,12 +843,12 @@ internal static partial class Simple
                         {
                             if (global::System.Object.ReferenceEquals(left, null))
                             {
-                                throw new global::System.ArgumentNullException("left");
+                                throw new global::System.ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             if (global::System.Object.ReferenceEquals(right, null))
                             {
-                                throw new global::System.ArgumentNullException("right");
+                                throw new global::System.ArgumentNullException("right", "The right operand cannot be null.");
                             }
 
                             return new global::Monify.Testing.Structs.Simple(left._value - right._value);
@@ -865,7 +875,7 @@ internal static partial class Simple
                         {
                             if (global::System.Object.ReferenceEquals(subject, null))
                             {
-                                throw new global::System.ArgumentNullException("subject");
+                                throw new global::System.ArgumentNullException("subject", "The subject cannot be null.");
                             }
 
                             int value = subject._value;
@@ -894,7 +904,7 @@ internal static partial class Simple
                         {
                             if (global::System.Object.ReferenceEquals(subject, null))
                             {
-                                throw new global::System.ArgumentNullException("subject");
+                                throw new global::System.ArgumentNullException("subject", "The subject cannot be null.");
                             }
 
                             int value = subject._value;
@@ -923,7 +933,7 @@ internal static partial class Simple
                         {
                             if (global::System.Object.ReferenceEquals(subject, null))
                             {
-                                throw new global::System.ArgumentNullException("subject");
+                                throw new global::System.ArgumentNullException("subject", "The subject cannot be null.");
                             }
 
                             return new global::Monify.Testing.Structs.Simple(~subject._value);
@@ -950,7 +960,7 @@ internal static partial class Simple
                         {
                             if (global::System.Object.ReferenceEquals(subject, null))
                             {
-                                throw new global::System.ArgumentNullException("subject");
+                                throw new global::System.ArgumentNullException("subject", "The subject cannot be null.");
                             }
 
                             return new global::Monify.Testing.Structs.Simple(-subject._value);
@@ -977,7 +987,7 @@ internal static partial class Simple
                         {
                             if (global::System.Object.ReferenceEquals(subject, null))
                             {
-                                throw new global::System.ArgumentNullException("subject");
+                                throw new global::System.ArgumentNullException("subject", "The subject cannot be null.");
                             }
 
                             return new global::Monify.Testing.Structs.Simple(+subject._value);

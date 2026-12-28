@@ -3,10 +3,13 @@ namespace Monify.Syntax
     using System.Collections.Generic;
     using System.Collections.Immutable;
     using System.Threading;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.CSharp.Syntax;
     using Monify.Model;
     using Monify.Semantics;
+
+    using static Monify.Syntax.TypeDeclarationSyntaxExtensions_ToSubject_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="TypeDeclarationSyntax"/>.
@@ -35,9 +38,12 @@ namespace Monify.Syntax
         /// </returns>
         public static Subject ToSubject(this TypeDeclarationSyntax syntax, Compilation compilation, CancellationToken cancellationToken)
         {
+            _ = syntax.MustNotBeNull(message: ToSubjectSyntaxRequired);
+            _ = compilation.MustNotBeNull(message: ToSubjectCompilationRequired);
+
             var nesting = new Stack<Nesting>();
 
-            if (syntax is null || !syntax.IsPartial())
+            if (!syntax.IsPartial())
             {
                 return default;
             }

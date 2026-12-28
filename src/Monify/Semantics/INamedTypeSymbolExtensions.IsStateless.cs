@@ -1,8 +1,11 @@
 namespace Monify.Semantics
 {
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Monify.Visitors;
+
+    using static Monify.Semantics.INamedTypeSymbolExtensions_IsStateless_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -33,6 +36,9 @@ namespace Monify.Semantics
         /// </remarks>
         public static bool IsStateless(this INamedTypeSymbol subject, ITypeSymbol value, out bool hasFieldForEncapsulatedValue)
         {
+            _ = subject.MustNotBeNull(message: IsStatelessSubjectRequired);
+            _ = value.MustNotBeNull(message: IsStatelessValueRequired);
+
             IFieldSymbol[] fields = subject
                 .GetMembers()
                 .Where(member => member.Kind == SymbolKind.Field && !member.IsStatic)
@@ -40,16 +46,15 @@ namespace Monify.Semantics
                 .Where(field => !field.IsImplicitlyDeclared || IsExplicitlyDeclaredBackingField(field))
                 .ToArray();
 
-            hasFieldForEncapsulatedValue = value is object
-                && fields.Any(field => field.Name.Equals(GenerateValueFieldWhenEncapsulatedVisited.Name)
-                    && SymbolEqualityComparer.IncludeNullability.Equals(field.Type, value));
+            hasFieldForEncapsulatedValue = fields.Any(field => field.Name.Equals(GenerateValueFieldWhenEncapsulatedVisited.Name)
+                && SymbolEqualityComparer.IncludeNullability.Equals(field.Type, value));
 
             if (fields.Length == ExpectedFieldsForStatelessType)
             {
                 return true;
             }
 
-            if (value is object && fields.Length == ExpectedFieldsWhenFieldIsAlreadyDefined)
+            if (fields.Length == ExpectedFieldsWhenFieldIsAlreadyDefined)
             {
                 IFieldSymbol field = fields[OffsetForFieldWhenAlreadyDefined];
 

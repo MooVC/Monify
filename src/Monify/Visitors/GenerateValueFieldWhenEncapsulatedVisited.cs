@@ -1,11 +1,13 @@
 namespace Monify.Visitors
 {
     using System.Collections.Generic;
+    using Light.GuardClauses;
     using Monify.Model;
     using Monify.Syntax;
     using MooVC.Syntax.CSharp;
 
     using static Monify.Model.Subject;
+    using static Monify.Visitors.GenerateValueFieldWhenEncapsulatedVisited_Resources;
     using EncapsulatedNode = Monify.Model.Subject.Graph.EncapsulatedValues.Encapsulated;
 
     /// <summary>
@@ -21,6 +23,13 @@ namespace Monify.Visitors
 
         /// <inheritdoc/>
         public IEnumerable<Source> Observe(EncapsulatedNode instance)
+        {
+            _ = instance.MustNotBeNull(message: ObserveInstanceRequired);
+
+            return Generate(instance);
+        }
+
+        private static IEnumerable<Source> Generate(EncapsulatedNode instance)
         {
             Subject subject = instance._Root;
 

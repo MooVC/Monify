@@ -9,6 +9,46 @@ using Monify.Semantics;
 public sealed class WhenGetEncapsulatedIsCalled
 {
     [Test]
+    public void GivenNullSubjectThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => INamedTypeSymbolExtensions.GetEncapsulated(null!, GuardInputs.Compilation, GuardInputs.Model, GuardInputs.Symbol);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_GetEncapsulated_Resources.GetEncapsulatedSubjectRequired);
+    }
+
+    [Test]
+    public void GivenNullCompilationThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => INamedTypeSymbolExtensions.GetEncapsulated(GuardInputs.Symbol, null!, GuardInputs.Model, GuardInputs.Symbol);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "compilation", INamedTypeSymbolExtensions_GetEncapsulated_Resources.GetEncapsulatedCompilationRequired);
+    }
+
+    [Test]
+    public void GivenNullModelThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => INamedTypeSymbolExtensions.GetEncapsulated(GuardInputs.Symbol, GuardInputs.Compilation, null!, GuardInputs.Symbol);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "model", INamedTypeSymbolExtensions_GetEncapsulated_Resources.GetEncapsulatedModelRequired);
+    }
+
+    [Test]
+    public void GivenNullValueThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => INamedTypeSymbolExtensions.GetEncapsulated(GuardInputs.Symbol, GuardInputs.Compilation, GuardInputs.Model, null!);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "value", INamedTypeSymbolExtensions_GetEncapsulated_Resources.GetEncapsulatedValueRequired);
+    }
+
+    [Test]
     public void GivenEncapsulatedStringThenBuiltInBinaryOperatorsAreCaptured()
     {
         // Arrange

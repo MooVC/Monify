@@ -2,11 +2,13 @@ namespace Monify.Visitors
 {
     using System;
     using System.Collections.Generic;
+    using Light.GuardClauses;
     using Monify.Model;
     using Monify.Syntax;
     using static Monify.Model.Subject;
 
     using static Monify.Syntax.EquatableMemberSyntax_Resources;
+    using static Monify.Visitors.GenerateEquatableMembersWhenEncapsulatedVisited_Resources;
 
     /// <summary>
     /// Generates equatable members for comparison with the encapsulated type.
@@ -17,6 +19,8 @@ namespace Monify.Visitors
         /// <inheritdoc/>
         public IEnumerable<Source> Observe(Subject.Graph.EncapsulatedValues.Encapsulated instance)
         {
+            _ = instance.MustNotBeNull(message: ObserveInstanceRequired);
+
             Encapsulated encapsulated = instance._Value;
             string hint = instance._Index == IndexForEncapsulatedValue
                 ? "Value"

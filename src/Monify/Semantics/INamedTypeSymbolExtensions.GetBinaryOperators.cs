@@ -3,8 +3,11 @@ namespace Monify.Semantics
     using System.Collections.Generic;
     using System.Collections.Immutable;
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Monify.Model;
+
+    using static Monify.Semantics.INamedTypeSymbolExtensions_GetBinaryOperators_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -73,6 +76,10 @@ namespace Monify.Semantics
             Compilation compilation,
             INamedTypeSymbol subject)
         {
+            _ = encapsulated.MustNotBeNull(message: GetBinaryOperatorsEncapsulatedRequired);
+            _ = compilation.MustNotBeNull(message: GetBinaryOperatorsCompilationRequired);
+            _ = subject.MustNotBeNull(message: GetBinaryOperatorsSubjectRequired);
+
             ImmutableArray<BinaryOperator>.Builder binaryOperators = ImmutableArray.CreateBuilder<BinaryOperator>();
 
             AddBuiltInBinaryOperators(binaryOperators, compilation, encapsulated, subject);

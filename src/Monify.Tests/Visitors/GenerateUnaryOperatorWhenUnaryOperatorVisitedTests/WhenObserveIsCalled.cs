@@ -8,6 +8,16 @@ using UnaryOperatorsNode = Monify.Model.Subject.Graph.EncapsulatedValues.Encapsu
 public sealed class WhenObserveIsCalled
 {
     [Test]
+    public void GivenNullInstanceThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => new GenerateUnaryOperatorWhenUnaryOperatorVisited().Observe(null!);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "instance", GenerateUnaryOperatorWhenUnaryOperatorVisited_Resources.ObserveInstanceRequired);
+    }
+
+    [Test]
     public void GivenPassthroughUnaryOperatorThenHintIncludesEncapsulatedIndex()
     {
         // Arrange
@@ -92,6 +102,23 @@ public sealed class WhenObserveIsCalled
         increment.Code.ShouldContain("new Sample(++value)");
         truth.Code.ShouldContain("operator true");
         truth.Code.ShouldContain("return (bool)subject._value ? true : false;");
+    }
+
+    [Test]
+    public void GivenUnsupportedOperatorThenTheExceptionIdentifiesTheSymbol()
+    {
+        // Arrange
+        const string symbol = "?";
+        Subject subject = TestSubject.Create();
+        subject.EncapsulatedValues[0].UnaryOperators = [new UnaryOperator { Symbol = symbol }];
+        var visitor = new GenerateUnaryOperatorWhenUnaryOperatorVisited();
+
+        // Act
+        Action act = () => _ = visitor.Observe(OperatorAt(subject)).Single();
+
+        // Assert
+        string expected = string.Format(GenerateUnaryOperatorWhenUnaryOperatorVisited_Resources.ApplyOperatorNotSupported, symbol);
+        act.ShouldThrow<NotSupportedException>().Message.ShouldBe(expected);
     }
 
     private static UnaryOperatorsNode.UnaryOperator OperatorAt(Subject subject, int encapsulatedIndex = 0, int operatorIndex = 0)

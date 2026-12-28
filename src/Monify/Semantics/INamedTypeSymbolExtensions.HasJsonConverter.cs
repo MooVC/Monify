@@ -1,6 +1,9 @@
 namespace Monify.Semantics
 {
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Monify.Semantics.INamedTypeSymbolExtensions_HasJsonConverter_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -20,6 +23,8 @@ namespace Monify.Semantics
         /// </returns>
         public static bool HasJsonConverter(this INamedTypeSymbol subject)
         {
+            _ = subject.MustNotBeNull(message: HasJsonConverterSubjectRequired);
+
             return subject.HasAttribute(candidate => IsJsonConverterAttribute(candidate.AttributeClass));
         }
 

@@ -7,6 +7,16 @@ using MethodsNode = Monify.Model.Subject.Graph.EncapsulatedValues.Encapsulated.M
 public sealed class WhenObserveIsCalled
 {
     [Test]
+    public void GivenNullInstanceThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => new GeneratePassthroughMethodWhenPassthroughMethodVisited().Observe(null!);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "instance", GeneratePassthroughMethodWhenPassthroughMethodVisited_Resources.ObserveInstanceRequired);
+    }
+
+    [Test]
     public void GivenMethodsThenSourcesAreGenerated()
     {
         // Arrange

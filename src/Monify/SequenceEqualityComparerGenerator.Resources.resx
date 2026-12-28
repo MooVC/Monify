@@ -28,4 +28,8 @@ return Equals(left.GetEnumerator(), right.GetEnumerator());</value></data><data 
     }
 }
 
-return !right.MoveNext();</value></data><data name="GetHashCodeBody" xml:space="preserve"><value>return global::Monify.Internal.HashCode.Combine(enumerable);</value></data></root>
+return !right.MoveNext();</value></data><data name="GetHashCodeBody" xml:space="preserve"><value>return global::Monify.Internal.HashCode.Combine(enumerable);</value></data>
+  <data name="InitializeContextRequired" xml:space="preserve">
+    <value>The generator requires a context supplied by Roslyn.</value>
+  </data>
+</root>

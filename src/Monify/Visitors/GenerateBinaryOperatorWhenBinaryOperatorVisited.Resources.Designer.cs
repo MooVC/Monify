@@ -63,7 +63,7 @@ namespace Monify.Visitors {
         /// <summary>
         ///   Looks up a localized string similar to if (global::System.Object.ReferenceEquals({0}, null))
         ///{{
-        ///    throw new global::System.ArgumentNullException(&quot;{0}&quot;);
+        ///    throw new global::System.ArgumentNullException(&quot;{0}&quot;, &quot;The {0} operand cannot be null.&quot;);
         ///}}.
         /// </summary>
         internal static string GuardSource {
@@ -98,5 +98,15 @@ namespace Monify.Visitors {
                 return ResourceManager.GetString("ValueResultSource", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A graph node is required to generate the binary operator.
+        /// </summary>
+        internal static string ObserveInstanceRequired {
+            get {
+                return ResourceManager.GetString("ObserveInstanceRequired", resourceCulture);
+            }
+        }
+
     }
 }

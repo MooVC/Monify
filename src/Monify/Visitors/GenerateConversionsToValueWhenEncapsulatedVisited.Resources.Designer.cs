@@ -63,7 +63,7 @@ namespace Monify.Visitors {
         /// <summary>
         ///   Looks up a localized string similar to if (global::System.Object.ReferenceEquals(subject, null))
         ///{
-        ///    throw new global::System.ArgumentNullException(&quot;subject&quot;);
+        ///    throw new global::System.ArgumentNullException(&quot;subject&quot;, &quot;The subject cannot be null.&quot;);
         ///}
         ///
         ///return subject._value;.
@@ -73,5 +73,15 @@ namespace Monify.Visitors {
                 return ResourceManager.GetString("ConversionSource", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The encapsulated value node is required to generate a conversion to the underlying type.
+        /// </summary>
+        internal static string ObserveInstanceRequired {
+            get {
+                return ResourceManager.GetString("ObserveInstanceRequired", resourceCulture);
+            }
+        }
+
     }
 }

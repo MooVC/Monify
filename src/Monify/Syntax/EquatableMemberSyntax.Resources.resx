@@ -142,4 +142,16 @@ return {0};</value>
   <data name="SubjectEqualitySource" xml:space="preserve">
     <value>Equals(other.{0})</value>
   </data>
+  <data name="CreateImplementationRequired" xml:space="preserve">
+    <value>A function that supplies the equality implementation is required.</value>
+  </data>
+  <data name="CreateNameRequired" xml:space="preserve">
+    <value>A name is required for the equality member.</value>
+  </data>
+  <data name="CreateSubjectRequired" xml:space="preserve">
+    <value>A subject is required to generate the member.</value>
+  </data>
+  <data name="CreateTypeRequired" xml:space="preserve">
+    <value>A type name is required.</value>
+  </data>
 </root>

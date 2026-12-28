@@ -122,14 +122,18 @@
   </data>
 <data name="ValueCopyOperatorSource" xml:space="preserve"><value>if (global::System.Object.ReferenceEquals(subject, null))
 {{
-    throw new global::System.ArgumentNullException("subject");
+    throw new global::System.ArgumentNullException("subject", "The subject cannot be null.");
 }}
 
 {0} value = subject._value;
 
 {1}</value></data><data name="OperatorSource" xml:space="preserve"><value>if (global::System.Object.ReferenceEquals(subject, null))
 {{
-    throw new global::System.ArgumentNullException("subject");
+    throw new global::System.ArgumentNullException("subject", "The subject cannot be null.");
 }}
 
-{0}</value></data><data name="FalseOperationSource" xml:space="preserve"><value>{0} ? false : true</value></data><data name="OperationSource" xml:space="preserve"><value>{0}{1}</value></data><data name="SubjectResultSource" xml:space="preserve"><value>return new {0}({1});</value></data><data name="TrueOperationSource" xml:space="preserve"><value>{0} ? true : false</value></data><data name="ValueResultSource" xml:space="preserve"><value>return ({0}){1};</value></data></root>
+{0}</value></data><data name="FalseOperationSource" xml:space="preserve"><value>{0} ? false : true</value></data><data name="OperationSource" xml:space="preserve"><value>{0}{1}</value></data><data name="SubjectResultSource" xml:space="preserve"><value>return new {0}({1});</value></data><data name="TrueOperationSource" xml:space="preserve"><value>{0} ? true : false</value></data><data name="ValueResultSource" xml:space="preserve"><value>return ({0}){1};</value></data>
+  <data name="ObserveInstanceRequired" xml:space="preserve">
+    <value>A graph node is required to generate the unary operator.</value>
+  </data>
+</root>

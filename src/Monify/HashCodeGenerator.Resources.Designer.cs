@@ -86,5 +86,15 @@ namespace Monify {
                 return ResourceManager.GetString("PerformCombineBody", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The generator requires a context supplied by Roslyn.
+        /// </summary>
+        internal static string InitializeContextRequired {
+            get {
+                return ResourceManager.GetString("InitializeContextRequired", resourceCulture);
+            }
+        }
+
     }
 }

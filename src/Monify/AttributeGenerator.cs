@@ -2,11 +2,14 @@ namespace Monify
 {
     using System;
     using System.Text;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.CSharp;
     using Microsoft.CodeAnalysis.Text;
     using MooVC.Syntax;
     using MooVC.Syntax.CSharp;
+
+    using static Monify.AttributeGenerator_Resources;
     using Attribute = System.Attribute;
     using Type = System.Type;
 
@@ -35,6 +38,8 @@ namespace Monify
         /// <inheritdoc/>
         public void Initialize(IncrementalGeneratorInitializationContext context)
         {
+            _ = context.MustNotBeDefault(message: InitializeContextRequired);
+
             context.RegisterSourceOutput(context.ParseOptionsProvider, (productionContext, options) =>
             {
                 if (options is CSharpParseOptions csharp && csharp.LanguageVersion >= LanguageVersion.CSharp11)

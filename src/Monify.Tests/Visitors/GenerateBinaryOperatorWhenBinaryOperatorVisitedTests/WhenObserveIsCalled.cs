@@ -8,6 +8,16 @@ using BinaryOperatorsNode = Monify.Model.Subject.Graph.EncapsulatedValues.Encaps
 public sealed class WhenObserveIsCalled
 {
     [Test]
+    public void GivenNullInstanceThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => new GenerateBinaryOperatorWhenBinaryOperatorVisited().Observe(null!);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "instance", GenerateBinaryOperatorWhenBinaryOperatorVisited_Resources.ObserveInstanceRequired);
+    }
+
+    [Test]
     public void GivenBinaryOperatorsThenSourceIsGenerated()
     {
         // Arrange
@@ -69,8 +79,8 @@ public sealed class WhenObserveIsCalled
         addition.Code.ShouldContain("operator +(global::Sample left, global::Sample right)");
         addition.Code.ShouldContain("new global::Sample(left._value + right._value)");
         subtraction.Code.ShouldContain("operator -(global::Sample left, int right)");
-        subtraction.Code.ShouldContain("throw new global::System.ArgumentNullException(\"left\")");
-        oneSidedGuardSource.ShouldContain("throw new global::System.ArgumentNullException(\"left\");\n        }\n\n        return new global::Sample(left._value - right);");
+        subtraction.Code.ShouldContain("throw new global::System.ArgumentNullException(\"left\", \"The left operand cannot be null.\")");
+        oneSidedGuardSource.ShouldContain("throw new global::System.ArgumentNullException(\"left\", \"The left operand cannot be null.\");\n        }\n\n        return new global::Sample(left._value - right);");
         comparison.Code.ShouldContain("operator >(int left, global::Sample right)");
         comparison.Code.ShouldContain("return (bool)(left > right._value);");
     }

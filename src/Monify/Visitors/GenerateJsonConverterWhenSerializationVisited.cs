@@ -1,6 +1,7 @@
 namespace Monify.Visitors
 {
     using System.Collections.Generic;
+    using Light.GuardClauses;
     using Monify.Model;
     using Monify.Syntax;
     using MooVC.Syntax;
@@ -18,6 +19,13 @@ namespace Monify.Visitors
     {
         /// <inheritdoc/>
         public IEnumerable<Source> Observe(Subject.Graph.Serialization instance)
+        {
+            _ = instance.MustNotBeNull(message: ObserveInstanceRequired);
+
+            return Generate(instance);
+        }
+
+        private static IEnumerable<Source> Generate(Subject.Graph.Serialization instance)
         {
             Subject subject = instance._Root;
             Serialization serialization = instance._Value;

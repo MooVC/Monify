@@ -5,6 +5,16 @@ using Monify.Model;
 public sealed class WhenObserveIsCalled
 {
     [Test]
+    public void GivenNullInstanceThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => new GenerateEqualityOperatorsWhenEncapsulatedVisited().Observe(null!);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "instance", GenerateEqualityOperatorsWhenEncapsulatedVisited_Resources.ObserveInstanceRequired);
+    }
+
+    [Test]
     public void GivenEncapsulatedTypesWithOperatorsThenNoSourceIsGenerated()
     {
         // Arrange

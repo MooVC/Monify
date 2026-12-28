@@ -45,6 +45,16 @@ internal static partial class Simple
 
                             public override void Write(global::System.Text.Json.Utf8JsonWriter writer, Simple value, global::System.Text.Json.JsonSerializerOptions options)
                             {
+                                if (global::System.Object.ReferenceEquals(writer, null))
+                                {
+                                    throw new global::System.ArgumentNullException("writer", "The JSON writer cannot be null.");
+                                }
+
+                                if (global::System.Object.ReferenceEquals(value, null))
+                                {
+                                    throw new global::System.ArgumentNullException("value", "The value to serialize cannot be null.");
+                                }
+
                                 global::System.Text.Json.JsonSerializer.Serialize<int>(writer, value._value, options);
                             }
                         }
@@ -68,7 +78,7 @@ internal static partial class Simple
                         {
                             if (ReferenceEquals(subject, null))
                             {
-                                throw new ArgumentNullException("subject");
+                                throw new ArgumentNullException("subject", "The subject cannot be null.");
                             }
 
                             return subject._value;
@@ -248,12 +258,12 @@ internal static partial class Simple
                         {
                             if (ReferenceEquals(left, null))
                             {
-                                throw new ArgumentNullException("left");
+                                throw new ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             if (ReferenceEquals(right, null))
                             {
-                                throw new ArgumentNullException("right");
+                                throw new ArgumentNullException("right", "The right operand cannot be null.");
                             }
 
                             return new Simple(left._value + right._value);
@@ -277,12 +287,12 @@ internal static partial class Simple
                         {
                             if (ReferenceEquals(left, null))
                             {
-                                throw new ArgumentNullException("left");
+                                throw new ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             if (ReferenceEquals(right, null))
                             {
-                                throw new ArgumentNullException("right");
+                                throw new ArgumentNullException("right", "The right operand cannot be null.");
                             }
 
                             return new Simple(left._value & right._value);
@@ -306,12 +316,12 @@ internal static partial class Simple
                         {
                             if (ReferenceEquals(left, null))
                             {
-                                throw new ArgumentNullException("left");
+                                throw new ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             if (ReferenceEquals(right, null))
                             {
-                                throw new ArgumentNullException("right");
+                                throw new ArgumentNullException("right", "The right operand cannot be null.");
                             }
 
                             return new Simple(left._value | right._value);
@@ -335,12 +345,12 @@ internal static partial class Simple
                         {
                             if (ReferenceEquals(left, null))
                             {
-                                throw new ArgumentNullException("left");
+                                throw new ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             if (ReferenceEquals(right, null))
                             {
-                                throw new ArgumentNullException("right");
+                                throw new ArgumentNullException("right", "The right operand cannot be null.");
                             }
 
                             return new Simple(left._value / right._value);
@@ -364,12 +374,12 @@ internal static partial class Simple
                         {
                             if (ReferenceEquals(left, null))
                             {
-                                throw new ArgumentNullException("left");
+                                throw new ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             if (ReferenceEquals(right, null))
                             {
-                                throw new ArgumentNullException("right");
+                                throw new ArgumentNullException("right", "The right operand cannot be null.");
                             }
 
                             return new Simple(left._value ^ right._value);
@@ -393,12 +403,12 @@ internal static partial class Simple
                         {
                             if (ReferenceEquals(left, null))
                             {
-                                throw new ArgumentNullException("left");
+                                throw new ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             if (ReferenceEquals(right, null))
                             {
-                                throw new ArgumentNullException("right");
+                                throw new ArgumentNullException("right", "The right operand cannot be null.");
                             }
 
                             return (bool)(left._value > right._value);
@@ -422,12 +432,12 @@ internal static partial class Simple
                         {
                             if (ReferenceEquals(left, null))
                             {
-                                throw new ArgumentNullException("left");
+                                throw new ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             if (ReferenceEquals(right, null))
                             {
-                                throw new ArgumentNullException("right");
+                                throw new ArgumentNullException("right", "The right operand cannot be null.");
                             }
 
                             return (bool)(left._value >= right._value);
@@ -451,7 +461,7 @@ internal static partial class Simple
                         {
                             if (ReferenceEquals(left, null))
                             {
-                                throw new ArgumentNullException("left");
+                                throw new ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             return new Simple(left._value << right);
@@ -475,12 +485,12 @@ internal static partial class Simple
                         {
                             if (ReferenceEquals(left, null))
                             {
-                                throw new ArgumentNullException("left");
+                                throw new ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             if (ReferenceEquals(right, null))
                             {
-                                throw new ArgumentNullException("right");
+                                throw new ArgumentNullException("right", "The right operand cannot be null.");
                             }
 
                             return (bool)(left._value < right._value);
@@ -504,12 +514,12 @@ internal static partial class Simple
                         {
                             if (ReferenceEquals(left, null))
                             {
-                                throw new ArgumentNullException("left");
+                                throw new ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             if (ReferenceEquals(right, null))
                             {
-                                throw new ArgumentNullException("right");
+                                throw new ArgumentNullException("right", "The right operand cannot be null.");
                             }
 
                             return (bool)(left._value <= right._value);
@@ -533,12 +543,12 @@ internal static partial class Simple
                         {
                             if (ReferenceEquals(left, null))
                             {
-                                throw new ArgumentNullException("left");
+                                throw new ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             if (ReferenceEquals(right, null))
                             {
-                                throw new ArgumentNullException("right");
+                                throw new ArgumentNullException("right", "The right operand cannot be null.");
                             }
 
                             return new Simple(left._value % right._value);
@@ -562,12 +572,12 @@ internal static partial class Simple
                         {
                             if (ReferenceEquals(left, null))
                             {
-                                throw new ArgumentNullException("left");
+                                throw new ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             if (ReferenceEquals(right, null))
                             {
-                                throw new ArgumentNullException("right");
+                                throw new ArgumentNullException("right", "The right operand cannot be null.");
                             }
 
                             return new Simple(left._value * right._value);
@@ -591,7 +601,7 @@ internal static partial class Simple
                         {
                             if (ReferenceEquals(left, null))
                             {
-                                throw new ArgumentNullException("left");
+                                throw new ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             return new Simple(left._value >> right);
@@ -615,12 +625,12 @@ internal static partial class Simple
                         {
                             if (ReferenceEquals(left, null))
                             {
-                                throw new ArgumentNullException("left");
+                                throw new ArgumentNullException("left", "The left operand cannot be null.");
                             }
 
                             if (ReferenceEquals(right, null))
                             {
-                                throw new ArgumentNullException("right");
+                                throw new ArgumentNullException("right", "The right operand cannot be null.");
                             }
 
                             return new Simple(left._value - right._value);
@@ -644,7 +654,7 @@ internal static partial class Simple
                         {
                             if (ReferenceEquals(subject, null))
                             {
-                                throw new ArgumentNullException("subject");
+                                throw new ArgumentNullException("subject", "The subject cannot be null.");
                             }
 
                             int value = subject._value;
@@ -670,7 +680,7 @@ internal static partial class Simple
                         {
                             if (ReferenceEquals(subject, null))
                             {
-                                throw new ArgumentNullException("subject");
+                                throw new ArgumentNullException("subject", "The subject cannot be null.");
                             }
 
                             int value = subject._value;
@@ -696,7 +706,7 @@ internal static partial class Simple
                         {
                             if (ReferenceEquals(subject, null))
                             {
-                                throw new ArgumentNullException("subject");
+                                throw new ArgumentNullException("subject", "The subject cannot be null.");
                             }
 
                             return new Simple(~subject._value);
@@ -720,7 +730,7 @@ internal static partial class Simple
                         {
                             if (ReferenceEquals(subject, null))
                             {
-                                throw new ArgumentNullException("subject");
+                                throw new ArgumentNullException("subject", "The subject cannot be null.");
                             }
 
                             return new Simple(-subject._value);
@@ -744,7 +754,7 @@ internal static partial class Simple
                         {
                             if (ReferenceEquals(subject, null))
                             {
-                                throw new ArgumentNullException("subject");
+                                throw new ArgumentNullException("subject", "The subject cannot be null.");
                             }
 
                             return new Simple(+subject._value);

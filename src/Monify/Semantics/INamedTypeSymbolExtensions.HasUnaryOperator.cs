@@ -1,7 +1,10 @@
 namespace Monify.Semantics
 {
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Monify.Semantics.INamedTypeSymbolExtensions_HasUnaryOperator_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -14,7 +17,7 @@ namespace Monify.Semantics
         /// <param name="subject">
         /// The <paramref name="subject"/> to be checked.
         /// </param>
-        /// <param name="operator">
+        /// <param name="operatorName">
         /// The name of the operator to check.
         /// </param>
         /// <param name="returnType">
@@ -23,18 +26,22 @@ namespace Monify.Semantics
         /// <returns>
         /// <see langword="true"/> if the <paramref name="subject"/> declares the operator, otherwise <see langword="false"/>.
         /// </returns>
-        public static bool HasUnaryOperator(this INamedTypeSymbol subject, string @operator, ITypeSymbol returnType)
+        public static bool HasUnaryOperator(this INamedTypeSymbol subject, string operatorName, ITypeSymbol returnType)
         {
+            _ = subject.MustNotBeNull(message: HasUnaryOperatorSubjectRequired);
+            _ = operatorName.MustNotBeNullOrWhiteSpace(message: HasUnaryOperatorNameRequired);
+            _ = returnType.MustNotBeNull(message: HasUnaryOperatorReturnTypeRequired);
+
             return subject
                 .GetMembers()
                 .OfType<IMethodSymbol>()
-                .Any(method => method.IsUnaryOperator(@operator, returnType));
+                .Any(method => method.IsUnaryOperator(operatorName, returnType));
         }
 
-        private static bool IsUnaryOperator(this IMethodSymbol method, string @operator, ITypeSymbol returnType)
+        private static bool IsUnaryOperator(this IMethodSymbol method, string operatorName, ITypeSymbol returnType)
         {
             return (method.MethodKind == MethodKind.UserDefinedOperator || method.MethodKind == MethodKind.BuiltinOperator)
-                && method.Name == @operator
+                && method.Name == operatorName
                 && method.Parameters.Length == ExpectedParametersForUnaryOperator
                 && method.Parameters[0].Type.Equals(method.ContainingType, SymbolEqualityComparer.IncludeNullability)
                 && method.ReturnType.Equals(returnType, SymbolEqualityComparer.IncludeNullability);

@@ -1,6 +1,9 @@
 namespace Monify.Semantics
 {
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Monify.Semantics.INamedTypeSymbolExtensions_CanOverrideEquals_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -21,6 +24,8 @@ namespace Monify.Semantics
         /// </returns>
         public static bool CanOverrideEquals(this INamedTypeSymbol subject)
         {
+            _ = subject.MustNotBeNull(message: CanOverrideEqualsSubjectRequired);
+
             return subject.CanOverride(
                 nameof(Equals),
                 SpecialType.System_Boolean,

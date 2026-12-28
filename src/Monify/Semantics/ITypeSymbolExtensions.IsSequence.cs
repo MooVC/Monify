@@ -1,7 +1,10 @@
 namespace Monify.Semantics
 {
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Monify.Semantics.ITypeSymbolExtensions_IsSequence_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="ITypeSymbol"/>.
@@ -15,6 +18,8 @@ namespace Monify.Semantics
         /// <returns><see langword="true"/> if the <paramref name="type"/> represents a sequence, otherwise <see langword="false"/>.</returns>
         public static bool IsSequence(this ITypeSymbol type)
         {
+            _ = type.MustNotBeNull(message: IsSequenceTypeRequired);
+
             bool IsEnumerable(INamedTypeSymbol @interface)
             {
                 return @interface.OriginalDefinition.SpecialType == SpecialType.System_Collections_Generic_IEnumerable_T

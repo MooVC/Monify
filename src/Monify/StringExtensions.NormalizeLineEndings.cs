@@ -1,5 +1,9 @@
 namespace Monify
 {
+    using Light.GuardClauses;
+
+    using static Monify.StringExtensions_NormalizeLineEndings_Resources;
+
     /// <summary>
     /// Provides extensions relating to <see langword="string"/>.
     /// </summary>
@@ -16,6 +20,8 @@ namespace Monify
         /// </returns>
         public static string NormalizeLineEndings(this string input)
         {
+            _ = input.MustNotBeNull(message: NormalizeLineEndingsInputRequired);
+
             return input
                 .Replace("\r\n", "\n")
                 .Replace("\r", "\n");

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="IsSupportedNestingRequired" xml:space="preserve">
+    <value>A stack is required to collect containing types.</value>
+  </data>
+  <data name="IsSupportedSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check for supported containing types.</value>
+  </data>
+</root>

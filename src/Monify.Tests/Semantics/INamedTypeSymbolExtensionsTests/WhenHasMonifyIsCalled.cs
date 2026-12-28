@@ -7,6 +7,86 @@ using Monify.Semantics;
 public sealed class WhenHasMonifyIsCalled
 {
     [Test]
+    public void GivenNullSubjectWhenReadingTypeThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => INamedTypeSymbolExtensions.HasMonify(null!, GuardInputs.Model, out _);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_HasMonify_Resources.HasMonifySubjectRequired);
+    }
+
+    [Test]
+    public void GivenNullModelWhenReadingTypeThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => INamedTypeSymbolExtensions.HasMonify(GuardInputs.Symbol, null!, out _);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "model", INamedTypeSymbolExtensions_HasMonify_Resources.HasMonifyModelRequired);
+    }
+
+    [Test]
+    public void GivenNullSubjectWhenReadingPassthroughThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => INamedTypeSymbolExtensions.HasMonify(null!, GuardInputs.Model, out _, out _);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_HasMonify_Resources.HasMonifySubjectRequired);
+    }
+
+    [Test]
+    public void GivenNullModelWhenReadingPassthroughThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => INamedTypeSymbolExtensions.HasMonify(GuardInputs.Symbol, null!, out _, out _);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "model", INamedTypeSymbolExtensions_HasMonify_Resources.HasMonifyModelRequired);
+    }
+
+    [Test]
+    public void GivenNullSubjectWhenReadingDebuggerDisplayThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => INamedTypeSymbolExtensions.HasMonify(null!, GuardInputs.Model, out _, out _, out _);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_HasMonify_Resources.HasMonifySubjectRequired);
+    }
+
+    [Test]
+    public void GivenNullModelWhenReadingDebuggerDisplayThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => INamedTypeSymbolExtensions.HasMonify(GuardInputs.Symbol, null!, out _, out _, out _);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "model", INamedTypeSymbolExtensions_HasMonify_Resources.HasMonifyModelRequired);
+    }
+
+    [Test]
+    public void GivenNullSubjectWhenReadingTypeConverterThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => INamedTypeSymbolExtensions.HasMonify(null!, GuardInputs.Model, out _, out _, out _, out _);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_HasMonify_Resources.HasMonifySubjectRequired);
+    }
+
+    [Test]
+    public void GivenNullModelWhenReadingTypeConverterThenArgumentIsRejected()
+    {
+        // Arrange
+        Action act = () => INamedTypeSymbolExtensions.HasMonify(GuardInputs.Symbol, null!, out _, out _, out _, out _);
+
+        // Act & Assert
+        GuardAssertions.Null(act, "model", INamedTypeSymbolExtensions_HasMonify_Resources.HasMonifyModelRequired);
+    }
+
+    [Test]
     [Arguments(false)]
     [Arguments(true)]
     public void GivenAttributeOnAnotherPartialDeclarationThenBooleanSettingsAreReadFromItsTree(bool enabled)

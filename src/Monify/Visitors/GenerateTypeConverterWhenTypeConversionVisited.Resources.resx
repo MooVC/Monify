@@ -6,7 +6,12 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="AdapterCanConvertFromBody" xml:space="preserve"><value>return _converter.CanConvertFrom(context, sourceType);</value></data>
   <data name="AdapterCanConvertToBody" xml:space="preserve"><value>return _converter.CanConvertTo(context, destinationType);</value></data>
-  <data name="AdapterConstructorBody" xml:space="preserve"><value>global::System.Type converter = type.GetNestedType(
+  <data name="AdapterConstructorBody" xml:space="preserve"><value>if (global::System.Object.ReferenceEquals(type, null))
+{{
+    throw new global::System.ArgumentNullException("type", "The type of the wrapper cannot be null.");
+}}
+
+global::System.Type converter = type.GetNestedType(
     "{0}",
     global::System.Reflection.BindingFlags.Public | global::System.Reflection.BindingFlags.NonPublic);
 
@@ -32,7 +37,7 @@ _converter = (global::System.ComponentModel.TypeConverter)global::System.Activat
 }}</value></data>
   <data name="ConvertToBody" xml:space="preserve"><value>if (destinationType == null)
 {{
-    throw new global::System.ArgumentNullException("destinationType");
+    throw new global::System.ArgumentNullException("destinationType", "The destination type cannot be null.");
 }}
 
 if (value == null &amp;&amp; destinationType == typeof(string))
@@ -82,4 +87,7 @@ return _valueConverter.ConvertTo(context, culture, scalar, typeof(string));</val
   <data name="ThrowConvertFromSource" xml:space="preserve"><value>throw GetConvertFromException(value);</value></data>
   <data name="ValueConverterSource" xml:space="preserve"><value>global::System.ComponentModel.TypeDescriptor
     .GetConverter(typeof({0}))</value></data>
+  <data name="ObserveInstanceRequired" xml:space="preserve">
+    <value>A graph node is required to generate the type converter.</value>
+  </data>
 </root>

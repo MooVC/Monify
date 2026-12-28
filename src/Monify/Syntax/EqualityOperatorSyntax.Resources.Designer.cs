@@ -78,5 +78,33 @@ namespace Monify.Syntax {
                 return ResourceManager.GetString("EqualitySource", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A source file hint is required.
+        /// </summary>
+        internal static string CreateHintRequired {
+            get {
+                return ResourceManager.GetString("CreateHintRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The type of the right operand is required.
+        /// </summary>
+        internal static string CreateRightTypeRequired {
+            get {
+                return ResourceManager.GetString("CreateRightTypeRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A subject is required to generate the member.
+        /// </summary>
+        internal static string CreateSubjectRequired {
+            get {
+                return ResourceManager.GetString("CreateSubjectRequired", resourceCulture);
+            }
+        }
+
     }
 }

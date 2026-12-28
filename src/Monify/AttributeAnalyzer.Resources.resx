@@ -153,4 +153,7 @@
   <data name="SelfReferenceTitle" xml:space="preserve">
     <value>Type references itself</value>
   </data>
+  <data name="InitializeContextRequired" xml:space="preserve">
+    <value>An analysis context is required.</value>
+  </data>
 </root>
