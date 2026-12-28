@@ -26,6 +26,19 @@ public sealed class WhenConstructed
     }
 
     [Test]
+    public void GivenAnAttributeSuffixFollowedByCommentTextThenTheLiteralIsPreserved()
+    {
+        // Arrange
+        const string Code = "const string Label = \"Attribute/**/\";";
+
+        // Act
+        var source = new Source(Code, "Label");
+
+        // Assert
+        source.Code.ShouldBe(Code);
+    }
+
+    [Test]
     public void GivenCodeAndHintThenPropertiesAreSet()
     {
         // Arrange

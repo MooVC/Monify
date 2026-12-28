@@ -1,7 +1,6 @@
 namespace Monify
 {
     using Light.GuardClauses;
-    using Monify.Syntax;
     using MooVC.Syntax;
 
     using static Monify.Source_Resources;
@@ -39,7 +38,7 @@ namespace Monify
         /// <value>
         /// The contents of the source file.
         /// </value>
-        public string Code => Content.RemoveSpellingMarkers().NormalizeLineEndings();
+        public string Code => Content.ToString().NormalizeLineEndings();
 
         public Snippet Content { get; }
 

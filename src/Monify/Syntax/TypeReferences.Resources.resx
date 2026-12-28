@@ -3,7 +3,4 @@
   <data name="FromRoslynSpellingRequired" xml:space="preserve">
     <value>A type name is required.</value>
   </data>
-  <data name="RemoveSpellingMarkersCodeRequired" xml:space="preserve">
-    <value>A source code snippet is required.</value>
-  </data>
 </root>

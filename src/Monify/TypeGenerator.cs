@@ -57,7 +57,7 @@ namespace Monify
                 Snippet code = Wrap(source.Content, match.Subject, match.SupportsNullableReferenceTypes, source.IsNested);
                 string hint = GetHint(source, match.Subject);
 
-                context.AddSource(hint, code.RemoveSpellingMarkers().NormalizeLineEndings());
+                context.AddSource(hint, code.ToString().NormalizeLineEndings());
             }
         }
 

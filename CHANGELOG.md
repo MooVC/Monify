@@ -4,6 +4,16 @@ All notable changes to Monify will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+# [Unreleased]
+
+## Changed
+
+- Update `MooVC.Syntax.CSharp` to `11.0.3` and preserve type names ending in `Attribute` without rewriting generated source.
+
+## Fixed
+
+- Generate separate `where` clauses for passthrough methods with multiple constrained type parameters.
+
 # [1.9.2] - 2026-12-28
 
 ## Fixed
