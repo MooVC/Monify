@@ -37,6 +37,7 @@ jobs:
     - name: Use .NET SDKs
       uses: actions/setup-dotnet@v6
       with:
+        global-json-file: tests/Compatibility/global.json
         dotnet-version: |
           11.0.x
 
@@ -49,7 +50,7 @@ jobs:
           ${{ runner.os }}-nuget-
     
     - name: Restore NuGet Packages for Solution
-      run: dotnet restore ${{ env.solution }}
+      run: dotnet restore ${{ env.solution }} --locked-mode
 
     - name: Build Solution
       shell: bash
@@ -61,6 +62,13 @@ jobs:
         else
           dotnet build ${{ env.solution }} --configuration ${{ env.configuration }} --no-restore
         fi
+
+    - name: Pack Monify for the compatibility test
+      run: dotnet pack src/Monify/Monify.csproj --configuration ${{ env.configuration }} --no-build --output ./artifacts -p:PackageVersion=0.0.0-compatibility
+
+    - name: Test the package with the minimum supported SDK
+      shell: pwsh
+      run: ./scripts/Test-Compatibility.ps1
 
     - name: Test Solution
       run: dotnet test --solution ${{ env.solution }} --configuration ${{ env.configuration }} --no-build

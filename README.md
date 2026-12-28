@@ -6,9 +6,9 @@ It is particularly useful for engineers implementing encapsulated types in funct
 
 ## Requirements
 
-- C# v2.0 or later.
-- .NET 10 SDK or later for building projects that reference Monify. The generated code can target earlier frameworks.
-- An IDE that supports the .NET 10 toolchain when using IDE source generation.
+Monify requires Roslyn 5.6 or later. Use Visual Studio 2026 version 18.6 or later, or build from the command line with .NET SDK 10.0.300 or later.
+
+These requirements apply to the build tools. Generated code can target earlier frameworks and supports C# 2.0 or later. The generic `[Monify<T>]` attribute requires C# 11 or later.
 
 ## Installation
 
