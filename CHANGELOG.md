@@ -4,6 +4,13 @@ All notable changes to Monify will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+# [1.9.2] - 2026-12-28
+
+## Fixed
+
+- Prevent [MONFY03](docs/rules/MONFY03.md) from reporting the generated `_value` field as additional state when nullable reference types are enabled.
+- Report MONFY03 for additional instance fields and auto-properties even when the wrapper already contains its value field.
+
 # [1.9.1] - 2026-12-10
 
 ## Changed

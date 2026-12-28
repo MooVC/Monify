@@ -182,7 +182,7 @@ Rule ID                          | Category | Severity | Notes
 :--------------------------------|:---------|:---------|:-------------------------------------------------------------------------
 [MONFY01](docs/rules/MONFY01.md) | Usage    | Warning  | Type is not compatible with Monify
 [MONFY02](docs/rules/MONFY02.md) | Usage    | Warning  | Type is not Partial
-[MONFY03](docs/rules/MONFY03.md) | Design   | Error    | Type captures State
+[MONFY03](docs/rules/MONFY03.md) | Design   | Info     | Type captures State
 [MONFY04](docs/rules/MONFY04.md) | Design   | Error    | Self Referencing Type
 
 ## Contributing

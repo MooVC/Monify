@@ -14,7 +14,6 @@ namespace Monify.Semantics
     {
         private const int ExpectedFieldsForStatelessType = 0;
         private const int ExpectedFieldsWhenFieldIsAlreadyDefined = 1;
-        private const int OffsetForFieldWhenAlreadyDefined = 0;
 
         /// <summary>
         /// Determines whether or not the <paramref name="subject"/> is stateless.
@@ -46,23 +45,12 @@ namespace Monify.Semantics
                 .Where(field => !field.IsImplicitlyDeclared || IsExplicitlyDeclaredBackingField(field))
                 .ToArray();
 
-            hasFieldForEncapsulatedValue = fields.Any(field => field.Name.Equals(GenerateValueFieldWhenEncapsulatedVisited.Name)
-                && SymbolEqualityComparer.IncludeNullability.Equals(field.Type, value));
+            // The generated field is declared under #nullable disable even when the attribute is in a nullable context.
+            hasFieldForEncapsulatedValue = fields.Any(field => field.Name == GenerateValueFieldWhenEncapsulatedVisited.Name
+                && SymbolEqualityComparer.Default.Equals(field.Type, value));
 
-            if (fields.Length == ExpectedFieldsForStatelessType)
-            {
-                return true;
-            }
-
-            if (fields.Length == ExpectedFieldsWhenFieldIsAlreadyDefined)
-            {
-                IFieldSymbol field = fields[OffsetForFieldWhenAlreadyDefined];
-
-                hasFieldForEncapsulatedValue = field.Name.Equals(GenerateValueFieldWhenEncapsulatedVisited.Name)
-                    && SymbolEqualityComparer.IncludeNullability.Equals(field.Type, value);
-            }
-
-            return hasFieldForEncapsulatedValue;
+            return fields.Length == ExpectedFieldsForStatelessType
+                || (fields.Length == ExpectedFieldsWhenFieldIsAlreadyDefined && hasFieldForEncapsulatedValue);
         }
 
         private static bool IsExplicitlyDeclaredBackingField(IFieldSymbol field)

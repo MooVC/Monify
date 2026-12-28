@@ -29,7 +29,9 @@ A type upon which `Monify` is applied defines fields or properties that capture 
 
 ## Rule Description
 
-A violation of this rule occurs when a type annotated with the `Monify` attribute defines one or more fields or properties, either within the declaration itself or within its base type, that captures state in addition to that of the encapsulated value.
+Monify ignores static fields and the `_value` field that holds the encapsulated value. Differences in nullable reference annotations between the wrapper and generated code do not affect this check.
+
+Additional instance fields count as state, including backing fields for auto-properties and positional record parameters. A computed property that reads `_value` adds no storage.
 
 For example:
 
