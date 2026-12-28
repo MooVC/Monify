@@ -1,5 +1,7 @@
 namespace Monify.Semantics.INamedTypeSymbolExtensionsTests;
 
+using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
+
 public sealed class WhenHasInequalityOperatorIsCalled
 {
     [Test]
@@ -9,6 +11,6 @@ public sealed class WhenHasInequalityOperatorIsCalled
         Action act = () => INamedTypeSymbolExtensions.HasInequalityOperator(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_HasInequalityOperator_Resources.HasInequalityOperatorSubjectRequired);
+        GuardAssertions.Null(act, "subject", HasInequalityOperatorSubjectRequired);
     }
 }

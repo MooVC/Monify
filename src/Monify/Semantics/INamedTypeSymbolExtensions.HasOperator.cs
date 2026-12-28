@@ -4,9 +4,6 @@ namespace Monify.Semantics
     using System.Linq;
     using Microsoft.CodeAnalysis;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
-    /// </summary>
     internal static partial class INamedTypeSymbolExtensions
     {
         private const int ExpectedParametersForOperator = 2;

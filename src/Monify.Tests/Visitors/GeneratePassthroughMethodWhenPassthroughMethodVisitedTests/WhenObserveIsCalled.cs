@@ -1,6 +1,7 @@
 namespace Monify.Visitors.GeneratePassthroughMethodWhenPassthroughMethodVisitedTests;
 
 using Monify.Model;
+using static Monify.Visitors.GeneratePassthroughMethodWhenPassthroughMethodVisited_Resources;
 using MethodNode = Monify.Model.Subject.Graph.EncapsulatedValues.Encapsulated.Methods.PassthroughMethod;
 using MethodsNode = Monify.Model.Subject.Graph.EncapsulatedValues.Encapsulated.Methods;
 
@@ -13,7 +14,7 @@ public sealed class WhenObserveIsCalled
         Action act = () => new GeneratePassthroughMethodWhenPassthroughMethodVisited().Observe(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "instance", GeneratePassthroughMethodWhenPassthroughMethodVisited_Resources.ObserveInstanceRequired);
+        GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
     }
 
     [Test]
@@ -139,7 +140,7 @@ public sealed class WhenObserveIsCalled
 
     private static MethodNode MethodAt(Subject subject, int index = 0, int level = 0)
     {
-        var encapsulated = TestSubject.EncapsulatedAt(subject, level);
+        Subject.Graph.EncapsulatedValues.Encapsulated encapsulated = TestSubject.EncapsulatedAt(subject, level);
         var methods = new MethodsNode(encapsulated, subject, encapsulated._Value.Methods);
 
         return new MethodNode(methods, index, subject, methods._Value[index]);

@@ -1,5 +1,7 @@
 namespace Monify.Semantics.ISymbolExtensionsTests;
 
+using static Monify.Semantics.ISymbolExtensions_Resources;
+
 public sealed class WhenHasAttributeIsCalled
 {
     [Test]
@@ -9,7 +11,7 @@ public sealed class WhenHasAttributeIsCalled
         Action act = () => ISymbolExtensions.HasAttribute(null!, _ => true);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", ISymbolExtensions_HasAttribute_Resources.HasAttributeSubjectRequired);
+        GuardAssertions.Null(act, "subject", HasAttributeSubjectRequired);
     }
 
     [Test]
@@ -19,6 +21,6 @@ public sealed class WhenHasAttributeIsCalled
         Action act = () => ISymbolExtensions.HasAttribute(GuardInputs.Symbol, null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "predicate", ISymbolExtensions_HasAttribute_Resources.HasAttributePredicateRequired);
+        GuardAssertions.Null(act, "predicate", HasAttributePredicateRequired);
     }
 }

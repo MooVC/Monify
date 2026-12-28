@@ -1,5 +1,7 @@
 namespace Monify.StringExtensionsTests;
 
+using static Monify.StringExtensions_Resources;
+
 public sealed class WhenNormalizeTypeForHintIsCalled
 {
     [Test]
@@ -9,6 +11,6 @@ public sealed class WhenNormalizeTypeForHintIsCalled
         Action<string> act = text => StringExtensions.NormalizeTypeForHint(text);
 
         // Act & Assert
-        GuardAssertions.RequiredText(act, "value", StringExtensions_NormalizeTypeForHint_Resources.NormalizeTypeForHintValueRequired);
+        GuardAssertions.RequiredText(act, "value", NormalizeTypeForHintValueRequired);
     }
 }

@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<root>
-  <data name="HasJsonConverterSubjectRequired" xml:space="preserve">
-    <value>A type symbol is required to check for a JSON converter.</value>
-  </data>
-</root>

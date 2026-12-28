@@ -1,5 +1,7 @@
 namespace Monify.Syntax.EqualityOperatorSyntaxTests;
 
+using static Monify.Syntax.EqualityOperatorSyntax_Resources;
+
 public sealed class WhenCreateIsCalled
 {
     [Test]
@@ -9,7 +11,7 @@ public sealed class WhenCreateIsCalled
         Action act = () => EqualityOperatorSyntax.Create(null!, "Sample", "int");
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", EqualityOperatorSyntax_Resources.CreateSubjectRequired);
+        GuardAssertions.Null(act, "subject", CreateSubjectRequired);
     }
 
     [Test]
@@ -19,7 +21,7 @@ public sealed class WhenCreateIsCalled
         Action<string> act = text => EqualityOperatorSyntax.Create(TestSubject.Create(), text, "int");
 
         // Act & Assert
-        GuardAssertions.RequiredText(act, "hint", EqualityOperatorSyntax_Resources.CreateHintRequired);
+        GuardAssertions.RequiredText(act, "hint", CreateHintRequired);
     }
 
     [Test]
@@ -29,6 +31,6 @@ public sealed class WhenCreateIsCalled
         Action<string> act = text => EqualityOperatorSyntax.Create(TestSubject.Create(), "Sample", text);
 
         // Act & Assert
-        GuardAssertions.RequiredText(act, "rightType", EqualityOperatorSyntax_Resources.CreateRightTypeRequired);
+        GuardAssertions.RequiredText(act, "rightType", CreateRightTypeRequired);
     }
 }

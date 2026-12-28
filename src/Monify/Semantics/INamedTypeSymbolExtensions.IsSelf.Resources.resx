@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<root>
-  <data name="IsSelfSubjectRequired" xml:space="preserve">
-    <value>A type symbol is required to check for self-reference.</value>
-  </data>
-  <data name="IsSelfValueRequired" xml:space="preserve">
-    <value>The encapsulated type is required.</value>
-  </data>
-</root>

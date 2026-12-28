@@ -1,6 +1,7 @@
 namespace Monify.Visitors.GenerateInequalityOperatorsWhenEncapsulatedVisitedTests;
 
 using Monify.Model;
+using static Monify.Visitors.GenerateInequalityOperatorsWhenEncapsulatedVisited_Resources;
 
 public sealed class WhenObserveIsCalled
 {
@@ -11,7 +12,7 @@ public sealed class WhenObserveIsCalled
         Action act = () => new GenerateInequalityOperatorsWhenEncapsulatedVisited().Observe(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "instance", GenerateInequalityOperatorsWhenEncapsulatedVisited_Resources.ObserveInstanceRequired);
+        GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
     }
 
     [Test]

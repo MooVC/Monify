@@ -8,9 +8,6 @@ namespace Monify.Semantics
     using LanguageVersion = Microsoft.CodeAnalysis.CSharp.LanguageVersion;
     using LanguageVersionFacts = Microsoft.CodeAnalysis.CSharp.LanguageVersionFacts;
 
-    /// <summary>
-    /// Provides extensions relating to symbols.
-    /// </summary>
     internal static partial class INamedTypeSymbolExtensions
     {
         private const int MinimumLanguageVersionForFunctionPointers = 900;

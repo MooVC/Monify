@@ -1,5 +1,7 @@
 namespace Monify.Semantics.INamedTypeSymbolExtensionsTests;
 
+using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
+
 public sealed class WhenGetBinaryOperatorsIsCalled
 {
     [Test]
@@ -9,7 +11,7 @@ public sealed class WhenGetBinaryOperatorsIsCalled
         Action act = () => INamedTypeSymbolExtensions.GetBinaryOperators(null!, GuardInputs.Compilation, GuardInputs.Symbol);
 
         // Act & Assert
-        GuardAssertions.Null(act, "encapsulated", INamedTypeSymbolExtensions_GetBinaryOperators_Resources.GetBinaryOperatorsEncapsulatedRequired);
+        GuardAssertions.Null(act, "encapsulated", GetBinaryOperatorsEncapsulatedRequired);
     }
 
     [Test]
@@ -19,7 +21,7 @@ public sealed class WhenGetBinaryOperatorsIsCalled
         Action act = () => INamedTypeSymbolExtensions.GetBinaryOperators(GuardInputs.Symbol, null!, GuardInputs.Symbol);
 
         // Act & Assert
-        GuardAssertions.Null(act, "compilation", INamedTypeSymbolExtensions_GetBinaryOperators_Resources.GetBinaryOperatorsCompilationRequired);
+        GuardAssertions.Null(act, "compilation", GetBinaryOperatorsCompilationRequired);
     }
 
     [Test]
@@ -29,6 +31,6 @@ public sealed class WhenGetBinaryOperatorsIsCalled
         Action act = () => INamedTypeSymbolExtensions.GetBinaryOperators(GuardInputs.Symbol, GuardInputs.Compilation, null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_GetBinaryOperators_Resources.GetBinaryOperatorsSubjectRequired);
+        GuardAssertions.Null(act, "subject", GetBinaryOperatorsSubjectRequired);
     }
 }

@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<root>
-  <data name="IsSequenceTypeRequired" xml:space="preserve">
-    <value>The type to inspect is required.</value>
-  </data>
-</root>

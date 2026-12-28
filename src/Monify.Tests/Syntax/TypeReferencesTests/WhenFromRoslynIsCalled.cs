@@ -1,5 +1,7 @@
 namespace Monify.Syntax.TypeReferencesTests;
 
+using static Monify.Syntax.TypeReferences_Resources;
+
 public sealed class WhenFromRoslynIsCalled
 {
     [Test]
@@ -9,6 +11,6 @@ public sealed class WhenFromRoslynIsCalled
         Action<string> act = text => TypeReferences.FromRoslyn(text);
 
         // Act & Assert
-        GuardAssertions.RequiredText(act, "spelling", TypeReferences_Resources.FromRoslynSpellingRequired);
+        GuardAssertions.RequiredText(act, "spelling", FromRoslynSpellingRequired);
     }
 }

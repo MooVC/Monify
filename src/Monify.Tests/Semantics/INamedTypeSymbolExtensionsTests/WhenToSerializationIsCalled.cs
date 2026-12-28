@@ -1,5 +1,7 @@
 namespace Monify.Semantics.INamedTypeSymbolExtensionsTests;
 
+using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
+
 public sealed class WhenToSerializationIsCalled
 {
     [Test]
@@ -9,7 +11,7 @@ public sealed class WhenToSerializationIsCalled
         Action act = () => INamedTypeSymbolExtensions.ToSerialization(null!, GuardInputs.Compilation);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_ToSerialization_Resources.ToSerializationSubjectRequired);
+        GuardAssertions.Null(act, "subject", ToSerializationSubjectRequired);
     }
 
     [Test]
@@ -19,6 +21,6 @@ public sealed class WhenToSerializationIsCalled
         Action act = () => INamedTypeSymbolExtensions.ToSerialization(GuardInputs.Symbol, null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "compilation", INamedTypeSymbolExtensions_ToSerialization_Resources.ToSerializationCompilationRequired);
+        GuardAssertions.Null(act, "compilation", ToSerializationCompilationRequired);
     }
 }

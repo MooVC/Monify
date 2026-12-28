@@ -5,6 +5,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Monify.Model;
 using Monify.Semantics;
+using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
 
 public sealed class WhenGetEncapsulatedIsCalled
 {
@@ -15,7 +16,7 @@ public sealed class WhenGetEncapsulatedIsCalled
         Action act = () => INamedTypeSymbolExtensions.GetEncapsulated(null!, GuardInputs.Compilation, GuardInputs.Model, GuardInputs.Symbol);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_GetEncapsulated_Resources.GetEncapsulatedSubjectRequired);
+        GuardAssertions.Null(act, "subject", GetEncapsulatedSubjectRequired);
     }
 
     [Test]
@@ -25,7 +26,7 @@ public sealed class WhenGetEncapsulatedIsCalled
         Action act = () => INamedTypeSymbolExtensions.GetEncapsulated(GuardInputs.Symbol, null!, GuardInputs.Model, GuardInputs.Symbol);
 
         // Act & Assert
-        GuardAssertions.Null(act, "compilation", INamedTypeSymbolExtensions_GetEncapsulated_Resources.GetEncapsulatedCompilationRequired);
+        GuardAssertions.Null(act, "compilation", GetEncapsulatedCompilationRequired);
     }
 
     [Test]
@@ -35,7 +36,7 @@ public sealed class WhenGetEncapsulatedIsCalled
         Action act = () => INamedTypeSymbolExtensions.GetEncapsulated(GuardInputs.Symbol, GuardInputs.Compilation, null!, GuardInputs.Symbol);
 
         // Act & Assert
-        GuardAssertions.Null(act, "model", INamedTypeSymbolExtensions_GetEncapsulated_Resources.GetEncapsulatedModelRequired);
+        GuardAssertions.Null(act, "model", GetEncapsulatedModelRequired);
     }
 
     [Test]
@@ -45,7 +46,7 @@ public sealed class WhenGetEncapsulatedIsCalled
         Action act = () => INamedTypeSymbolExtensions.GetEncapsulated(GuardInputs.Symbol, GuardInputs.Compilation, GuardInputs.Model, null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "value", INamedTypeSymbolExtensions_GetEncapsulated_Resources.GetEncapsulatedValueRequired);
+        GuardAssertions.Null(act, "value", GetEncapsulatedValueRequired);
     }
 
     [Test]

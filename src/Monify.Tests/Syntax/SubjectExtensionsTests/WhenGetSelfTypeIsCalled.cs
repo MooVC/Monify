@@ -1,5 +1,7 @@
 namespace Monify.Syntax.SubjectExtensionsTests;
 
+using static Monify.Syntax.SubjectExtensions_Resources;
+
 public sealed class WhenGetSelfTypeIsCalled
 {
     [Test]
@@ -9,6 +11,6 @@ public sealed class WhenGetSelfTypeIsCalled
         Action act = () => SubjectExtensions.GetSelfType(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", SubjectExtensions_ToSource_Resources.GetSelfTypeSubjectRequired);
+        GuardAssertions.Null(act, "subject", GetSelfTypeSubjectRequired);
     }
 }

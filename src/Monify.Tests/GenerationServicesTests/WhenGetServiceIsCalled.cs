@@ -1,5 +1,7 @@
 namespace Monify.GenerationServicesTests;
 
+using static Monify.GenerationServices_Resources;
+
 public sealed class WhenGetServiceIsCalled
 {
     [Test]
@@ -9,6 +11,6 @@ public sealed class WhenGetServiceIsCalled
         Action act = () => new GenerationServices().GetService(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "serviceType", GenerationServices_Resources.GetServiceServiceTypeRequired);
+        GuardAssertions.Null(act, "serviceType", GetServiceServiceTypeRequired);
     }
 }

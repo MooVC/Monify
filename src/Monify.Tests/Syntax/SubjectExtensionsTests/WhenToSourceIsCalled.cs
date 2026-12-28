@@ -2,6 +2,7 @@ namespace Monify.Syntax.SubjectExtensionsTests;
 
 using MooVC.Syntax;
 using MooVC.Syntax.CSharp;
+using static Monify.Syntax.SubjectExtensions_Resources;
 
 public sealed class WhenToSourceIsCalled
 {
@@ -12,7 +13,7 @@ public sealed class WhenToSourceIsCalled
         Action act = () => SubjectExtensions.ToSource(null!, "Sample", Method.Undefined);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", SubjectExtensions_ToSource_Resources.ToSourceSubjectRequired);
+        GuardAssertions.Null(act, "subject", ToSourceSubjectRequired);
     }
 
     [Test]
@@ -22,7 +23,7 @@ public sealed class WhenToSourceIsCalled
         Action<string> act = text => SubjectExtensions.ToSource(TestSubject.Create(), text, Method.Undefined);
 
         // Act & Assert
-        GuardAssertions.RequiredText(act, "hint", SubjectExtensions_ToSource_Resources.ToSourceHintRequired);
+        GuardAssertions.RequiredText(act, "hint", ToSourceHintRequired);
     }
 
     [Test]
@@ -32,7 +33,7 @@ public sealed class WhenToSourceIsCalled
         Action act = () => SubjectExtensions.ToSource(TestSubject.Create(), "Sample", (Method)null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "member", SubjectExtensions_ToSource_Resources.ToSourceMemberRequired);
+        GuardAssertions.Null(act, "member", ToSourceMemberRequired);
     }
 
     [Test]
@@ -42,7 +43,7 @@ public sealed class WhenToSourceIsCalled
         Action act = () => SubjectExtensions.ToSource(TestSubject.Create(), "Sample", Method.Undefined, null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "attributes", SubjectExtensions_ToSource_Resources.ToSourceAttributesRequired);
+        GuardAssertions.Null(act, "attributes", ToSourceAttributesRequired);
     }
 
     [Test]
@@ -52,7 +53,7 @@ public sealed class WhenToSourceIsCalled
         Action act = () => SubjectExtensions.ToSource(null!, "Sample", Comparison.Undefined);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", SubjectExtensions_ToSource_Resources.ToSourceSubjectRequired);
+        GuardAssertions.Null(act, "subject", ToSourceSubjectRequired);
     }
 
     [Test]
@@ -62,7 +63,7 @@ public sealed class WhenToSourceIsCalled
         Action<string> act = text => SubjectExtensions.ToSource(TestSubject.Create(), text, Comparison.Undefined);
 
         // Act & Assert
-        GuardAssertions.RequiredText(act, "hint", SubjectExtensions_ToSource_Resources.ToSourceHintRequired);
+        GuardAssertions.RequiredText(act, "hint", ToSourceHintRequired);
     }
 
     [Test]
@@ -72,7 +73,7 @@ public sealed class WhenToSourceIsCalled
         Action act = () => SubjectExtensions.ToSource(TestSubject.Create(), "Sample", (Comparison)null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "member", SubjectExtensions_ToSource_Resources.ToSourceMemberRequired);
+        GuardAssertions.Null(act, "member", ToSourceMemberRequired);
     }
 
     [Test]
@@ -82,7 +83,7 @@ public sealed class WhenToSourceIsCalled
         Action act = () => SubjectExtensions.ToSource(null!, "Sample", Snippet.Empty);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", SubjectExtensions_ToSource_Resources.ToSourceSubjectRequired);
+        GuardAssertions.Null(act, "subject", ToSourceSubjectRequired);
     }
 
     [Test]
@@ -92,7 +93,7 @@ public sealed class WhenToSourceIsCalled
         Action<string> act = text => SubjectExtensions.ToSource(TestSubject.Create(), text, Snippet.Empty);
 
         // Act & Assert
-        GuardAssertions.RequiredText(act, "hint", SubjectExtensions_ToSource_Resources.ToSourceHintRequired);
+        GuardAssertions.RequiredText(act, "hint", ToSourceHintRequired);
     }
 
     [Test]
@@ -102,7 +103,7 @@ public sealed class WhenToSourceIsCalled
         Action act = () => SubjectExtensions.ToSource(TestSubject.Create(), "Sample", (Snippet)null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "member", SubjectExtensions_ToSource_Resources.ToSourceMemberRequired);
+        GuardAssertions.Null(act, "member", ToSourceMemberRequired);
     }
 
     [Test]
@@ -112,7 +113,7 @@ public sealed class WhenToSourceIsCalled
         Action act = () => SubjectExtensions.ToSource(TestSubject.Create(), "Sample", Snippet.Empty, null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "attributes", SubjectExtensions_ToSource_Resources.ToSourceAttributesRequired);
+        GuardAssertions.Null(act, "attributes", ToSourceAttributesRequired);
     }
 
     [Test]
@@ -122,7 +123,7 @@ public sealed class WhenToSourceIsCalled
         Action act = () => SubjectExtensions.ToSource(null!, "Sample", Symbol.Undefined);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", SubjectExtensions_ToSource_Resources.ToSourceSubjectRequired);
+        GuardAssertions.Null(act, "subject", ToSourceSubjectRequired);
     }
 
     [Test]
@@ -132,7 +133,7 @@ public sealed class WhenToSourceIsCalled
         Action<string> act = text => SubjectExtensions.ToSource(TestSubject.Create(), text, Symbol.Undefined);
 
         // Act & Assert
-        GuardAssertions.RequiredText(act, "hint", SubjectExtensions_ToSource_Resources.ToSourceHintRequired);
+        GuardAssertions.RequiredText(act, "hint", ToSourceHintRequired);
     }
 
     [Test]
@@ -142,7 +143,7 @@ public sealed class WhenToSourceIsCalled
         Action act = () => SubjectExtensions.ToSource(TestSubject.Create(), "Sample", (Symbol)null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "contract", SubjectExtensions_ToSource_Resources.ToSourceContractRequired);
+        GuardAssertions.Null(act, "contract", ToSourceContractRequired);
     }
 
     [Test]
@@ -152,6 +153,6 @@ public sealed class WhenToSourceIsCalled
         Action act = () => SubjectExtensions.ToSource(TestSubject.Create(), "Sample", Symbol.Undefined, null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "attributes", SubjectExtensions_ToSource_Resources.ToSourceAttributesRequired);
+        GuardAssertions.Null(act, "attributes", ToSourceAttributesRequired);
     }
 }

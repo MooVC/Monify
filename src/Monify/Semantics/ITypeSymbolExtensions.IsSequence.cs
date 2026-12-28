@@ -4,11 +4,8 @@ namespace Monify.Semantics
     using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
 
-    using static Monify.Semantics.ITypeSymbolExtensions_IsSequence_Resources;
+    using static Monify.Semantics.ITypeSymbolExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="ITypeSymbol"/>.
-    /// </summary>
     internal static partial class ITypeSymbolExtensions
     {
         /// <summary>

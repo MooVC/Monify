@@ -1,6 +1,8 @@
 namespace Monify.Visitors.GenerateJsonConverterWhenSerializationVisitedTests;
 
+using Monify;
 using Monify.Model;
+using static Monify.Visitors.GenerateJsonConverterWhenSerializationVisited_Resources;
 
 public sealed class WhenObserveIsCalled
 {
@@ -11,7 +13,7 @@ public sealed class WhenObserveIsCalled
         Action act = () => new GenerateJsonConverterWhenSerializationVisited().Observe(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "instance", GenerateJsonConverterWhenSerializationVisited_Resources.ObserveInstanceRequired);
+        GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
     }
 
     [Test]
@@ -23,14 +25,14 @@ public sealed class WhenObserveIsCalled
     public void GivenSubjectWithoutJsonConverterThenNestedConverterIsGenerated(string declaration)
     {
         // Arrange
-        var subject = TestSubject.Create();
+        Subject subject = TestSubject.Create();
         subject.Declaration = declaration;
         subject.QualifiedName = "global::Sample";
         subject.Serialization = subject.Serialization.SupportsJsonSerialization(true);
         var visitor = new GenerateJsonConverterWhenSerializationVisited();
 
         // Act
-        var source = visitor.Observe(new Subject.Graph.Serialization(subject, subject.Serialization)).Single();
+        Source source = visitor.Observe(new Subject.Graph.Serialization(subject, subject.Serialization)).Single();
 
         // Assert
         source.Hint.ShouldBe("JsonConverter");
@@ -44,14 +46,14 @@ public sealed class WhenObserveIsCalled
     public void GivenSubjectWithJsonConverterThenNoSourceIsGenerated()
     {
         // Arrange
-        var subject = TestSubject.Create();
+        Subject subject = TestSubject.Create();
         subject.Serialization = subject.Serialization
             .HasJsonConverter(true)
             .SupportsJsonSerialization(true);
         var visitor = new GenerateJsonConverterWhenSerializationVisited();
 
         // Act
-        var sources = visitor.Observe(new Subject.Graph.Serialization(subject, subject.Serialization));
+        IEnumerable<Source> sources = visitor.Observe(new Subject.Graph.Serialization(subject, subject.Serialization));
 
         // Assert
         sources.ShouldBeEmpty();
@@ -61,11 +63,11 @@ public sealed class WhenObserveIsCalled
     public void GivenCompilationWithoutJsonSerializationThenNoSourceIsGenerated()
     {
         // Arrange
-        var subject = TestSubject.Create();
+        Subject subject = TestSubject.Create();
         var visitor = new GenerateJsonConverterWhenSerializationVisited();
 
         // Act
-        var sources = visitor.Observe(new Subject.Graph.Serialization(subject, subject.Serialization));
+        IEnumerable<Source> sources = visitor.Observe(new Subject.Graph.Serialization(subject, subject.Serialization));
 
         // Assert
         sources.ShouldBeEmpty();
@@ -77,7 +79,7 @@ public sealed class WhenObserveIsCalled
     public void GivenGenericSubjectThenFactoryAndNestedConverterAreGenerated(string namespaceName, string converterType, string subjectType)
     {
         // Arrange
-        var subject = TestSubject.Create();
+        Subject subject = TestSubject.Create();
         subject.Serialization = subject.Serialization
             .WithJsonConverterFactoryName("Sample_1JsonConverterFactory")
             .WithJsonConverterFactoryTarget("Sample`1")
@@ -88,7 +90,7 @@ public sealed class WhenObserveIsCalled
         var visitor = new GenerateJsonConverterWhenSerializationVisited();
 
         // Act
-        var sources = visitor.Observe(new Subject.Graph.Serialization(subject, subject.Serialization)).ToArray();
+        Source[] sources = visitor.Observe(new Subject.Graph.Serialization(subject, subject.Serialization)).ToArray();
 
         // Assert
         sources.Length.ShouldBe(2);

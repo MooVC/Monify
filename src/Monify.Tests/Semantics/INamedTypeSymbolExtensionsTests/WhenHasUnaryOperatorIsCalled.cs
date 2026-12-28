@@ -1,5 +1,7 @@
 namespace Monify.Semantics.INamedTypeSymbolExtensionsTests;
 
+using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
+
 public sealed class WhenHasUnaryOperatorIsCalled
 {
     [Test]
@@ -9,7 +11,7 @@ public sealed class WhenHasUnaryOperatorIsCalled
         Action act = () => INamedTypeSymbolExtensions.HasUnaryOperator(null!, "op_UnaryNegation", GuardInputs.Symbol);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_HasUnaryOperator_Resources.HasUnaryOperatorSubjectRequired);
+        GuardAssertions.Null(act, "subject", HasUnaryOperatorSubjectRequired);
     }
 
     [Test]
@@ -19,7 +21,7 @@ public sealed class WhenHasUnaryOperatorIsCalled
         Action<string> act = text => INamedTypeSymbolExtensions.HasUnaryOperator(GuardInputs.Symbol, text, GuardInputs.Symbol);
 
         // Act & Assert
-        GuardAssertions.RequiredText(act, "operatorName", INamedTypeSymbolExtensions_HasUnaryOperator_Resources.HasUnaryOperatorNameRequired);
+        GuardAssertions.RequiredText(act, "operatorName", HasUnaryOperatorNameRequired);
     }
 
     [Test]
@@ -29,6 +31,6 @@ public sealed class WhenHasUnaryOperatorIsCalled
         Action act = () => INamedTypeSymbolExtensions.HasUnaryOperator(GuardInputs.Symbol, "op_UnaryNegation", null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "returnType", INamedTypeSymbolExtensions_HasUnaryOperator_Resources.HasUnaryOperatorReturnTypeRequired);
+        GuardAssertions.Null(act, "returnType", HasUnaryOperatorReturnTypeRequired);
     }
 }

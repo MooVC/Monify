@@ -2,6 +2,7 @@ namespace Monify.Syntax.TypeDeclarationSyntaxExtensionsTests;
 
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using static Monify.Syntax.TypeDeclarationSyntaxExtensions_Resources;
 
 public sealed class WhenIsPartialIsCalled
 {
@@ -12,7 +13,7 @@ public sealed class WhenIsPartialIsCalled
         Action act = () => TypeDeclarationSyntaxExtensions.IsPartial(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "syntax", TypeDeclarationSyntaxExtensions_IsPartial_Resources.IsPartialSyntaxRequired);
+        GuardAssertions.Null(act, "syntax", IsPartialSyntaxRequired);
     }
 
     [Test]

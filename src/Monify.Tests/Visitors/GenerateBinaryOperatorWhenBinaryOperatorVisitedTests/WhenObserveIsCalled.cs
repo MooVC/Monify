@@ -3,6 +3,7 @@ namespace Monify.Visitors.GenerateBinaryOperatorWhenBinaryOperatorVisitedTests;
 using System.Linq;
 using Monify.Model;
 using Monify.Visitors;
+using static Monify.Visitors.GenerateBinaryOperatorWhenBinaryOperatorVisited_Resources;
 using BinaryOperatorsNode = Monify.Model.Subject.Graph.EncapsulatedValues.Encapsulated.BinaryOperators;
 
 public sealed class WhenObserveIsCalled
@@ -14,7 +15,7 @@ public sealed class WhenObserveIsCalled
         Action act = () => new GenerateBinaryOperatorWhenBinaryOperatorVisited().Observe(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "instance", GenerateBinaryOperatorWhenBinaryOperatorVisited_Resources.ObserveInstanceRequired);
+        GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
     }
 
     [Test]
@@ -125,7 +126,7 @@ public sealed class WhenObserveIsCalled
 
     private static BinaryOperatorsNode.BinaryOperator OperatorAt(Subject subject, int encapsulatedIndex = 0, int operatorIndex = 0)
     {
-        var encapsulated = TestSubject.EncapsulatedAt(subject, encapsulatedIndex);
+        Subject.Graph.EncapsulatedValues.Encapsulated encapsulated = TestSubject.EncapsulatedAt(subject, encapsulatedIndex);
         var operators = new BinaryOperatorsNode(encapsulated, subject, encapsulated._Value.BinaryOperators);
 
         return new BinaryOperatorsNode.BinaryOperator(operators, operatorIndex, subject, operators._Value[operatorIndex]);

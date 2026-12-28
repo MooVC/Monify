@@ -1,5 +1,7 @@
 namespace Monify.Semantics.ITypeSymbolExtensionsTests;
 
+using static Monify.Semantics.ITypeSymbolExtensions_Resources;
+
 public sealed class WhenIsSequenceIsCalled
 {
     [Test]
@@ -9,6 +11,6 @@ public sealed class WhenIsSequenceIsCalled
         Action act = () => ITypeSymbolExtensions.IsSequence(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "type", ITypeSymbolExtensions_IsSequence_Resources.IsSequenceTypeRequired);
+        GuardAssertions.Null(act, "type", IsSequenceTypeRequired);
     }
 }

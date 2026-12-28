@@ -3,6 +3,7 @@ namespace Monify.Semantics.INamedTypeSymbolExtensionsTests;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Monify.Semantics;
+using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
 
 public sealed class WhenHasMonifyIsCalled
 {
@@ -13,7 +14,7 @@ public sealed class WhenHasMonifyIsCalled
         Action act = () => INamedTypeSymbolExtensions.HasMonify(null!, GuardInputs.Model, out _);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_HasMonify_Resources.HasMonifySubjectRequired);
+        GuardAssertions.Null(act, "subject", HasMonifySubjectRequired);
     }
 
     [Test]
@@ -23,7 +24,7 @@ public sealed class WhenHasMonifyIsCalled
         Action act = () => INamedTypeSymbolExtensions.HasMonify(GuardInputs.Symbol, null!, out _);
 
         // Act & Assert
-        GuardAssertions.Null(act, "model", INamedTypeSymbolExtensions_HasMonify_Resources.HasMonifyModelRequired);
+        GuardAssertions.Null(act, "model", HasMonifyModelRequired);
     }
 
     [Test]
@@ -33,7 +34,7 @@ public sealed class WhenHasMonifyIsCalled
         Action act = () => INamedTypeSymbolExtensions.HasMonify(null!, GuardInputs.Model, out _, out _);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_HasMonify_Resources.HasMonifySubjectRequired);
+        GuardAssertions.Null(act, "subject", HasMonifySubjectRequired);
     }
 
     [Test]
@@ -43,7 +44,7 @@ public sealed class WhenHasMonifyIsCalled
         Action act = () => INamedTypeSymbolExtensions.HasMonify(GuardInputs.Symbol, null!, out _, out _);
 
         // Act & Assert
-        GuardAssertions.Null(act, "model", INamedTypeSymbolExtensions_HasMonify_Resources.HasMonifyModelRequired);
+        GuardAssertions.Null(act, "model", HasMonifyModelRequired);
     }
 
     [Test]
@@ -53,7 +54,7 @@ public sealed class WhenHasMonifyIsCalled
         Action act = () => INamedTypeSymbolExtensions.HasMonify(null!, GuardInputs.Model, out _, out _, out _);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_HasMonify_Resources.HasMonifySubjectRequired);
+        GuardAssertions.Null(act, "subject", HasMonifySubjectRequired);
     }
 
     [Test]
@@ -63,7 +64,7 @@ public sealed class WhenHasMonifyIsCalled
         Action act = () => INamedTypeSymbolExtensions.HasMonify(GuardInputs.Symbol, null!, out _, out _, out _);
 
         // Act & Assert
-        GuardAssertions.Null(act, "model", INamedTypeSymbolExtensions_HasMonify_Resources.HasMonifyModelRequired);
+        GuardAssertions.Null(act, "model", HasMonifyModelRequired);
     }
 
     [Test]
@@ -73,7 +74,7 @@ public sealed class WhenHasMonifyIsCalled
         Action act = () => INamedTypeSymbolExtensions.HasMonify(null!, GuardInputs.Model, out _, out _, out _, out _);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_HasMonify_Resources.HasMonifySubjectRequired);
+        GuardAssertions.Null(act, "subject", HasMonifySubjectRequired);
     }
 
     [Test]
@@ -83,7 +84,7 @@ public sealed class WhenHasMonifyIsCalled
         Action act = () => INamedTypeSymbolExtensions.HasMonify(GuardInputs.Symbol, null!, out _, out _, out _, out _);
 
         // Act & Assert
-        GuardAssertions.Null(act, "model", INamedTypeSymbolExtensions_HasMonify_Resources.HasMonifyModelRequired);
+        GuardAssertions.Null(act, "model", HasMonifyModelRequired);
     }
 
     [Test]

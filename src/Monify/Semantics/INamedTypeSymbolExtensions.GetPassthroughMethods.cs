@@ -7,12 +7,9 @@ namespace Monify.Semantics
     using Microsoft.CodeAnalysis;
     using Monify.Model;
 
-    using static Monify.Semantics.INamedTypeSymbolExtensions_GetPassthroughMethods_Resources;
+    using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
     using LanguageVersion = Microsoft.CodeAnalysis.CSharp.LanguageVersion;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
-    /// </summary>
     internal static partial class INamedTypeSymbolExtensions
     {
         /// <summary>

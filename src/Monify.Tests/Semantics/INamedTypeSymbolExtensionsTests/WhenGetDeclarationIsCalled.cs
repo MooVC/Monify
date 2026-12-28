@@ -1,5 +1,7 @@
 namespace Monify.Semantics.INamedTypeSymbolExtensionsTests;
 
+using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
+
 public sealed class WhenGetDeclarationIsCalled
 {
     [Test]
@@ -9,6 +11,6 @@ public sealed class WhenGetDeclarationIsCalled
         Action act = () => INamedTypeSymbolExtensions.GetDeclaration(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_GetDeclaration_Resources.GetDeclarationSubjectRequired);
+        GuardAssertions.Null(act, "subject", GetDeclarationSubjectRequired);
     }
 }

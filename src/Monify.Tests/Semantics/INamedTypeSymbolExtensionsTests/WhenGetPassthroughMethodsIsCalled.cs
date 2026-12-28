@@ -1,6 +1,7 @@
 namespace Monify.Semantics.INamedTypeSymbolExtensionsTests;
 
 using Microsoft.CodeAnalysis.CSharp;
+using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
 
 public sealed class WhenGetPassthroughMethodsIsCalled
 {
@@ -17,7 +18,7 @@ public sealed class WhenGetPassthroughMethodsIsCalled
             GuardInputs.Symbol);
 
         // Act & Assert
-        GuardAssertions.Null(act, "encapsulated", INamedTypeSymbolExtensions_GetPassthroughMethods_Resources.GetPassthroughMethodsEncapsulatedRequired);
+        GuardAssertions.Null(act, "encapsulated", GetPassthroughMethodsEncapsulatedRequired);
     }
 
     [Test]
@@ -33,7 +34,7 @@ public sealed class WhenGetPassthroughMethodsIsCalled
             GuardInputs.Symbol);
 
         // Act & Assert
-        GuardAssertions.Null(act, "compilation", INamedTypeSymbolExtensions_GetPassthroughMethods_Resources.GetPassthroughMethodsCompilationRequired);
+        GuardAssertions.Null(act, "compilation", GetPassthroughMethodsCompilationRequired);
     }
 
     [Test]
@@ -49,7 +50,7 @@ public sealed class WhenGetPassthroughMethodsIsCalled
             GuardInputs.Symbol);
 
         // Act & Assert
-        GuardAssertions.Default(act, "equatables", INamedTypeSymbolExtensions_GetPassthroughMethods_Resources.GetPassthroughMethodsEquatablesRequired);
+        GuardAssertions.Default(act, "equatables", GetPassthroughMethodsEquatablesRequired);
     }
 
     [Test]
@@ -65,7 +66,7 @@ public sealed class WhenGetPassthroughMethodsIsCalled
             GuardInputs.Symbol);
 
         // Act & Assert
-        GuardAssertions.Default(act, "interfaces", INamedTypeSymbolExtensions_GetPassthroughMethods_Resources.GetPassthroughMethodsInterfacesRequired);
+        GuardAssertions.Default(act, "interfaces", GetPassthroughMethodsInterfacesRequired);
     }
 
     [Test]
@@ -81,6 +82,6 @@ public sealed class WhenGetPassthroughMethodsIsCalled
             null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_GetPassthroughMethods_Resources.GetPassthroughMethodsSubjectRequired);
+        GuardAssertions.Null(act, "subject", GetPassthroughMethodsSubjectRequired);
     }
 }

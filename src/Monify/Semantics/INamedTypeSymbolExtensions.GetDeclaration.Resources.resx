@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<root>
-  <data name="GetDeclarationSubjectRequired" xml:space="preserve">
-    <value>A type symbol is required to determine the type declaration.</value>
-  </data>
-</root>

@@ -1,5 +1,7 @@
 namespace Monify.Semantics.INamedTypeSymbolExtensionsTests;
 
+using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
+
 public sealed class WhenToTypeConversionIsCalled
 {
     [Test]
@@ -9,7 +11,7 @@ public sealed class WhenToTypeConversionIsCalled
         Action act = () => INamedTypeSymbolExtensions.ToTypeConversion(null!, GuardInputs.Compilation, GuardInputs.Symbol);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_ToTypeConversion_Resources.ToTypeConversionSubjectRequired);
+        GuardAssertions.Null(act, "subject", ToTypeConversionSubjectRequired);
     }
 
     [Test]
@@ -19,7 +21,7 @@ public sealed class WhenToTypeConversionIsCalled
         Action act = () => INamedTypeSymbolExtensions.ToTypeConversion(GuardInputs.Symbol, null!, GuardInputs.Symbol);
 
         // Act & Assert
-        GuardAssertions.Null(act, "compilation", INamedTypeSymbolExtensions_ToTypeConversion_Resources.ToTypeConversionCompilationRequired);
+        GuardAssertions.Null(act, "compilation", ToTypeConversionCompilationRequired);
     }
 
     [Test]
@@ -29,6 +31,6 @@ public sealed class WhenToTypeConversionIsCalled
         Action act = () => INamedTypeSymbolExtensions.ToTypeConversion(GuardInputs.Symbol, GuardInputs.Compilation, null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "value", INamedTypeSymbolExtensions_ToTypeConversion_Resources.ToTypeConversionValueRequired);
+        GuardAssertions.Null(act, "value", ToTypeConversionValueRequired);
     }
 }

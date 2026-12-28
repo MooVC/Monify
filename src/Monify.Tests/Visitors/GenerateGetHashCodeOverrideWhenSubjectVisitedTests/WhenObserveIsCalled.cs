@@ -1,6 +1,7 @@
 namespace Monify.Visitors.GenerateGetHashCodeOverrideWhenSubjectVisitedTests;
 
 using Monify.Model;
+using static Monify.Visitors.GenerateGetHashCodeOverrideWhenSubjectVisited_Resources;
 
 public sealed class WhenObserveIsCalled
 {
@@ -11,7 +12,7 @@ public sealed class WhenObserveIsCalled
         Action act = () => new GenerateGetHashCodeOverrideWhenSubjectVisited().Observe(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "instance", GenerateGetHashCodeOverrideWhenSubjectVisited_Resources.ObserveInstanceRequired);
+        GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
     }
 
     [Test]

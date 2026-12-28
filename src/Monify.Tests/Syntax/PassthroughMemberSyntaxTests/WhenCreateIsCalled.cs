@@ -1,6 +1,7 @@
 namespace Monify.Syntax.PassthroughMemberSyntaxTests;
 
 using Monify.Model;
+using static Monify.Syntax.PassthroughMemberSyntax_Resources;
 
 public sealed class WhenCreateIsCalled
 {
@@ -11,7 +12,7 @@ public sealed class WhenCreateIsCalled
         Action act = () => PassthroughMemberSyntax.Create(null!, new PassthroughMethod());
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", PassthroughMemberSyntax_Resources.CreateSubjectRequired);
+        GuardAssertions.Null(act, "subject", CreateSubjectRequired);
     }
 
     [Test]
@@ -21,7 +22,7 @@ public sealed class WhenCreateIsCalled
         Action act = () => PassthroughMemberSyntax.Create(TestSubject.Create(), (PassthroughMethod)null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "method", PassthroughMemberSyntax_Resources.CreateMethodRequired);
+        GuardAssertions.Null(act, "method", CreateMethodRequired);
     }
 
     [Test]
@@ -31,7 +32,7 @@ public sealed class WhenCreateIsCalled
         Action act = () => PassthroughMemberSyntax.Create(null!, new PassthroughProperty());
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", PassthroughMemberSyntax_Resources.CreateSubjectRequired);
+        GuardAssertions.Null(act, "subject", CreateSubjectRequired);
     }
 
     [Test]
@@ -41,6 +42,6 @@ public sealed class WhenCreateIsCalled
         Action act = () => PassthroughMemberSyntax.Create(TestSubject.Create(), (PassthroughProperty)null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "property", PassthroughMemberSyntax_Resources.CreatePropertyRequired);
+        GuardAssertions.Null(act, "property", CreatePropertyRequired);
     }
 }

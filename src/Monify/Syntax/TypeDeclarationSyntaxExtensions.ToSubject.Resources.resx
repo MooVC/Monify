@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<root>
-  <data name="ToSubjectCompilationRequired" xml:space="preserve">
-    <value>A compilation is required to resolve symbols.</value>
-  </data>
-  <data name="ToSubjectSyntaxRequired" xml:space="preserve">
-    <value>A type declaration is required.</value>
-  </data>
-</root>

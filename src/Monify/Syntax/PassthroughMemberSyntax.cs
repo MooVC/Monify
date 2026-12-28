@@ -77,7 +77,7 @@ namespace Monify.Syntax
 
         private static Snippet CreateIndexer(PassthroughProperty property, Parameter parameter, Snippet getter, Snippet setter)
         {
-            var indexer = Indexer.Undefined
+            Indexer indexer = Indexer.Undefined
                 .Accepts(parameter)
                 .Returns(CreateResult(property.Type))
                 .WithScope(property.IsExplicit ? Scopes.Unspecified : (Scopes)property.Accessibility)
@@ -159,7 +159,7 @@ namespace Monify.Syntax
         private static Snippet CreateProperty(PassthroughProperty property, Snippet getter, Snippet setter)
         {
             string name = property.IsExplicit ? $"{property.ExplicitInterface}.{property.Name}" : property.Name;
-            var member = Property.Undefined
+            Property member = Property.Undefined
                 .Named(name)
                 .OfType(TypeReferences.FromRoslyn(property.Type))
                 .WithScope(property.Accessibility)

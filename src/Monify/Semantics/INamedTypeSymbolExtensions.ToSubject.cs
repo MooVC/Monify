@@ -8,11 +8,8 @@ namespace Monify.Semantics
     using Microsoft.CodeAnalysis;
     using Monify.Model;
 
-    using static Monify.Semantics.INamedTypeSymbolExtensions_ToSubject_Resources;
+    using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
-    /// </summary>
     internal static partial class INamedTypeSymbolExtensions
     {
         /// <summary>
@@ -28,7 +25,7 @@ namespace Monify.Semantics
         /// The semantic model based for the current execution context.
         /// </param>
         /// <param name="nesting">
-        /// The declaration syntax for the parents of the <paramref name="syntax"/>.
+        /// The declarations of the types containing <paramref name="subject"/>.
         /// </param>
         /// <param name="value">
         /// The type of the value encapsulated by the <see cref="Subject"/>.

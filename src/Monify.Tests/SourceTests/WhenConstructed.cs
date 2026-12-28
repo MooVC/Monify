@@ -1,6 +1,7 @@
 namespace Monify.SourceTests;
 
 using MooVC.Syntax;
+using static Monify.Source_Resources;
 
 public sealed class WhenConstructed
 {
@@ -11,7 +12,7 @@ public sealed class WhenConstructed
         Action act = () => _ = new Source(null!, "Sample");
 
         // Act & Assert
-        GuardAssertions.Null(act, "code", Source_Resources.SourceCodeRequired);
+        GuardAssertions.Null(act, "code", SourceCodeRequired);
     }
 
     [Test]
@@ -21,7 +22,7 @@ public sealed class WhenConstructed
         Action<string> act = text => _ = new Source(Snippet.Empty, text);
 
         // Act & Assert
-        GuardAssertions.RequiredText(act, "hint", Source_Resources.SourceHintRequired);
+        GuardAssertions.RequiredText(act, "hint", SourceHintRequired);
     }
 
     [Test]

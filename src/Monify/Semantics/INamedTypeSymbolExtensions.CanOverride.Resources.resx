@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<root>
-  <data name="CanOverrideNameRequired" xml:space="preserve">
-    <value>A method name is required.</value>
-  </data>
-  <data name="CanOverrideSubjectRequired" xml:space="preserve">
-    <value>A type symbol is required to check whether a method can be overridden.</value>
-  </data>
-</root>

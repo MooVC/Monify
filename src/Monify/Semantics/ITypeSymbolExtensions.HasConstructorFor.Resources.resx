@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<root>
-  <data name="HasConstructorForConstructorsRequired" xml:space="preserve">
-    <value>The array of constructors cannot be null.</value>
-  </data>
-  <data name="HasConstructorForValueRequired" xml:space="preserve">
-    <value>The encapsulated type is required.</value>
-  </data>
-</root>

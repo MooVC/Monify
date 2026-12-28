@@ -10,11 +10,8 @@ namespace Monify.Semantics
     using Microsoft.CodeAnalysis;
     using Monify.Model;
 
-    using static Monify.Semantics.INamedTypeSymbolExtensions_ToTypeConversion_Resources;
+    using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
-    /// </summary>
     internal static partial class INamedTypeSymbolExtensions
     {
         private const string TypeConverterAttributeMetadataName = "System.ComponentModel.TypeConverterAttribute";
@@ -102,7 +99,7 @@ namespace Monify.Semantics
 
             byte[] digest;
 
-            using (SHA256 algorithm = SHA256.Create())
+            using (var algorithm = SHA256.Create())
             {
                 digest = algorithm.ComputeHash(Encoding.UTF8.GetBytes(identity));
             }

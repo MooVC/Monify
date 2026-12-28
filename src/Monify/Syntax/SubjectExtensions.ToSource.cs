@@ -6,7 +6,7 @@ namespace Monify.Syntax
     using MooVC.Syntax;
     using MooVC.Syntax.CSharp;
 
-    using static Monify.Syntax.SubjectExtensions_ToSource_Resources;
+    using static Monify.Syntax.SubjectExtensions_Resources;
 
     internal static partial class SubjectExtensions
     {

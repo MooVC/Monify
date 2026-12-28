@@ -3,6 +3,7 @@ namespace Monify.Visitors.GenerateUnaryOperatorWhenUnaryOperatorVisitedTests;
 using System.Linq;
 using Monify.Model;
 using Monify.Visitors;
+using static Monify.Visitors.GenerateUnaryOperatorWhenUnaryOperatorVisited_Resources;
 using UnaryOperatorsNode = Monify.Model.Subject.Graph.EncapsulatedValues.Encapsulated.UnaryOperators;
 
 public sealed class WhenObserveIsCalled
@@ -14,7 +15,7 @@ public sealed class WhenObserveIsCalled
         Action act = () => new GenerateUnaryOperatorWhenUnaryOperatorVisited().Observe(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "instance", GenerateUnaryOperatorWhenUnaryOperatorVisited_Resources.ObserveInstanceRequired);
+        GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
     }
 
     [Test]
@@ -117,13 +118,13 @@ public sealed class WhenObserveIsCalled
         Action act = () => _ = visitor.Observe(OperatorAt(subject)).Single();
 
         // Assert
-        string expected = string.Format(GenerateUnaryOperatorWhenUnaryOperatorVisited_Resources.ApplyOperatorNotSupported, symbol);
+        string expected = string.Format(ApplyOperatorNotSupported, symbol);
         act.ShouldThrow<NotSupportedException>().Message.ShouldBe(expected);
     }
 
     private static UnaryOperatorsNode.UnaryOperator OperatorAt(Subject subject, int encapsulatedIndex = 0, int operatorIndex = 0)
     {
-        var encapsulated = TestSubject.EncapsulatedAt(subject, encapsulatedIndex);
+        Subject.Graph.EncapsulatedValues.Encapsulated encapsulated = TestSubject.EncapsulatedAt(subject, encapsulatedIndex);
         var operators = new UnaryOperatorsNode(encapsulated, subject, encapsulated._Value.UnaryOperators);
 
         return new UnaryOperatorsNode.UnaryOperator(operators, operatorIndex, subject, operators._Value[operatorIndex]);

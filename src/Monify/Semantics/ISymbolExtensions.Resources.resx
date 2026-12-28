@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HasAttributePredicateRequired" xml:space="preserve">
+    <value>An attribute selection predicate is required.</value>
+  </data>
+  <data name="HasAttributeSubjectRequired" xml:space="preserve">
+    <value>A symbol is required to check for matching attributes.</value>
+  </data>
+  <data name="IsAttributeNameRequired" xml:space="preserve">
+    <value>An attribute name is required.</value>
+  </data>
+  <data name="IsAttributeSubjectRequired" xml:space="preserve">
+    <value>A symbol is required to identify the attribute.</value>
+  </data>
+  <data name="IsMonifySubjectRequired" xml:space="preserve">
+    <value>A symbol is required to identify the Monify attribute.</value>
+  </data>
+</root>

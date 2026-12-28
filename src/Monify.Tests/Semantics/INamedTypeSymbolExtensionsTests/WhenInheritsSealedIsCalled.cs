@@ -1,6 +1,7 @@
 namespace Monify.Semantics.INamedTypeSymbolExtensionsTests;
 
 using Microsoft.CodeAnalysis;
+using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
 
 public sealed class WhenInheritsSealedIsCalled
 {
@@ -11,7 +12,7 @@ public sealed class WhenInheritsSealedIsCalled
         Action act = () => INamedTypeSymbolExtensions.InheritsSealed(null!, "Sample", SpecialType.System_Int32);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_InheritsSealed_Resources.InheritsSealedSubjectRequired);
+        GuardAssertions.Null(act, "subject", InheritsSealedSubjectRequired);
     }
 
     [Test]
@@ -21,6 +22,6 @@ public sealed class WhenInheritsSealedIsCalled
         Action<string> act = text => INamedTypeSymbolExtensions.InheritsSealed(GuardInputs.Symbol, text, SpecialType.System_Int32);
 
         // Act & Assert
-        GuardAssertions.RequiredText(act, "name", INamedTypeSymbolExtensions_InheritsSealed_Resources.InheritsSealedNameRequired);
+        GuardAssertions.RequiredText(act, "name", InheritsSealedNameRequired);
     }
 }

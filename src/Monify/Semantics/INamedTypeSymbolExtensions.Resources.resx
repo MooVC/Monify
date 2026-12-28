@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CanOverrideEqualsSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check whether Equals can be overridden.</value>
+  </data>
+  <data name="CanOverrideGetHashCodeSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check whether GetHashCode can be overridden.</value>
+  </data>
+  <data name="CanOverrideNameRequired" xml:space="preserve">
+    <value>A method name is required.</value>
+  </data>
+  <data name="CanOverrideSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check whether a method can be overridden.</value>
+  </data>
+  <data name="CanOverrideToStringSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check whether ToString can be overridden.</value>
+  </data>
+  <data name="GetBinaryOperatorsCompilationRequired" xml:space="preserve">
+    <value>A compilation is required to resolve symbols.</value>
+  </data>
+  <data name="GetBinaryOperatorsEncapsulatedRequired" xml:space="preserve">
+    <value>The encapsulated type is required.</value>
+  </data>
+  <data name="GetBinaryOperatorsSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to identify binary operators.</value>
+  </data>
+  <data name="GetConstructorsSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to identify constructors.</value>
+  </data>
+  <data name="GetConversionsEncapsulatedRequired" xml:space="preserve">
+    <value>The encapsulated type is required.</value>
+  </data>
+  <data name="GetConversionsModelRequired" xml:space="preserve">
+    <value>A semantic model is required to resolve symbols.</value>
+  </data>
+  <data name="GetConversionsSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to identify conversions.</value>
+  </data>
+  <data name="GetDeclarationSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to determine the type declaration.</value>
+  </data>
+  <data name="GetEncapsulatedCompilationRequired" xml:space="preserve">
+    <value>A compilation is required to resolve symbols.</value>
+  </data>
+  <data name="GetEncapsulatedModelRequired" xml:space="preserve">
+    <value>A semantic model is required to resolve symbols.</value>
+  </data>
+  <data name="GetEncapsulatedSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to identify encapsulated types.</value>
+  </data>
+  <data name="GetEncapsulatedValueRequired" xml:space="preserve">
+    <value>The encapsulated type is required.</value>
+  </data>
+  <data name="GetInterfacesCompilationRequired" xml:space="preserve">
+    <value>A compilation is required to resolve symbols.</value>
+  </data>
+  <data name="GetInterfacesEquatablesRequired" xml:space="preserve">
+    <value>The list of equatable types must be initialized.</value>
+  </data>
+  <data name="GetInterfacesSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to identify the interfaces to implement.</value>
+  </data>
+  <data name="GetInterfacesValueRequired" xml:space="preserve">
+    <value>The encapsulated type is required.</value>
+  </data>
+  <data name="GetPassthroughMethodsCompilationRequired" xml:space="preserve">
+    <value>A compilation is required to resolve symbols.</value>
+  </data>
+  <data name="GetPassthroughMethodsEncapsulatedRequired" xml:space="preserve">
+    <value>The encapsulated type is required.</value>
+  </data>
+  <data name="GetPassthroughMethodsEquatablesRequired" xml:space="preserve">
+    <value>The list of equatable types must be initialized.</value>
+  </data>
+  <data name="GetPassthroughMethodsInterfacesRequired" xml:space="preserve">
+    <value>The list of interfaces must be initialized.</value>
+  </data>
+  <data name="GetPassthroughMethodsSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to identify the methods to forward.</value>
+  </data>
+  <data name="GetPassthroughPropertiesEncapsulatedRequired" xml:space="preserve">
+    <value>The encapsulated type is required.</value>
+  </data>
+  <data name="GetPassthroughPropertiesInterfacesRequired" xml:space="preserve">
+    <value>The list of interfaces must be initialized.</value>
+  </data>
+  <data name="GetPassthroughPropertiesSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to identify the properties to forward.</value>
+  </data>
+  <data name="GetUnaryOperatorsCompilationRequired" xml:space="preserve">
+    <value>A compilation is required to resolve symbols.</value>
+  </data>
+  <data name="GetUnaryOperatorsEncapsulatedRequired" xml:space="preserve">
+    <value>The encapsulated type is required.</value>
+  </data>
+  <data name="GetUnaryOperatorsSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to identify unary operators.</value>
+  </data>
+  <data name="HasBinaryOperatorLeftRequired" xml:space="preserve">
+    <value>The type of the left operand is required.</value>
+  </data>
+  <data name="HasBinaryOperatorNameRequired" xml:space="preserve">
+    <value>An operator name is required.</value>
+  </data>
+  <data name="HasBinaryOperatorRightRequired" xml:space="preserve">
+    <value>The type of the right operand is required.</value>
+  </data>
+  <data name="HasBinaryOperatorSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check for a binary operator.</value>
+  </data>
+  <data name="HasConversionOperatorNameRequired" xml:space="preserve">
+    <value>A conversion operator name is required.</value>
+  </data>
+  <data name="HasConversionParameterRequired" xml:space="preserve">
+    <value>The conversion parameter type is required.</value>
+  </data>
+  <data name="HasConversionResultRequired" xml:space="preserve">
+    <value>The conversion result type is required.</value>
+  </data>
+  <data name="HasConversionSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check for a conversion.</value>
+  </data>
+  <data name="HasDebuggerDisplaySubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check for a debugger display.</value>
+  </data>
+  <data name="HasEqualityOperatorSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check for an equality operator.</value>
+  </data>
+  <data name="HasEquatableSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check for an Equals method.</value>
+  </data>
+  <data name="HasInequalityOperatorSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check for an inequality operator.</value>
+  </data>
+  <data name="HasJsonConverterSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check for a JSON converter.</value>
+  </data>
+  <data name="HasMonifyModelRequired" xml:space="preserve">
+    <value>A semantic model is required to resolve symbols.</value>
+  </data>
+  <data name="HasMonifySubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check for the Monify attribute.</value>
+  </data>
+  <data name="HasOverrideNameRequired" xml:space="preserve">
+    <value>A method name is required.</value>
+  </data>
+  <data name="HasOverrideSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check for a method override.</value>
+  </data>
+  <data name="HasUnaryOperatorNameRequired" xml:space="preserve">
+    <value>An operator name is required.</value>
+  </data>
+  <data name="HasUnaryOperatorReturnTypeRequired" xml:space="preserve">
+    <value>The return type of the unary operator is required.</value>
+  </data>
+  <data name="HasUnaryOperatorSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check for a unary operator.</value>
+  </data>
+  <data name="InheritsSealedNameRequired" xml:space="preserve">
+    <value>A method name is required.</value>
+  </data>
+  <data name="InheritsSealedSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check for a sealed override.</value>
+  </data>
+  <data name="IsEquatableCompilationRequired" xml:space="preserve">
+    <value>A compilation is required to resolve symbols.</value>
+  </data>
+  <data name="IsEquatableSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check for an IEquatable implementation.</value>
+  </data>
+  <data name="IsSelfSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check for self-reference.</value>
+  </data>
+  <data name="IsSelfValueRequired" xml:space="preserve">
+    <value>The encapsulated type is required.</value>
+  </data>
+  <data name="IsStatelessSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check for instance state.</value>
+  </data>
+  <data name="IsStatelessValueRequired" xml:space="preserve">
+    <value>The encapsulated type is required.</value>
+  </data>
+  <data name="IsSupportedNestingRequired" xml:space="preserve">
+    <value>A stack is required to collect containing types.</value>
+  </data>
+  <data name="IsSupportedSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to check for supported containing types.</value>
+  </data>
+  <data name="ToSerializationCompilationRequired" xml:space="preserve">
+    <value>A compilation is required to resolve symbols.</value>
+  </data>
+  <data name="ToSerializationSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to determine serialization support.</value>
+  </data>
+  <data name="ToSubjectCompilationRequired" xml:space="preserve">
+    <value>A compilation is required to resolve symbols.</value>
+  </data>
+  <data name="ToSubjectModelRequired" xml:space="preserve">
+    <value>A semantic model is required to resolve symbols.</value>
+  </data>
+  <data name="ToSubjectNestingRequired" xml:space="preserve">
+    <value>The list of containing types must be initialized.</value>
+  </data>
+  <data name="ToSubjectSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to build the generation model.</value>
+  </data>
+  <data name="ToSubjectValueRequired" xml:space="preserve">
+    <value>The encapsulated type is required.</value>
+  </data>
+  <data name="ToTypeConversionCompilationRequired" xml:space="preserve">
+    <value>A compilation is required to resolve symbols.</value>
+  </data>
+  <data name="ToTypeConversionSubjectRequired" xml:space="preserve">
+    <value>A type symbol is required to determine type conversion support.</value>
+  </data>
+  <data name="ToTypeConversionValueRequired" xml:space="preserve">
+    <value>The encapsulated type is required.</value>
+  </data>
+</root>

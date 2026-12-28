@@ -1,6 +1,7 @@
 namespace Monify.Visitors.GenerateValueFieldWhenEncapsulatedVisitedTests;
 
 using Monify.Model;
+using static Monify.Visitors.GenerateValueFieldWhenEncapsulatedVisited_Resources;
 
 public sealed class WhenObserveIsCalled
 {
@@ -11,7 +12,7 @@ public sealed class WhenObserveIsCalled
         Action act = () => new GenerateValueFieldWhenEncapsulatedVisited().Observe(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "instance", GenerateValueFieldWhenEncapsulatedVisited_Resources.ObserveInstanceRequired);
+        GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
     }
 
     [Test]

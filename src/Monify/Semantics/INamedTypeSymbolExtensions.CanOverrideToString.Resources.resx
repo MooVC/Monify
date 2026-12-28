@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<root>
-  <data name="CanOverrideToStringSubjectRequired" xml:space="preserve">
-    <value>A type symbol is required to check whether ToString can be overridden.</value>
-  </data>
-</root>

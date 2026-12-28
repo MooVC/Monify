@@ -1,6 +1,7 @@
 namespace Monify.Visitors.GenerateInterfaceWhenInterfaceVisitedTests;
 
 using Monify.Model;
+using static Monify.Visitors.GenerateInterfaceWhenInterfaceVisited_Resources;
 using InterfaceCollection = Monify.Model.Subject.Graph.EncapsulatedValues.Encapsulated.Interfaces;
 using InterfaceNode = Monify.Model.Subject.Graph.EncapsulatedValues.Encapsulated.Interfaces.String;
 
@@ -13,7 +14,7 @@ public sealed class WhenObserveIsCalled
         Action act = () => new GenerateInterfaceWhenInterfaceVisited().Observe(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "instance", GenerateInterfaceWhenInterfaceVisited_Resources.ObserveInstanceRequired);
+        GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
     }
 
     [Test]
@@ -89,7 +90,7 @@ public sealed class WhenObserveIsCalled
 
     private static InterfaceNode InterfaceAt(Subject subject, int encapsulatedIndex, int interfaceIndex)
     {
-        var encapsulated = TestSubject.EncapsulatedAt(subject, encapsulatedIndex);
+        Subject.Graph.EncapsulatedValues.Encapsulated encapsulated = TestSubject.EncapsulatedAt(subject, encapsulatedIndex);
         var interfaces = new InterfaceCollection(encapsulated, subject, encapsulated._Value.Interfaces);
 
         return new InterfaceNode(interfaces, interfaceIndex, subject, interfaces._Value[interfaceIndex]);

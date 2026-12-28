@@ -1,5 +1,7 @@
 namespace Monify.Syntax.EquatableMemberSyntaxTests;
 
+using static Monify.Syntax.EquatableMemberSyntax_Resources;
+
 public sealed class WhenCreateIsCalled
 {
     [Test]
@@ -9,7 +11,7 @@ public sealed class WhenCreateIsCalled
         Action act = () => EquatableMemberSyntax.Create(null!, "int", "Sample", false, false, () => "true");
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", EquatableMemberSyntax_Resources.CreateSubjectRequired);
+        GuardAssertions.Null(act, "subject", CreateSubjectRequired);
     }
 
     [Test]
@@ -19,7 +21,7 @@ public sealed class WhenCreateIsCalled
         Action<string> act = text => EquatableMemberSyntax.Create(TestSubject.Create(), text, "Sample", false, false, () => "true");
 
         // Act & Assert
-        GuardAssertions.RequiredText(act, "type", EquatableMemberSyntax_Resources.CreateTypeRequired);
+        GuardAssertions.RequiredText(act, "type", CreateTypeRequired);
     }
 
     [Test]
@@ -29,7 +31,7 @@ public sealed class WhenCreateIsCalled
         Action<string> act = text => EquatableMemberSyntax.Create(TestSubject.Create(), "int", text, false, false, () => "true");
 
         // Act & Assert
-        GuardAssertions.RequiredText(act, "name", EquatableMemberSyntax_Resources.CreateNameRequired);
+        GuardAssertions.RequiredText(act, "name", CreateNameRequired);
     }
 
     [Test]
@@ -39,6 +41,6 @@ public sealed class WhenCreateIsCalled
         Action act = () => EquatableMemberSyntax.Create(TestSubject.Create(), "int", "Sample", false, false, null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "implementation", EquatableMemberSyntax_Resources.CreateImplementationRequired);
+        GuardAssertions.Null(act, "implementation", CreateImplementationRequired);
     }
 }

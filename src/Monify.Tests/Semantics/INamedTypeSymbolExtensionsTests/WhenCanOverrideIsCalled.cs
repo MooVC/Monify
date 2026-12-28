@@ -1,6 +1,7 @@
 namespace Monify.Semantics.INamedTypeSymbolExtensionsTests;
 
 using Microsoft.CodeAnalysis;
+using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
 
 public sealed class WhenCanOverrideIsCalled
 {
@@ -11,7 +12,7 @@ public sealed class WhenCanOverrideIsCalled
         Action act = () => INamedTypeSymbolExtensions.CanOverride(null!, "Sample", SpecialType.System_Int32);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_CanOverride_Resources.CanOverrideSubjectRequired);
+        GuardAssertions.Null(act, "subject", CanOverrideSubjectRequired);
     }
 
     [Test]
@@ -21,6 +22,6 @@ public sealed class WhenCanOverrideIsCalled
         Action<string> act = text => INamedTypeSymbolExtensions.CanOverride(GuardInputs.Symbol, text, SpecialType.System_Int32);
 
         // Act & Assert
-        GuardAssertions.RequiredText(act, "name", INamedTypeSymbolExtensions_CanOverride_Resources.CanOverrideNameRequired);
+        GuardAssertions.RequiredText(act, "name", CanOverrideNameRequired);
     }
 }

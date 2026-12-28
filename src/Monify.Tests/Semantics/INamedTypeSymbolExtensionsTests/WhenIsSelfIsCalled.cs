@@ -1,5 +1,7 @@
 namespace Monify.Semantics.INamedTypeSymbolExtensionsTests;
 
+using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
+
 public sealed class WhenIsSelfIsCalled
 {
     [Test]
@@ -9,7 +11,7 @@ public sealed class WhenIsSelfIsCalled
         Action act = () => INamedTypeSymbolExtensions.IsSelf(null!, GuardInputs.Symbol);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_IsSelf_Resources.IsSelfSubjectRequired);
+        GuardAssertions.Null(act, "subject", IsSelfSubjectRequired);
     }
 
     [Test]
@@ -19,6 +21,6 @@ public sealed class WhenIsSelfIsCalled
         Action act = () => INamedTypeSymbolExtensions.IsSelf(GuardInputs.Symbol, null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "value", INamedTypeSymbolExtensions_IsSelf_Resources.IsSelfValueRequired);
+        GuardAssertions.Null(act, "value", IsSelfValueRequired);
     }
 }

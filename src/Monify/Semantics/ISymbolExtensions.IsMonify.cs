@@ -3,11 +3,8 @@ namespace Monify.Semantics
     using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
 
-    using static Monify.Semantics.ISymbolExtensions_IsMonify_Resources;
+    using static Monify.Semantics.ISymbolExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="ISymbol"/>.
-    /// </summary>
     internal static partial class ISymbolExtensions
     {
         /// <summary>

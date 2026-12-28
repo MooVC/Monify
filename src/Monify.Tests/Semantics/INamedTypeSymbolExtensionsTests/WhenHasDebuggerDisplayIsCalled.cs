@@ -3,6 +3,7 @@ namespace Monify.Semantics.INamedTypeSymbolExtensionsTests;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Monify.Semantics;
+using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
 
 public sealed class WhenHasDebuggerDisplayIsCalled
 {
@@ -47,7 +48,7 @@ public sealed class WhenHasDebuggerDisplayIsCalled
         Action act = () => INamedTypeSymbolExtensions.HasDebuggerDisplay(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_HasDebuggerDisplay_Resources.HasDebuggerDisplaySubjectRequired);
+        GuardAssertions.Null(act, "subject", HasDebuggerDisplaySubjectRequired);
     }
 
     [Test]

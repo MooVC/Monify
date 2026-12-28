@@ -1,5 +1,7 @@
 namespace Monify.Semantics.INamedTypeSymbolExtensionsTests;
 
+using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
+
 public sealed class WhenHasEquatableIsCalled
 {
     [Test]
@@ -9,6 +11,6 @@ public sealed class WhenHasEquatableIsCalled
         Action act = () => INamedTypeSymbolExtensions.HasEquatable(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_HasEquatable_Resources.HasEquatableSubjectRequired);
+        GuardAssertions.Null(act, "subject", HasEquatableSubjectRequired);
     }
 }

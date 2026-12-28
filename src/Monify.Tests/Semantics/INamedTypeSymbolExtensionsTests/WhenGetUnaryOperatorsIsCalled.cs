@@ -1,5 +1,7 @@
 namespace Monify.Semantics.INamedTypeSymbolExtensionsTests;
 
+using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
+
 public sealed class WhenGetUnaryOperatorsIsCalled
 {
     [Test]
@@ -9,7 +11,7 @@ public sealed class WhenGetUnaryOperatorsIsCalled
         Action act = () => INamedTypeSymbolExtensions.GetUnaryOperators(null!, GuardInputs.Compilation, GuardInputs.Symbol);
 
         // Act & Assert
-        GuardAssertions.Null(act, "encapsulated", INamedTypeSymbolExtensions_GetUnaryOperators_Resources.GetUnaryOperatorsEncapsulatedRequired);
+        GuardAssertions.Null(act, "encapsulated", GetUnaryOperatorsEncapsulatedRequired);
     }
 
     [Test]
@@ -19,7 +21,7 @@ public sealed class WhenGetUnaryOperatorsIsCalled
         Action act = () => INamedTypeSymbolExtensions.GetUnaryOperators(GuardInputs.Symbol, null!, GuardInputs.Symbol);
 
         // Act & Assert
-        GuardAssertions.Null(act, "compilation", INamedTypeSymbolExtensions_GetUnaryOperators_Resources.GetUnaryOperatorsCompilationRequired);
+        GuardAssertions.Null(act, "compilation", GetUnaryOperatorsCompilationRequired);
     }
 
     [Test]
@@ -29,6 +31,6 @@ public sealed class WhenGetUnaryOperatorsIsCalled
         Action act = () => INamedTypeSymbolExtensions.GetUnaryOperators(GuardInputs.Symbol, GuardInputs.Compilation, null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_GetUnaryOperators_Resources.GetUnaryOperatorsSubjectRequired);
+        GuardAssertions.Null(act, "subject", GetUnaryOperatorsSubjectRequired);
     }
 }

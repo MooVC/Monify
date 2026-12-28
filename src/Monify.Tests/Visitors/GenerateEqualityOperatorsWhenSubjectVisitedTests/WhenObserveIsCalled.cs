@@ -1,6 +1,7 @@
 namespace Monify.Visitors.GenerateEqualityOperatorsWhenSubjectVisitedTests;
 
 using Monify.Model;
+using static Monify.Visitors.GenerateEqualityOperatorsWhenSubjectVisited_Resources;
 
 public sealed class WhenObserveIsCalled
 {
@@ -11,7 +12,7 @@ public sealed class WhenObserveIsCalled
         Action act = () => new GenerateEqualityOperatorsWhenSubjectVisited().Observe(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "instance", GenerateEqualityOperatorsWhenSubjectVisited_Resources.ObserveInstanceRequired);
+        GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
     }
 
     [Test]

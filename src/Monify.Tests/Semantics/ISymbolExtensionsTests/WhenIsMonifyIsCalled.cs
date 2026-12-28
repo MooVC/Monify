@@ -1,5 +1,7 @@
 namespace Monify.Semantics.ISymbolExtensionsTests;
 
+using static Monify.Semantics.ISymbolExtensions_Resources;
+
 public sealed class WhenIsMonifyIsCalled
 {
     [Test]
@@ -9,6 +11,6 @@ public sealed class WhenIsMonifyIsCalled
         Action act = () => ISymbolExtensions.IsMonify(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", ISymbolExtensions_IsMonify_Resources.IsMonifySubjectRequired);
+        GuardAssertions.Null(act, "subject", IsMonifySubjectRequired);
     }
 }

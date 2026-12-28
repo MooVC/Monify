@@ -1,5 +1,6 @@
 namespace Monify.Syntax.ConversionExtensionsTests;
 
+using static Monify.Syntax.ConversionExtensions_Resources;
 using Conversion = MooVC.Syntax.CSharp.Conversion;
 
 public sealed class WhenToSourceIsCalled
@@ -11,7 +12,7 @@ public sealed class WhenToSourceIsCalled
         Action act = () => ConversionExtensions.ToSource(null!, TestSubject.Create(), "Sample");
 
         // Act & Assert
-        GuardAssertions.Null(act, "conversion", ConversionExtensions_ToSource_Resources.ToSourceConversionRequired);
+        GuardAssertions.Null(act, "conversion", ToSourceConversionRequired);
     }
 
     [Test]
@@ -21,7 +22,7 @@ public sealed class WhenToSourceIsCalled
         Action act = () => ConversionExtensions.ToSource(Conversion.Undefined, null!, "Sample");
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", ConversionExtensions_ToSource_Resources.ToSourceSubjectRequired);
+        GuardAssertions.Null(act, "subject", ToSourceSubjectRequired);
     }
 
     [Test]
@@ -31,6 +32,6 @@ public sealed class WhenToSourceIsCalled
         Action<string> act = text => ConversionExtensions.ToSource(Conversion.Undefined, TestSubject.Create(), text);
 
         // Act & Assert
-        GuardAssertions.RequiredText(act, "hint", ConversionExtensions_ToSource_Resources.ToSourceHintRequired);
+        GuardAssertions.RequiredText(act, "hint", ToSourceHintRequired);
     }
 }

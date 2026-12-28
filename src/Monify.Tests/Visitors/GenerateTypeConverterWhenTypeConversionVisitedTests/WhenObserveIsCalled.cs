@@ -1,5 +1,7 @@
 namespace Monify.Visitors.GenerateTypeConverterWhenTypeConversionVisitedTests;
 
+using static Monify.Visitors.GenerateTypeConverterWhenTypeConversionVisited_Resources;
+
 public sealed class WhenObserveIsCalled
 {
     [Test]
@@ -9,6 +11,6 @@ public sealed class WhenObserveIsCalled
         Action act = () => new GenerateTypeConverterWhenTypeConversionVisited().Observe(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "instance", GenerateTypeConverterWhenTypeConversionVisited_Resources.ObserveInstanceRequired);
+        GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
     }
 }

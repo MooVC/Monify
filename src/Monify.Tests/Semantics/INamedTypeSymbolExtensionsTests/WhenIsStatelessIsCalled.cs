@@ -2,6 +2,7 @@ namespace Monify.Semantics.INamedTypeSymbolExtensionsTests;
 
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
+using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
 
 public sealed class WhenIsStatelessIsCalled
 {
@@ -35,7 +36,7 @@ public sealed class WhenIsStatelessIsCalled
         Action act = () => INamedTypeSymbolExtensions.IsStateless(null!, GuardInputs.Symbol, out _);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_IsStateless_Resources.IsStatelessSubjectRequired);
+        GuardAssertions.Null(act, "subject", IsStatelessSubjectRequired);
     }
 
     [Test]
@@ -45,6 +46,6 @@ public sealed class WhenIsStatelessIsCalled
         Action act = () => INamedTypeSymbolExtensions.IsStateless(GuardInputs.Symbol, null!, out _);
 
         // Act & Assert
-        GuardAssertions.Null(act, "value", INamedTypeSymbolExtensions_IsStateless_Resources.IsStatelessValueRequired);
+        GuardAssertions.Null(act, "value", IsStatelessValueRequired);
     }
 }

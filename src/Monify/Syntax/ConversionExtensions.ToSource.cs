@@ -4,7 +4,7 @@ namespace Monify.Syntax
     using Monify.Model;
     using MooVC.Syntax.CSharp;
 
-    using static Monify.Syntax.ConversionExtensions_ToSource_Resources;
+    using static Monify.Syntax.ConversionExtensions_Resources;
     using Conversion = MooVC.Syntax.CSharp.Conversion;
 
     internal static partial class ConversionExtensions

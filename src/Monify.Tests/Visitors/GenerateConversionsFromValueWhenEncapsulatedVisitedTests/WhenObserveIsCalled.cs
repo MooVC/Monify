@@ -1,6 +1,7 @@
 namespace Monify.Visitors.GenerateConversionsFromValueWhenEncapsulatedVisitedTests;
 
 using Monify.Model;
+using static Monify.Visitors.GenerateConversionsFromValueWhenEncapsulatedVisited_Resources;
 
 public sealed class WhenObserveIsCalled
 {
@@ -11,7 +12,7 @@ public sealed class WhenObserveIsCalled
         Action act = () => new GenerateConversionsFromValueWhenEncapsulatedVisited().Observe(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "instance", GenerateConversionsFromValueWhenEncapsulatedVisited_Resources.ObserveInstanceRequired);
+        GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
     }
 
     [Test]

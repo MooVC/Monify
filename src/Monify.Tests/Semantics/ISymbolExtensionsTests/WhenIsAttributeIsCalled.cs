@@ -1,5 +1,7 @@
 namespace Monify.Semantics.ISymbolExtensionsTests;
 
+using static Monify.Semantics.ISymbolExtensions_Resources;
+
 public sealed class WhenIsAttributeIsCalled
 {
     [Test]
@@ -9,7 +11,7 @@ public sealed class WhenIsAttributeIsCalled
         Action act = () => ISymbolExtensions.IsAttribute(null!, "Sample");
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", ISymbolExtensions_IsAttribute_Resources.IsAttributeSubjectRequired);
+        GuardAssertions.Null(act, "subject", IsAttributeSubjectRequired);
     }
 
     [Test]
@@ -19,6 +21,6 @@ public sealed class WhenIsAttributeIsCalled
         Action<string> act = text => ISymbolExtensions.IsAttribute(GuardInputs.Symbol, text);
 
         // Act & Assert
-        GuardAssertions.RequiredText(act, "name", ISymbolExtensions_IsAttribute_Resources.IsAttributeNameRequired);
+        GuardAssertions.RequiredText(act, "name", IsAttributeNameRequired);
     }
 }

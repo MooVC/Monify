@@ -1,6 +1,7 @@
 namespace Monify.Visitors.GeneratePassthroughPropertyWhenPassthroughPropertyVisitedTests;
 
 using Monify.Model;
+using static Monify.Visitors.GeneratePassthroughPropertyWhenPassthroughPropertyVisited_Resources;
 using PropertiesNode = Monify.Model.Subject.Graph.EncapsulatedValues.Encapsulated.Properties;
 using PropertyNode = Monify.Model.Subject.Graph.EncapsulatedValues.Encapsulated.Properties.PassthroughProperty;
 
@@ -13,7 +14,7 @@ public sealed class WhenObserveIsCalled
         Action act = () => new GeneratePassthroughPropertyWhenPassthroughPropertyVisited().Observe(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "instance", GeneratePassthroughPropertyWhenPassthroughPropertyVisited_Resources.ObserveInstanceRequired);
+        GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
     }
 
     [Test]
@@ -96,7 +97,7 @@ public sealed class WhenObserveIsCalled
 
     private static PropertyNode PropertyAt(Subject subject, int index = 0, int level = 0)
     {
-        var encapsulated = TestSubject.EncapsulatedAt(subject, level);
+        Subject.Graph.EncapsulatedValues.Encapsulated encapsulated = TestSubject.EncapsulatedAt(subject, level);
         var properties = new PropertiesNode(encapsulated, subject, encapsulated._Value.Properties);
 
         return new PropertyNode(properties, index, subject, properties._Value[index]);

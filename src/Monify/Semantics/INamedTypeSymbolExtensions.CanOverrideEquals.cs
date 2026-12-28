@@ -3,11 +3,8 @@ namespace Monify.Semantics
     using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
 
-    using static Monify.Semantics.INamedTypeSymbolExtensions_CanOverrideEquals_Resources;
+    using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
-    /// </summary>
     internal static partial class INamedTypeSymbolExtensions
     {
         private const int ExpectedParameterCountForEqualsMethod = 1;

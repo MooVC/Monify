@@ -1,6 +1,7 @@
 namespace Monify.Visitors.GenerateConstructorsWhenEncapsulatedVisitedTests;
 
 using Monify.Model;
+using static Monify.Visitors.GenerateConstructorsWhenEncapsulatedVisited_Resources;
 
 public sealed class WhenObserveIsCalled
 {
@@ -11,7 +12,7 @@ public sealed class WhenObserveIsCalled
         Action act = () => new GenerateConstructorsWhenEncapsulatedVisited().Observe(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "instance", GenerateConstructorsWhenEncapsulatedVisited_Resources.ObserveInstanceRequired);
+        GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
     }
 
     [Test]

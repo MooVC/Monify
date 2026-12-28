@@ -2,6 +2,7 @@ namespace Monify.Visitors.GenerateConversionOperatorWhenConversionVisitedTests;
 
 using Monify.Model;
 using Monify.Visitors;
+using static Monify.Visitors.GenerateConversionOperatorWhenConversionVisited_Resources;
 using ConversionsNode = Monify.Model.Subject.Graph.EncapsulatedValues.Encapsulated.Conversions;
 
 public sealed class WhenObserveIsCalled
@@ -13,7 +14,7 @@ public sealed class WhenObserveIsCalled
         Action act = () => new GenerateConversionOperatorWhenConversionVisited().Observe(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "instance", GenerateConversionOperatorWhenConversionVisited_Resources.ObserveInstanceRequired);
+        GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
     }
 
     [Test]
@@ -91,7 +92,7 @@ public sealed class WhenObserveIsCalled
 
     private static ConversionsNode.Conversion ConversionAt(Subject subject, int encapsulatedIndex = 0, int conversionIndex = 0)
     {
-        var encapsulated = TestSubject.EncapsulatedAt(subject, encapsulatedIndex);
+        Subject.Graph.EncapsulatedValues.Encapsulated encapsulated = TestSubject.EncapsulatedAt(subject, encapsulatedIndex);
         var conversions = new ConversionsNode(encapsulated, subject, encapsulated._Value.Conversions);
 
         return new ConversionsNode.Conversion(conversions, conversionIndex, subject, conversions._Value[conversionIndex]);

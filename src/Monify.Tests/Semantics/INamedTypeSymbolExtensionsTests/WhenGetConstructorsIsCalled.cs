@@ -1,5 +1,7 @@
 namespace Monify.Semantics.INamedTypeSymbolExtensionsTests;
 
+using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
+
 public sealed class WhenGetConstructorsIsCalled
 {
     [Test]
@@ -9,6 +11,6 @@ public sealed class WhenGetConstructorsIsCalled
         Action act = () => INamedTypeSymbolExtensions.GetConstructors(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_GetConstructors_Resources.GetConstructorsSubjectRequired);
+        GuardAssertions.Null(act, "subject", GetConstructorsSubjectRequired);
     }
 }

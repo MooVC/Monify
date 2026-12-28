@@ -1,5 +1,7 @@
 namespace Monify.Semantics.INamedTypeSymbolExtensionsTests;
 
+using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
+
 public sealed class WhenCanOverrideToStringIsCalled
 {
     [Test]
@@ -9,6 +11,6 @@ public sealed class WhenCanOverrideToStringIsCalled
         Action act = () => INamedTypeSymbolExtensions.CanOverrideToString(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_CanOverrideToString_Resources.CanOverrideToStringSubjectRequired);
+        GuardAssertions.Null(act, "subject", CanOverrideToStringSubjectRequired);
     }
 }

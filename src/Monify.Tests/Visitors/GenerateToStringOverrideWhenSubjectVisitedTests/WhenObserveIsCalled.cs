@@ -1,6 +1,7 @@
 namespace Monify.Visitors.GenerateToStringOverrideWhenSubjectVisitedTests;
 
 using Monify.Model;
+using static Monify.Visitors.GenerateToStringOverrideWhenSubjectVisited_Resources;
 
 public sealed class WhenObserveIsCalled
 {
@@ -11,7 +12,7 @@ public sealed class WhenObserveIsCalled
         Action act = () => new GenerateToStringOverrideWhenSubjectVisited().Observe(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "instance", GenerateToStringOverrideWhenSubjectVisited_Resources.ObserveInstanceRequired);
+        GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
     }
 
     [Test]

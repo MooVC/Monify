@@ -1,6 +1,7 @@
 namespace Monify.Visitors.GenerateEqualsOverrideWhenSubjectVisitedTests;
 
 using Monify.Model;
+using static Monify.Visitors.GenerateEqualsOverrideWhenSubjectVisited_Resources;
 
 public sealed class WhenObserveIsCalled
 {
@@ -11,7 +12,7 @@ public sealed class WhenObserveIsCalled
         Action act = () => new GenerateEqualsOverrideWhenSubjectVisited().Observe(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "instance", GenerateEqualsOverrideWhenSubjectVisited_Resources.ObserveInstanceRequired);
+        GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
     }
 
     [Test]

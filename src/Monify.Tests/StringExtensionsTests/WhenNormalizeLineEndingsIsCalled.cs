@@ -1,5 +1,7 @@
 namespace Monify.StringExtensionsTests;
 
+using static Monify.StringExtensions_Resources;
+
 public sealed class WhenNormalizeLineEndingsIsCalled
 {
     [Test]
@@ -9,6 +11,6 @@ public sealed class WhenNormalizeLineEndingsIsCalled
         Action act = () => StringExtensions.NormalizeLineEndings(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "input", StringExtensions_NormalizeLineEndings_Resources.NormalizeLineEndingsInputRequired);
+        GuardAssertions.Null(act, "input", NormalizeLineEndingsInputRequired);
     }
 }

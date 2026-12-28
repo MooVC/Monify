@@ -1,6 +1,7 @@
 namespace Monify.Visitors.GenerateEquatableMembersWhenEncapsulatedVisitedTests;
 
 using Monify.Model;
+using static Monify.Visitors.GenerateEquatableMembersWhenEncapsulatedVisited_Resources;
 
 public sealed class WhenObserveIsCalled
 {
@@ -11,7 +12,7 @@ public sealed class WhenObserveIsCalled
         Action act = () => new GenerateEquatableMembersWhenEncapsulatedVisited().Observe(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "instance", GenerateEquatableMembersWhenEncapsulatedVisited_Resources.ObserveInstanceRequired);
+        GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
     }
 
     [Test]

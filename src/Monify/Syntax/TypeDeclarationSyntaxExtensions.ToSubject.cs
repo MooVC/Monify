@@ -9,11 +9,8 @@ namespace Monify.Syntax
     using Monify.Model;
     using Monify.Semantics;
 
-    using static Monify.Syntax.TypeDeclarationSyntaxExtensions_ToSubject_Resources;
+    using static Monify.Syntax.TypeDeclarationSyntaxExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="TypeDeclarationSyntax"/>.
-    /// </summary>
     internal static partial class TypeDeclarationSyntaxExtensions
     {
         /// <summary>

@@ -1,6 +1,7 @@
 namespace Monify.Semantics.INamedTypeSymbolExtensionsTests;
 
 using Microsoft.CodeAnalysis.CSharp;
+using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
 
 public sealed class WhenGetPassthroughPropertiesIsCalled
 {
@@ -14,7 +15,7 @@ public sealed class WhenGetPassthroughPropertiesIsCalled
         GuardAssertions.Null(
             act,
             "encapsulated",
-            INamedTypeSymbolExtensions_GetPassthroughProperties_Resources.GetPassthroughPropertiesEncapsulatedRequired);
+            GetPassthroughPropertiesEncapsulatedRequired);
     }
 
     [Test]
@@ -31,7 +32,7 @@ public sealed class WhenGetPassthroughPropertiesIsCalled
         GuardAssertions.Default(
             act,
             "interfaces",
-            INamedTypeSymbolExtensions_GetPassthroughProperties_Resources.GetPassthroughPropertiesInterfacesRequired);
+            GetPassthroughPropertiesInterfacesRequired);
     }
 
     [Test]
@@ -41,6 +42,6 @@ public sealed class WhenGetPassthroughPropertiesIsCalled
         Action act = () => INamedTypeSymbolExtensions.GetPassthroughProperties(GuardInputs.Symbol, [], LanguageVersion.Default, null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_GetPassthroughProperties_Resources.GetPassthroughPropertiesSubjectRequired);
+        GuardAssertions.Null(act, "subject", GetPassthroughPropertiesSubjectRequired);
     }
 }

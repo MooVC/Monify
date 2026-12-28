@@ -1,5 +1,7 @@
 namespace Monify.Semantics.INamedTypeSymbolExtensionsTests;
 
+using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
+
 public sealed class WhenIsSupportedIsCalled
 {
     [Test]
@@ -9,7 +11,7 @@ public sealed class WhenIsSupportedIsCalled
         Action act = () => INamedTypeSymbolExtensions.IsSupported(null!, new());
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_IsSupported_Resources.IsSupportedSubjectRequired);
+        GuardAssertions.Null(act, "subject", IsSupportedSubjectRequired);
     }
 
     [Test]
@@ -19,6 +21,6 @@ public sealed class WhenIsSupportedIsCalled
         Action act = () => INamedTypeSymbolExtensions.IsSupported(GuardInputs.Symbol, null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "nesting", INamedTypeSymbolExtensions_IsSupported_Resources.IsSupportedNestingRequired);
+        GuardAssertions.Null(act, "nesting", IsSupportedNestingRequired);
     }
 }

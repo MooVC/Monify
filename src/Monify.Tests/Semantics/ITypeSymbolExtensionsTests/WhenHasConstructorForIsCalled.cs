@@ -4,6 +4,7 @@ using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Monify.Semantics;
+using static Monify.Semantics.ITypeSymbolExtensions_Resources;
 
 public sealed class WhenHasConstructorForIsCalled
 {
@@ -14,7 +15,7 @@ public sealed class WhenHasConstructorForIsCalled
         Action act = () => ITypeSymbolExtensions.HasConstructorFor(null!, []);
 
         // Act & Assert
-        GuardAssertions.Null(act, "value", ITypeSymbolExtensions_HasConstructorFor_Resources.HasConstructorForValueRequired);
+        GuardAssertions.Null(act, "value", HasConstructorForValueRequired);
     }
 
     [Test]
@@ -24,7 +25,7 @@ public sealed class WhenHasConstructorForIsCalled
         Action act = () => ITypeSymbolExtensions.HasConstructorFor(GuardInputs.Symbol, null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "constructors", ITypeSymbolExtensions_HasConstructorFor_Resources.HasConstructorForConstructorsRequired);
+        GuardAssertions.Null(act, "constructors", HasConstructorForConstructorsRequired);
     }
 
     [Test]

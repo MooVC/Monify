@@ -2,7 +2,7 @@ namespace Monify
 {
     using Light.GuardClauses;
 
-    using static Monify.StringExtensions_NormalizeLineEndings_Resources;
+    using static Monify.StringExtensions_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see langword="string"/>.

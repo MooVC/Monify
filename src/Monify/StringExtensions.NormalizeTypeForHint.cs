@@ -3,7 +3,7 @@ namespace Monify
     using System.Text;
     using Light.GuardClauses;
 
-    using static Monify.StringExtensions_NormalizeTypeForHint_Resources;
+    using static Monify.StringExtensions_Resources;
 
     internal static partial class StringExtensions
     {

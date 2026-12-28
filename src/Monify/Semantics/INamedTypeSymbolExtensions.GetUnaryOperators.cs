@@ -7,11 +7,8 @@ namespace Monify.Semantics
     using Microsoft.CodeAnalysis;
     using Monify.Model;
 
-    using static Monify.Semantics.INamedTypeSymbolExtensions_GetUnaryOperators_Resources;
+    using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
-    /// </summary>
     internal static partial class INamedTypeSymbolExtensions
     {
         private const int ExpectedParametersForUnaryOperator = 1;

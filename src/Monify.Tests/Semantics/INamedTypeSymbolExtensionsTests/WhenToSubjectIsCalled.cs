@@ -2,7 +2,9 @@ namespace Monify.Semantics.INamedTypeSymbolExtensionsTests;
 
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
+using Monify.Model;
 using Monify.Semantics;
+using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
 
 public sealed class WhenToSubjectIsCalled
 {
@@ -13,7 +15,7 @@ public sealed class WhenToSubjectIsCalled
         Action act = () => INamedTypeSymbolExtensions.ToSubject(null!, GuardInputs.Compilation, GuardInputs.Model, [], GuardInputs.Symbol);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_ToSubject_Resources.ToSubjectSubjectRequired);
+        GuardAssertions.Null(act, "subject", ToSubjectSubjectRequired);
     }
 
     [Test]
@@ -23,7 +25,7 @@ public sealed class WhenToSubjectIsCalled
         Action act = () => INamedTypeSymbolExtensions.ToSubject(GuardInputs.Symbol, null!, GuardInputs.Model, [], GuardInputs.Symbol);
 
         // Act & Assert
-        GuardAssertions.Null(act, "compilation", INamedTypeSymbolExtensions_ToSubject_Resources.ToSubjectCompilationRequired);
+        GuardAssertions.Null(act, "compilation", ToSubjectCompilationRequired);
     }
 
     [Test]
@@ -33,7 +35,7 @@ public sealed class WhenToSubjectIsCalled
         Action act = () => INamedTypeSymbolExtensions.ToSubject(GuardInputs.Symbol, GuardInputs.Compilation, null!, [], GuardInputs.Symbol);
 
         // Act & Assert
-        GuardAssertions.Null(act, "model", INamedTypeSymbolExtensions_ToSubject_Resources.ToSubjectModelRequired);
+        GuardAssertions.Null(act, "model", ToSubjectModelRequired);
     }
 
     [Test]
@@ -48,7 +50,7 @@ public sealed class WhenToSubjectIsCalled
             GuardInputs.Symbol);
 
         // Act & Assert
-        GuardAssertions.Default(act, "nesting", INamedTypeSymbolExtensions_ToSubject_Resources.ToSubjectNestingRequired);
+        GuardAssertions.Default(act, "nesting", ToSubjectNestingRequired);
     }
 
     [Test]
@@ -58,7 +60,7 @@ public sealed class WhenToSubjectIsCalled
         Action act = () => INamedTypeSymbolExtensions.ToSubject(GuardInputs.Symbol, GuardInputs.Compilation, GuardInputs.Model, [], null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "value", INamedTypeSymbolExtensions_ToSubject_Resources.ToSubjectValueRequired);
+        GuardAssertions.Null(act, "value", ToSubjectValueRequired);
     }
 
     [Test]
@@ -311,15 +313,15 @@ public sealed class WhenToSubjectIsCalled
         outer.HasMonify(model, out ITypeSymbol value).ShouldBeTrue();
 
         // Act
-        var subject = outer.ToSubject(compilation, model, [], value).ShouldNotBeNull();
+        Subject subject = outer.ToSubject(compilation, model, [], value).ShouldNotBeNull();
 
         // Assert
         subject.EncapsulatedValues.Length.ShouldBe(2);
-        var nearest = subject.EncapsulatedValues[0];
+        Encapsulated nearest = subject.EncapsulatedValues[0];
         nearest.BinaryOperators.Single().IsRightSubject.ShouldBeTrue();
         nearest.UnaryOperators.Single().Operator.ShouldBe("op_UnaryNegation");
 
-        var passthrough = subject.EncapsulatedValues[1];
+        Encapsulated passthrough = subject.EncapsulatedValues[1];
         passthrough.BinaryOperators.Single().Right.ShouldBe("int");
         passthrough.UnaryOperators.Single().Operator.ShouldBe("op_UnaryPlus");
     }

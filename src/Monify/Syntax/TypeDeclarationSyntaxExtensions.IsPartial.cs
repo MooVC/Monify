@@ -6,7 +6,7 @@ namespace Monify.Syntax
     using Microsoft.CodeAnalysis.CSharp;
     using Microsoft.CodeAnalysis.CSharp.Syntax;
 
-    using static Monify.Syntax.TypeDeclarationSyntaxExtensions_IsPartial_Resources;
+    using static Monify.Syntax.TypeDeclarationSyntaxExtensions_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="TypeDeclarationSyntax"/>.

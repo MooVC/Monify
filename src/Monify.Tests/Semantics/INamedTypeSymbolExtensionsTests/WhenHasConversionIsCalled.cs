@@ -3,6 +3,7 @@ namespace Monify.Semantics.INamedTypeSymbolExtensionsTests;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Monify.Semantics;
+using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
 
 public sealed class WhenHasConversionIsCalled
 {
@@ -13,7 +14,7 @@ public sealed class WhenHasConversionIsCalled
         Action act = () => INamedTypeSymbolExtensions.HasConversion(null!, GuardInputs.Symbol, GuardInputs.Symbol);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_HasConversion_Resources.HasConversionSubjectRequired);
+        GuardAssertions.Null(act, "subject", HasConversionSubjectRequired);
     }
 
     [Test]
@@ -23,7 +24,7 @@ public sealed class WhenHasConversionIsCalled
         Action act = () => INamedTypeSymbolExtensions.HasConversion(GuardInputs.Symbol, null!, GuardInputs.Symbol);
 
         // Act & Assert
-        GuardAssertions.Null(act, "parameter", INamedTypeSymbolExtensions_HasConversion_Resources.HasConversionParameterRequired);
+        GuardAssertions.Null(act, "parameter", HasConversionParameterRequired);
     }
 
     [Test]
@@ -33,7 +34,7 @@ public sealed class WhenHasConversionIsCalled
         Action act = () => INamedTypeSymbolExtensions.HasConversion(GuardInputs.Symbol, GuardInputs.Symbol, null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "result", INamedTypeSymbolExtensions_HasConversion_Resources.HasConversionResultRequired);
+        GuardAssertions.Null(act, "result", HasConversionResultRequired);
     }
 
     [Test]
@@ -43,7 +44,7 @@ public sealed class WhenHasConversionIsCalled
         Action<string> act = text => INamedTypeSymbolExtensions.HasConversion(GuardInputs.Symbol, GuardInputs.Symbol, GuardInputs.Symbol, text);
 
         // Act & Assert
-        GuardAssertions.RequiredText(act, "operatorName", INamedTypeSymbolExtensions_HasConversion_Resources.HasConversionOperatorNameRequired);
+        GuardAssertions.RequiredText(act, "operatorName", HasConversionOperatorNameRequired);
     }
 
     [Test]

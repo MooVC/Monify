@@ -1,5 +1,7 @@
 namespace Monify.Semantics.INamedTypeSymbolExtensionsTests;
 
+using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
+
 public sealed class WhenCanOverrideGetHashCodeIsCalled
 {
     [Test]
@@ -9,6 +11,6 @@ public sealed class WhenCanOverrideGetHashCodeIsCalled
         Action act = () => INamedTypeSymbolExtensions.CanOverrideGetHashCode(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_CanOverrideGetHashCode_Resources.CanOverrideGetHashCodeSubjectRequired);
+        GuardAssertions.Null(act, "subject", CanOverrideGetHashCodeSubjectRequired);
     }
 }

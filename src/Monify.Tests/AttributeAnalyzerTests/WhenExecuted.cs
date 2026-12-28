@@ -98,7 +98,7 @@ public sealed class WhenExecuted
         LanguageVersion language)
     {
         // Arrange
-        var test = CreateTestWithTypeGeneration(assembly, language);
+        AnalyzerTest test = CreateTestWithTypeGeneration(assembly, language);
 
         test.TestState.Sources.Add(
             """
@@ -129,7 +129,7 @@ public sealed class WhenExecuted
         LanguageVersion language)
     {
         // Arrange
-        var test = CreateTestWithTypeGeneration(assembly, language);
+        AnalyzerTest test = CreateTestWithTypeGeneration(assembly, language);
 
         test.TestState.Sources.Add(
             """

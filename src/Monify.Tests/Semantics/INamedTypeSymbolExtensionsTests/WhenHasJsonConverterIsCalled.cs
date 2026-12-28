@@ -1,6 +1,9 @@
 namespace Monify.Semantics.INamedTypeSymbolExtensionsTests;
 
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
 using Monify.Semantics;
+using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
 
 public sealed class WhenHasJsonConverterIsCalled
 {
@@ -42,7 +45,7 @@ public sealed class WhenHasJsonConverterIsCalled
         Action act = () => INamedTypeSymbolExtensions.HasJsonConverter(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_HasJsonConverter_Resources.HasJsonConverterSubjectRequired);
+        GuardAssertions.Null(act, "subject", HasJsonConverterSubjectRequired);
     }
 
     [Test]
@@ -52,8 +55,8 @@ public sealed class WhenHasJsonConverterIsCalled
     public void GivenJsonConverterAttributeThenTrueIsReturned(string typeName)
     {
         // Arrange
-        var compilation = JsonCompilation.Create(Declarations);
-        var subject = compilation.GetTypeByMetadataName(typeName).ShouldNotBeNull();
+        CSharpCompilation compilation = JsonCompilation.Create(Declarations);
+        INamedTypeSymbol subject = compilation.GetTypeByMetadataName(typeName).ShouldNotBeNull();
 
         // Act
         bool result = subject.HasJsonConverter();
@@ -68,8 +71,8 @@ public sealed class WhenHasJsonConverterIsCalled
     public void GivenNoJsonConverterAttributeThenFalseIsReturned(string typeName)
     {
         // Arrange
-        var compilation = JsonCompilation.Create(Declarations);
-        var subject = compilation.GetTypeByMetadataName(typeName).ShouldNotBeNull();
+        CSharpCompilation compilation = JsonCompilation.Create(Declarations);
+        INamedTypeSymbol subject = compilation.GetTypeByMetadataName(typeName).ShouldNotBeNull();
 
         // Act
         bool result = subject.HasJsonConverter();

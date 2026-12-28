@@ -1,5 +1,7 @@
 namespace Monify.AttributeAnalyzerTests;
 
+using static Monify.AttributeAnalyzer_Resources;
+
 public sealed class WhenInitializeIsCalled
 {
     [Test]
@@ -9,6 +11,6 @@ public sealed class WhenInitializeIsCalled
         Action act = () => new AttributeAnalyzer().Initialize(null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "context", AttributeAnalyzer_Resources.InitializeContextRequired);
+        GuardAssertions.Null(act, "context", InitializeContextRequired);
     }
 }

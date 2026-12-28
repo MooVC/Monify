@@ -8,11 +8,8 @@ namespace Monify.Semantics
     using Monify.Model;
     using Monify.Syntax;
 
-    using static Monify.Semantics.INamedTypeSymbolExtensions_IsSupported_Resources;
+    using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
-    /// </summary>
     internal static partial class INamedTypeSymbolExtensions
     {
         /// <summary>
@@ -22,7 +19,7 @@ namespace Monify.Semantics
         /// The symbol for the type to be checked for Monify support.
         /// </param>
         /// <param name="nesting">
-        /// The declaration syntax for the parents of the <paramref name="syntax"/>.
+        /// The stack that receives the declarations of the types containing <paramref name="subject"/>.
         /// </param>
         /// <returns>
         /// <see langword="true"/> if the type is annotated and partial, otherwise <see langword="false"/>.
@@ -59,7 +56,7 @@ namespace Monify.Semantics
                     return false;
                 }
 
-                var parent = new Nesting()
+                Nesting parent = new Nesting()
                     .WithDeclaration(declaration)
                     .WithName(current.Name)
                     .WithQualification(current.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat));

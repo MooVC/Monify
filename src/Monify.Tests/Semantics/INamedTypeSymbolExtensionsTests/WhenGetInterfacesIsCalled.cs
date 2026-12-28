@@ -1,5 +1,7 @@
 namespace Monify.Semantics.INamedTypeSymbolExtensionsTests;
 
+using static Monify.Semantics.INamedTypeSymbolExtensions_Resources;
+
 public sealed class WhenGetInterfacesIsCalled
 {
     [Test]
@@ -9,7 +11,7 @@ public sealed class WhenGetInterfacesIsCalled
         Action act = () => INamedTypeSymbolExtensions.GetInterfaces(null!, GuardInputs.Compilation, [], GuardInputs.Symbol);
 
         // Act & Assert
-        GuardAssertions.Null(act, "value", INamedTypeSymbolExtensions_GetInterfaces_Resources.GetInterfacesValueRequired);
+        GuardAssertions.Null(act, "value", GetInterfacesValueRequired);
     }
 
     [Test]
@@ -19,7 +21,7 @@ public sealed class WhenGetInterfacesIsCalled
         Action act = () => INamedTypeSymbolExtensions.GetInterfaces(GuardInputs.Symbol, null!, [], GuardInputs.Symbol);
 
         // Act & Assert
-        GuardAssertions.Null(act, "compilation", INamedTypeSymbolExtensions_GetInterfaces_Resources.GetInterfacesCompilationRequired);
+        GuardAssertions.Null(act, "compilation", GetInterfacesCompilationRequired);
     }
 
     [Test]
@@ -29,7 +31,7 @@ public sealed class WhenGetInterfacesIsCalled
         Action act = () => INamedTypeSymbolExtensions.GetInterfaces(GuardInputs.Symbol, GuardInputs.Compilation, default, GuardInputs.Symbol);
 
         // Act & Assert
-        GuardAssertions.Default(act, "equatables", INamedTypeSymbolExtensions_GetInterfaces_Resources.GetInterfacesEquatablesRequired);
+        GuardAssertions.Default(act, "equatables", GetInterfacesEquatablesRequired);
     }
 
     [Test]
@@ -39,6 +41,6 @@ public sealed class WhenGetInterfacesIsCalled
         Action act = () => INamedTypeSymbolExtensions.GetInterfaces(GuardInputs.Symbol, GuardInputs.Compilation, [], null!);
 
         // Act & Assert
-        GuardAssertions.Null(act, "subject", INamedTypeSymbolExtensions_GetInterfaces_Resources.GetInterfacesSubjectRequired);
+        GuardAssertions.Null(act, "subject", GetInterfacesSubjectRequired);
     }
 }
