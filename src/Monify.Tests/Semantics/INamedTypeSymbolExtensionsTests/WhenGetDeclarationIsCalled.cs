@@ -8,7 +8,7 @@ public sealed class WhenGetDeclarationIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.GetDeclaration(null!);
+        Action act = () => INamedTypeSymbolExtensions.GetDeclaration(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", GetDeclarationSubjectRequired);

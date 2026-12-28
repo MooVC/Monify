@@ -8,7 +8,7 @@ public sealed class WhenCanOverrideEqualsIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.CanOverrideEquals(null!);
+        Action act = () => INamedTypeSymbolExtensions.CanOverrideEquals(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", CanOverrideEqualsSubjectRequired);

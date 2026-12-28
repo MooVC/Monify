@@ -9,7 +9,7 @@ public sealed class WhenCanOverrideIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.CanOverride(null!, "Sample", SpecialType.System_Int32);
+        Action act = () => INamedTypeSymbolExtensions.CanOverride(default!, "Sample", SpecialType.System_Int32);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", CanOverrideSubjectRequired);

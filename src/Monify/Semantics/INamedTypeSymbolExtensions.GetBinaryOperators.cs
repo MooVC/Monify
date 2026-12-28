@@ -81,41 +81,16 @@ namespace Monify.Semantics
 
             AddBuiltInBinaryOperators(binaryOperators, compilation, encapsulated, subject);
 
-            foreach (IMethodSymbol method in encapsulated.GetMembers().OfType<IMethodSymbol>())
+            IEnumerable<IMethodSymbol> declaredMethods = encapsulated
+                .GetMembers()
+                .OfType<IMethodSymbol>();
+
+            foreach (IMethodSymbol method in declaredMethods)
             {
-                if (!method.IsBinaryOperatorCandidate(out string symbol))
+                if (method.IsBinaryOperatorCandidate(out string symbol))
                 {
-                    continue;
+                    AddDeclaredBinaryOperator(binaryOperators, encapsulated, subject, method, symbol);
                 }
-
-                bool isLeftSubject = method.Parameters[0].Type.Equals(encapsulated, SymbolEqualityComparer.IncludeNullability);
-                bool isRightSubject = method.Parameters[1].Type.Equals(encapsulated, SymbolEqualityComparer.IncludeNullability);
-
-                if (!isLeftSubject && !isRightSubject)
-                {
-                    continue;
-                }
-
-                ITypeSymbol leftType = isLeftSubject ? subject : method.Parameters[0].Type;
-                ITypeSymbol rightType = isRightSubject ? subject : method.Parameters[1].Type;
-                bool isReturnSubject = method.ReturnType.Equals(encapsulated, SymbolEqualityComparer.IncludeNullability);
-                ITypeSymbol returnType = isReturnSubject ? subject : method.ReturnType;
-
-                if (subject.HasBinaryOperator(method.Name, leftType, rightType)
-                 || ContainsBinaryOperator(binaryOperators, method.Name, leftType, rightType))
-                {
-                    continue;
-                }
-
-                binaryOperators.Add(new BinaryOperator()
-                    .IsLeftSubject(isLeftSubject)
-                    .IsReturnSubject(isReturnSubject)
-                    .IsRightSubject(isRightSubject)
-                    .WithLeft(leftType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat))
-                    .WithOperator(method.Name)
-                    .WithReturn(returnType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat))
-                    .WithRight(rightType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat))
-                    .WithSymbol(symbol));
             }
 
             return binaryOperators
@@ -126,7 +101,7 @@ namespace Monify.Semantics
                 .ToImmutableArray();
         }
 
-        private static void AddBuiltInBinaryOperator(
+        private static void AddBinaryOperator(
             ImmutableArray<BinaryOperator>.Builder binaryOperators,
             INamedTypeSymbol subject,
             string operatorName,
@@ -138,8 +113,10 @@ namespace Monify.Semantics
             ITypeSymbol returnType,
             bool isReturnSubject)
         {
-            if (subject.HasBinaryOperator(operatorName, leftType, rightType)
-             || ContainsBinaryOperator(binaryOperators, operatorName, leftType, rightType))
+            bool alreadyDefined = subject.HasBinaryOperator(operatorName, leftType, rightType)
+                || ContainsBinaryOperator(binaryOperators, operatorName, leftType, rightType);
+
+            if (alreadyDefined)
             {
                 return;
             }
@@ -165,7 +142,7 @@ namespace Monify.Semantics
         {
             bool isReturnSubject = returnType.Equals(encapsulated, SymbolEqualityComparer.IncludeNullability);
 
-            AddBuiltInBinaryOperator(
+            AddBinaryOperator(
                 binaryOperators,
                 subject,
                 operatorName,
@@ -250,7 +227,7 @@ namespace Monify.Semantics
             {
                 bool isReturnSubject = resultType.Equals(encapsulated, SymbolEqualityComparer.IncludeNullability);
 
-                AddBuiltInBinaryOperator(
+                AddBinaryOperator(
                     binaryOperators,
                     subject,
                     operatorName,
@@ -271,7 +248,7 @@ namespace Monify.Semantics
         {
             INamedTypeSymbol @object = compilation.GetSpecialType(SpecialType.System_Object);
 
-            AddBuiltInBinaryOperator(
+            AddBinaryOperator(
                 binaryOperators,
                 subject,
                 "op_Addition",
@@ -283,7 +260,7 @@ namespace Monify.Semantics
                 subject,
                 isReturnSubject: true);
 
-            AddBuiltInBinaryOperator(
+            AddBinaryOperator(
                 binaryOperators,
                 subject,
                 "op_Addition",
@@ -295,7 +272,7 @@ namespace Monify.Semantics
                 subject,
                 isReturnSubject: true);
 
-            AddBuiltInBinaryOperator(
+            AddBinaryOperator(
                 binaryOperators,
                 subject,
                 "op_Addition",
@@ -306,6 +283,39 @@ namespace Monify.Semantics
                 isRightSubject: true,
                 subject,
                 isReturnSubject: true);
+        }
+
+        private static void AddDeclaredBinaryOperator(
+            ImmutableArray<BinaryOperator>.Builder binaryOperators,
+            INamedTypeSymbol encapsulated,
+            INamedTypeSymbol subject,
+            IMethodSymbol method,
+            string symbol)
+        {
+            bool isLeftSubject = method.Parameters[0].Type.Equals(encapsulated, SymbolEqualityComparer.IncludeNullability);
+            bool isRightSubject = method.Parameters[1].Type.Equals(encapsulated, SymbolEqualityComparer.IncludeNullability);
+
+            if (!isLeftSubject && !isRightSubject)
+            {
+                return;
+            }
+
+            ITypeSymbol leftType = isLeftSubject ? subject : method.Parameters[0].Type;
+            ITypeSymbol rightType = isRightSubject ? subject : method.Parameters[1].Type;
+            bool isReturnSubject = method.ReturnType.Equals(encapsulated, SymbolEqualityComparer.IncludeNullability);
+            ITypeSymbol returnType = isReturnSubject ? subject : method.ReturnType;
+
+            AddBinaryOperator(
+                binaryOperators,
+                subject,
+                method.Name,
+                symbol,
+                leftType,
+                isLeftSubject,
+                rightType,
+                isRightSubject,
+                returnType,
+                isReturnSubject);
         }
 
         private static bool ContainsBinaryOperator(

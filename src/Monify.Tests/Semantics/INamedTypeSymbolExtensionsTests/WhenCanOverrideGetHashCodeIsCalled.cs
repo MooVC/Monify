@@ -8,7 +8,7 @@ public sealed class WhenCanOverrideGetHashCodeIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.CanOverrideGetHashCode(null!);
+        Action act = () => INamedTypeSymbolExtensions.CanOverrideGetHashCode(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", CanOverrideGetHashCodeSubjectRequired);

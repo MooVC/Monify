@@ -9,7 +9,7 @@ public sealed class WhenInheritsSealedIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.InheritsSealed(null!, "Sample", SpecialType.System_Int32);
+        Action act = () => INamedTypeSymbolExtensions.InheritsSealed(default!, "Sample", SpecialType.System_Int32);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", InheritsSealedSubjectRequired);

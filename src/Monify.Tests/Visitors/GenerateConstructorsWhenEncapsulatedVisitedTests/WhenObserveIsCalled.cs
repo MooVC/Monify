@@ -9,7 +9,7 @@ public sealed class WhenObserveIsCalled
     public void GivenNullInstanceThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => new GenerateConstructorsWhenEncapsulatedVisited().Observe(null!);
+        Action act = () => new GenerateConstructorsWhenEncapsulatedVisited().Observe(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
@@ -30,7 +30,9 @@ public sealed class WhenObserveIsCalled
         var visitor = new GenerateConstructorsWhenEncapsulatedVisited();
 
         // Act
-        Source source = visitor.Observe(TestSubject.EncapsulatedAt(subject, 1)).Single();
+        Source source = visitor
+            .Observe(TestSubject.EncapsulatedAt(subject, 1))
+            .Single();
 
         // Assert
         source.Hint.ShouldBe(".ctor.Passthrough.01");
@@ -64,7 +66,9 @@ public sealed class WhenObserveIsCalled
         var visitor = new GenerateConstructorsWhenEncapsulatedVisited();
 
         // Act
-        Source source = visitor.Observe(TestSubject.EncapsulatedAt(subject)).Single();
+        Source source = visitor
+            .Observe(TestSubject.EncapsulatedAt(subject))
+            .Single();
 
         // Assert
         source.Hint.ShouldBe(GenerateConstructorsWhenEncapsulatedVisited.Name);

@@ -55,21 +55,25 @@ namespace Monify.Syntax
             switch (subject.Declaration)
             {
                 case "sealed partial class":
-                    declaration = Class.Undefined.Named(subject.Qualification)
+                    declaration = Class.Undefined
+                        .Named(subject.Qualification)
                         .WithScope(Scopes.Unspecified)
                         .WithExtensibility(Modifiers.Sealed)
                         .Implements(contract)
                         .ToSnippet(Configuration.Options);
                     break;
                 case "sealed partial record":
-                    declaration = Record.Undefined.Named(subject.Qualification)
+                    declaration = Record.Undefined
+                        .Named(subject.Qualification)
                         .WithScope(Scopes.Unspecified)
                         .WithExtensibility(Modifiers.Sealed)
                         .Implements(contract)
                         .ToSnippet(Configuration.Options);
 
                     // A partial implementation needs a body even when no members are declared.
-                    declaration = Snippet.Empty.Block(Configuration.Options, Snippet.From(declaration.ToString().TrimEnd(';')));
+                    declaration = Snippet.Empty.Block(Configuration.Options, Snippet.From(declaration
+                        .ToString()
+                        .TrimEnd(';')));
                     break;
                 default:
                     // Struct implementations are not rendered by MooVC 10.0.3. Keep Roslyn's partial declaration.
@@ -91,7 +95,9 @@ namespace Monify.Syntax
 
         private static Snippet[] RenderAttributes(Attribute[] attributes)
         {
-            return attributes.Select(attribute => Snippet.From($"[{attribute.ToSnippet(Configuration.Options)}]")).ToArray();
+            return attributes
+                .Select(attribute => Snippet.From($"[{attribute.ToSnippet(Configuration.Options)}]"))
+                .ToArray();
         }
     }
 }

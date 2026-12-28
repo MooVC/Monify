@@ -11,7 +11,7 @@ public sealed class WhenObserveIsCalled
     public void GivenNullInstanceThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => new GenerateInterfaceWhenInterfaceVisited().Observe(null!);
+        Action act = () => new GenerateInterfaceWhenInterfaceVisited().Observe(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
@@ -37,8 +37,12 @@ public sealed class WhenObserveIsCalled
         var visitor = new GenerateInterfaceWhenInterfaceVisited();
 
         // Act
-        Source comparable = visitor.Observe(InterfaceAt(subject, encapsulatedIndex: 0, interfaceIndex: 0)).Single();
-        Source genericComparable = visitor.Observe(InterfaceAt(subject, encapsulatedIndex: 0, interfaceIndex: 1)).Single();
+        Source comparable = visitor
+            .Observe(InterfaceAt(subject, encapsulatedIndex: 0, interfaceIndex: 0))
+            .Single();
+        Source genericComparable = visitor
+            .Observe(InterfaceAt(subject, encapsulatedIndex: 0, interfaceIndex: 1))
+            .Single();
 
         // Assert
         comparable.Hint.ShouldBe("Interfaces.globalSystemIComparable");

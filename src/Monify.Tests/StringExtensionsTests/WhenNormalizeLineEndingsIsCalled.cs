@@ -8,7 +8,7 @@ public sealed class WhenNormalizeLineEndingsIsCalled
     public void GivenNullInputThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => StringExtensions.NormalizeLineEndings(null!);
+        Action act = () => StringExtensions.NormalizeLineEndings(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "input", NormalizeLineEndingsInputRequired);

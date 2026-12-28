@@ -8,7 +8,7 @@ public sealed class WhenIsSequenceIsCalled
     public void GivenNullTypeThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => ITypeSymbolExtensions.IsSequence(null!);
+        Action act = () => ITypeSymbolExtensions.IsSequence(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "type", IsSequenceTypeRequired);

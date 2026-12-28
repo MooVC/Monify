@@ -10,7 +10,7 @@ public sealed class WhenIsPartialIsCalled
     public void GivenNullSyntaxThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => TypeDeclarationSyntaxExtensions.IsPartial(null!);
+        Action act = () => TypeDeclarationSyntaxExtensions.IsPartial(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "syntax", IsPartialSyntaxRequired);

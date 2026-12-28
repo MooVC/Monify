@@ -8,7 +8,7 @@ public sealed class WhenCreateIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => InequalityOperatorSyntax.Create(null!, "Sample", "int");
+        Action act = () => InequalityOperatorSyntax.Create(default!, "Sample", "int");
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", CreateSubjectRequired);

@@ -16,7 +16,7 @@ internal static class GuardAssertions
 
     public static void RequiredText(Action<string> action, string parameter, string message)
     {
-        Null(() => action(null!), parameter, message);
+        Null(() => action(default!), parameter, message);
         Throws<EmptyStringException>(() => action(string.Empty), parameter, message);
         Throws<WhiteSpaceStringException>(() => action(" "), parameter, message);
     }

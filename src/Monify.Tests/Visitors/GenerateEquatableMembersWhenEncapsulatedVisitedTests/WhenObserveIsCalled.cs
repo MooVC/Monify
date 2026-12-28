@@ -9,7 +9,7 @@ public sealed class WhenObserveIsCalled
     public void GivenNullInstanceThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => new GenerateEquatableMembersWhenEncapsulatedVisited().Observe(null!);
+        Action act = () => new GenerateEquatableMembersWhenEncapsulatedVisited().Observe(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
@@ -35,7 +35,9 @@ public sealed class WhenObserveIsCalled
         ];
 
         // Act
-        Source source = visitor.Observe(TestSubject.EncapsulatedAt(subject, 1)).Single();
+        Source source = visitor
+            .Observe(TestSubject.EncapsulatedAt(subject, 1))
+            .Single();
 
         // Assert
         source.Hint.ShouldBe("IEquatable.Passthrough.01.Equals");
@@ -61,7 +63,9 @@ public sealed class WhenObserveIsCalled
         ];
 
         // Act
-        Source source = visitor.Observe(TestSubject.EncapsulatedAt(subject)).Single();
+        Source source = visitor
+            .Observe(TestSubject.EncapsulatedAt(subject))
+            .Single();
 
         // Assert
         source.Hint.ShouldBe("IEquatable.Value.Equals");

@@ -64,8 +64,12 @@ namespace Monify.Visitors
 
             return Binary.Undefined
                 .WithOperator(binary.Symbol)
-                .WithLeft(parameter => parameter.Named("Left").OfType(TypeReferences.FromRoslyn(leftType)))
-                .WithRight(parameter => parameter.Named("Right").OfType(TypeReferences.FromRoslyn(rightType)))
+                .WithLeft(parameter => parameter
+                    .Named("Left")
+                    .OfType(TypeReferences.FromRoslyn(leftType)))
+                .WithRight(parameter => parameter
+                    .Named("Right")
+                    .OfType(TypeReferences.FromRoslyn(rightType)))
                 .WithResult(TypeReferences.FromRoslyn(returnType))
                 .WithBody(body)
                 .ToSnippet(Configuration.Options);

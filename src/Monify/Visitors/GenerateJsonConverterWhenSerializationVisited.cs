@@ -73,17 +73,30 @@ namespace Monify.Visitors
                     .Named("Read")
                     .WithExtensibility(Modifiers.Override)
                     .Returns(Result.Void.OfType(wrapper))
-                    .Accepts(parameter => parameter.Named("Reader").OfType(reader).WithModifier(Parameter.Modes.Ref))
-                    .Accepts(parameter => parameter.Named("TypeToConvert").OfType(typeof(Type)))
-                    .Accepts(parameter => parameter.Named("Options").OfType(options))
+                    .Accepts(parameter => parameter
+                        .Named("Reader")
+                        .OfType(reader)
+                        .WithModifier(Parameter.Modes.Ref))
+                    .Accepts(parameter => parameter
+                        .Named("TypeToConvert")
+                        .OfType(typeof(Type)))
+                    .Accepts(parameter => parameter
+                        .Named("Options")
+                        .OfType(options))
                     .WithBody(string.Format(ReadBody, self, subject.Value)))
                 .WithMethods(write => write
                     .Named("Write")
                     .WithExtensibility(Modifiers.Override)
                     .Returns(Result.Void)
-                    .Accepts(parameter => parameter.Named("Writer").OfType(writer))
-                    .Accepts(parameter => parameter.Named("Value").OfType(wrapper))
-                    .Accepts(parameter => parameter.Named("Options").OfType(options))
+                    .Accepts(parameter => parameter
+                        .Named("Writer")
+                        .OfType(writer))
+                    .Accepts(parameter => parameter
+                        .Named("Value")
+                        .OfType(wrapper))
+                    .Accepts(parameter => parameter
+                        .Named("Options")
+                        .OfType(options))
                     .WithBody(string.Format(WriteBody, subject.Value, GenerateValueFieldWhenEncapsulatedVisited.Name)))
                 .ToSnippet(Configuration.Options);
         }
@@ -104,14 +117,20 @@ namespace Monify.Visitors
                     .Named("CanConvert")
                     .WithExtensibility(Modifiers.Override)
                     .Returns(Result.Void.OfType(typeof(bool)))
-                    .Accepts(parameter => parameter.Named("TypeToConvert").OfType(typeof(Type)))
+                    .Accepts(parameter => parameter
+                        .Named("TypeToConvert")
+                        .OfType(typeof(Type)))
                     .WithBody(string.Format(CanConvertBody, serialization.JsonConverterFactoryTarget)))
                 .WithMethods(create => create
                     .Named("CreateConverter")
                     .WithExtensibility(Modifiers.Override)
                     .Returns(Result.Void.OfType(converter))
-                    .Accepts(parameter => parameter.Named("TypeToConvert").OfType(typeof(Type)))
-                    .Accepts(parameter => parameter.Named("Options").OfType(options))
+                    .Accepts(parameter => parameter
+                        .Named("TypeToConvert")
+                        .OfType(typeof(Type)))
+                    .Accepts(parameter => parameter
+                        .Named("Options")
+                        .OfType(options))
                     .WithBody(Snippet.From(Configuration.Options, CreateConverterBody)))
                 .ToSnippet(Configuration.Options);
         }

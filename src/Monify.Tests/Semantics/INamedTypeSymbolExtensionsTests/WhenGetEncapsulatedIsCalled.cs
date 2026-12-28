@@ -13,7 +13,7 @@ public sealed class WhenGetEncapsulatedIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.GetEncapsulated(null!, GuardInputs.Compilation, GuardInputs.Model, GuardInputs.Symbol);
+        Action act = () => INamedTypeSymbolExtensions.GetEncapsulated(default!, GuardInputs.Compilation, GuardInputs.Model, GuardInputs.Symbol);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", GetEncapsulatedSubjectRequired);
@@ -23,7 +23,7 @@ public sealed class WhenGetEncapsulatedIsCalled
     public void GivenNullCompilationThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.GetEncapsulated(GuardInputs.Symbol, null!, GuardInputs.Model, GuardInputs.Symbol);
+        Action act = () => INamedTypeSymbolExtensions.GetEncapsulated(GuardInputs.Symbol, default!, GuardInputs.Model, GuardInputs.Symbol);
 
         // Act & Assert
         GuardAssertions.Null(act, "compilation", GetEncapsulatedCompilationRequired);
@@ -33,7 +33,7 @@ public sealed class WhenGetEncapsulatedIsCalled
     public void GivenNullModelThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.GetEncapsulated(GuardInputs.Symbol, GuardInputs.Compilation, null!, GuardInputs.Symbol);
+        Action act = () => INamedTypeSymbolExtensions.GetEncapsulated(GuardInputs.Symbol, GuardInputs.Compilation, default!, GuardInputs.Symbol);
 
         // Act & Assert
         GuardAssertions.Null(act, "model", GetEncapsulatedModelRequired);
@@ -43,7 +43,7 @@ public sealed class WhenGetEncapsulatedIsCalled
     public void GivenNullValueThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.GetEncapsulated(GuardInputs.Symbol, GuardInputs.Compilation, GuardInputs.Model, null!);
+        Action act = () => INamedTypeSymbolExtensions.GetEncapsulated(GuardInputs.Symbol, GuardInputs.Compilation, GuardInputs.Model, default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "value", GetEncapsulatedValueRequired);
@@ -99,7 +99,9 @@ public sealed class WhenGetEncapsulatedIsCalled
         INamedTypeSymbol? wrapper = compilation.GetTypeByMetadataName("Sample.Wrapper");
 
         _ = wrapper.ShouldNotBeNull();
-        wrapper.HasMonify(model, out ITypeSymbol value).ShouldBeTrue();
+        wrapper
+            .HasMonify(model, out ITypeSymbol value)
+            .ShouldBeTrue();
 
         // Act
         ImmutableArray<Encapsulated> encapsulated = wrapper.GetEncapsulated(compilation, model, value);
@@ -252,7 +254,9 @@ public sealed class WhenGetEncapsulatedIsCalled
         INamedTypeSymbol? wrapper = compilation.GetTypeByMetadataName("Sample.Wrapper");
 
         _ = wrapper.ShouldNotBeNull();
-        wrapper.HasMonify(model, out ITypeSymbol value).ShouldBeTrue();
+        wrapper
+            .HasMonify(model, out ITypeSymbol value)
+            .ShouldBeTrue();
 
         // Act
         ImmutableArray<Encapsulated> encapsulated = wrapper.GetEncapsulated(compilation, model, value);
@@ -432,7 +436,9 @@ public sealed class WhenGetEncapsulatedIsCalled
         INamedTypeSymbol? wrapper = compilation.GetTypeByMetadataName("Sample.Wrapper");
 
         _ = wrapper.ShouldNotBeNull();
-        wrapper.HasMonify(model, out ITypeSymbol value).ShouldBeTrue();
+        wrapper
+            .HasMonify(model, out ITypeSymbol value)
+            .ShouldBeTrue();
 
         // Act
         ImmutableArray<Encapsulated> encapsulated = wrapper.GetEncapsulated(compilation, model, value);
@@ -525,7 +531,9 @@ public sealed class WhenGetEncapsulatedIsCalled
         INamedTypeSymbol? wrapper = compilation.GetTypeByMetadataName("Sample.Wrapper");
 
         _ = wrapper.ShouldNotBeNull();
-        wrapper.HasMonify(model, out ITypeSymbol value).ShouldBeTrue();
+        wrapper
+            .HasMonify(model, out ITypeSymbol value)
+            .ShouldBeTrue();
 
         // Act
         ImmutableArray<Encapsulated> encapsulated = wrapper.GetEncapsulated(compilation, model, value);
@@ -613,7 +621,9 @@ public sealed class WhenGetEncapsulatedIsCalled
         INamedTypeSymbol? wrapper = compilation.GetTypeByMetadataName("Sample.Wrapper");
 
         _ = wrapper.ShouldNotBeNull();
-        wrapper.HasMonify(model, out ITypeSymbol value).ShouldBeTrue();
+        wrapper
+            .HasMonify(model, out ITypeSymbol value)
+            .ShouldBeTrue();
 
         // Act
         ImmutableArray<Encapsulated> encapsulated = wrapper.GetEncapsulated(compilation, model, value);
@@ -708,7 +718,9 @@ public sealed class WhenGetEncapsulatedIsCalled
         INamedTypeSymbol? wrapper = compilation.GetTypeByMetadataName("Sample.Wrapper");
 
         _ = wrapper.ShouldNotBeNull();
-        wrapper.HasMonify(model, out ITypeSymbol value).ShouldBeTrue();
+        wrapper
+            .HasMonify(model, out ITypeSymbol value)
+            .ShouldBeTrue();
 
         // Act
         ImmutableArray<Encapsulated> encapsulated = wrapper.GetEncapsulated(compilation, model, value);
@@ -817,7 +829,9 @@ public sealed class WhenGetEncapsulatedIsCalled
         INamedTypeSymbol? wrapper = compilation.GetTypeByMetadataName("Sample.Wrapper");
 
         _ = wrapper.ShouldNotBeNull();
-        wrapper.HasMonify(model, out ITypeSymbol value, out bool passthrough).ShouldBeTrue();
+        wrapper
+            .HasMonify(model, out ITypeSymbol value, out bool passthrough)
+            .ShouldBeTrue();
 
         // Act
         ImmutableArray<Encapsulated> encapsulated = wrapper.GetEncapsulated(compilation, model, value, passthrough);
@@ -894,7 +908,9 @@ public sealed class WhenGetEncapsulatedIsCalled
         INamedTypeSymbol? wrapper = compilation.GetTypeByMetadataName("Sample.Wrapper");
 
         _ = wrapper.ShouldNotBeNull();
-        wrapper.HasMonify(model, out ITypeSymbol value).ShouldBeTrue();
+        wrapper
+            .HasMonify(model, out ITypeSymbol value)
+            .ShouldBeTrue();
 
         // Act
         ImmutableArray<Encapsulated> encapsulated = wrapper.GetEncapsulated(compilation, model, value);
@@ -960,7 +976,9 @@ public sealed class WhenGetEncapsulatedIsCalled
         INamedTypeSymbol? wrapper = compilation.GetTypeByMetadataName("Sample.Wrapper");
 
         _ = wrapper.ShouldNotBeNull();
-        wrapper.HasMonify(model, out ITypeSymbol value).ShouldBeTrue();
+        wrapper
+            .HasMonify(model, out ITypeSymbol value)
+            .ShouldBeTrue();
 
         // Act
         ImmutableArray<Encapsulated> encapsulated = wrapper.GetEncapsulated(compilation, model, value);
@@ -1045,7 +1063,9 @@ public sealed class WhenGetEncapsulatedIsCalled
         INamedTypeSymbol? wrapper = compilation.GetTypeByMetadataName("Sample.Wrapper");
 
         _ = wrapper.ShouldNotBeNull();
-        wrapper.HasMonify(model, out ITypeSymbol value).ShouldBeTrue();
+        wrapper
+            .HasMonify(model, out ITypeSymbol value)
+            .ShouldBeTrue();
 
         // Act
         ImmutableArray<Encapsulated> encapsulated = wrapper.GetEncapsulated(compilation, model, value);
@@ -1121,7 +1141,9 @@ public sealed class WhenGetEncapsulatedIsCalled
         INamedTypeSymbol? wrapper = compilation.GetTypeByMetadataName("Sample.Wrapper");
 
         _ = wrapper.ShouldNotBeNull();
-        wrapper.HasMonify(model, out ITypeSymbol value).ShouldBeTrue();
+        wrapper
+            .HasMonify(model, out ITypeSymbol value)
+            .ShouldBeTrue();
 
         // Act
         ImmutableArray<Encapsulated> encapsulated = wrapper.GetEncapsulated(compilation, model, value);
@@ -1194,7 +1216,9 @@ public sealed class WhenGetEncapsulatedIsCalled
         INamedTypeSymbol? outer = compilation.GetTypeByMetadataName("Sample.Outer");
 
         _ = outer.ShouldNotBeNull();
-        outer.HasMonify(model, out ITypeSymbol value).ShouldBeTrue();
+        outer
+            .HasMonify(model, out ITypeSymbol value)
+            .ShouldBeTrue();
 
         // Act
         ImmutableArray<Encapsulated> encapsulated = outer.GetEncapsulated(compilation, model, value);
@@ -1279,7 +1303,9 @@ public sealed class WhenGetEncapsulatedIsCalled
         INamedTypeSymbol? wrapper = compilation.GetTypeByMetadataName("Sample.Wrapper");
 
         _ = wrapper.ShouldNotBeNull();
-        wrapper.HasMonify(model, out ITypeSymbol value).ShouldBeTrue();
+        wrapper
+            .HasMonify(model, out ITypeSymbol value)
+            .ShouldBeTrue();
 
         // Act
         ImmutableArray<Encapsulated> encapsulated = wrapper.GetEncapsulated(compilation, model, value);
@@ -1353,7 +1379,9 @@ public sealed class WhenGetEncapsulatedIsCalled
         INamedTypeSymbol? outer = compilation.GetTypeByMetadataName("Sample.Outer");
 
         _ = outer.ShouldNotBeNull();
-        outer.HasMonify(model, out ITypeSymbol value).ShouldBeTrue();
+        outer
+            .HasMonify(model, out ITypeSymbol value)
+            .ShouldBeTrue();
 
         // Act
         ImmutableArray<Encapsulated> encapsulated = outer.GetEncapsulated(compilation, model, value);
@@ -1415,7 +1443,9 @@ public sealed class WhenGetEncapsulatedIsCalled
         INamedTypeSymbol? wrapper = compilation.GetTypeByMetadataName("Sample.Wrapper");
 
         _ = wrapper.ShouldNotBeNull();
-        wrapper.HasMonify(model, out ITypeSymbol value).ShouldBeTrue();
+        wrapper
+            .HasMonify(model, out ITypeSymbol value)
+            .ShouldBeTrue();
 
         return wrapper.GetEncapsulated(compilation, model, value)[0];
     }

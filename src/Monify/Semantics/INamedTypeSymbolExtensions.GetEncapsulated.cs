@@ -108,11 +108,7 @@ namespace Monify.Semantics
                     if (CanForwardMembers(encapsulated, interfaces))
                     {
                         methods = encapsulated.GetPassthroughMethods(compilation, equatables, interfaces, languageVersion, subject);
-
-                        if (CanForwardProperties(encapsulated))
-                        {
-                            properties = encapsulated.GetPassthroughProperties(interfaces, languageVersion, subject);
-                        }
+                        properties = GetForwardedProperties(encapsulated, interfaces, languageVersion, subject);
                     }
                 }
             }
@@ -141,9 +137,15 @@ namespace Monify.Semantics
                 || !interfaces.IsDefaultOrEmpty;
         }
 
-        private static bool CanForwardProperties(INamedTypeSymbol encapsulated)
+        private static ImmutableArray<PassthroughProperty> GetForwardedProperties(
+            INamedTypeSymbol encapsulated,
+            ImmutableArray<string> interfaces,
+            LanguageVersion languageVersion,
+            INamedTypeSymbol subject)
         {
-            return encapsulated.SpecialType == SpecialType.None;
+            return encapsulated.SpecialType == SpecialType.None
+                ? encapsulated.GetPassthroughProperties(interfaces, languageVersion, subject)
+                : ImmutableArray<PassthroughProperty>.Empty;
         }
 
         private static LanguageVersion GetLanguageVersion(SemanticModel model)
@@ -219,15 +221,7 @@ namespace Monify.Semantics
                     continue;
                 }
 
-                if (attribute.AttributeClass.IsGenericType
-                 && attribute.AttributeClass.TypeArguments.Length == ExpectedGenericArgumentCountForMonifyAttribute)
-                {
-                    value = attribute.AttributeClass.TypeArguments[OffsetForEncapsulatedTypeOnMonifyAttribute];
-
-                    return true;
-                }
-
-                if (TryGetEncapsulatedValueFromArguments(attribute, out value))
+                if (TryGetEncapsulatedValue(attribute, out value))
                 {
                     return true;
                 }
@@ -238,13 +232,24 @@ namespace Monify.Semantics
             return false;
         }
 
-        private static bool TryGetEncapsulatedValueFromArguments(AttributeData attribute, out ITypeSymbol value)
+        private static bool TryGetEncapsulatedValue(AttributeData attribute, out ITypeSymbol value)
         {
+            bool hasTypeArgument = attribute.AttributeClass.IsGenericType
+                && attribute.AttributeClass.TypeArguments.Length == ExpectedGenericArgumentCountForMonifyAttribute;
+
+            if (hasTypeArgument)
+            {
+                value = attribute.AttributeClass.TypeArguments[OffsetForEncapsulatedTypeOnMonifyAttribute];
+
+                return true;
+            }
+
             foreach (KeyValuePair<string, TypedConstant> argument in attribute.NamedArguments)
             {
-                if (argument.Key == EncapsulatedValueTypeArgumentName
-                 && argument.Value.Kind == TypedConstantKind.Type
-                 && argument.Value.Value is ITypeSymbol symbol)
+                bool isTypeArgument = argument.Key == EncapsulatedValueTypeArgumentName
+                    && argument.Value.Kind == TypedConstantKind.Type;
+
+                if (isTypeArgument && argument.Value.Value is ITypeSymbol symbol)
                 {
                     value = symbol;
 

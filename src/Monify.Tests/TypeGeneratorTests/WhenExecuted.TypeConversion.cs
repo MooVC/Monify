@@ -33,7 +33,7 @@ public sealed partial class WhenExecuted
             ("Duration", "System.TimeSpan", typeof(TimeSpan), "01:02:03"),
             ("CalendarDate", "System.DateOnly", typeof(DateOnly), "2026-12-03"),
             ("ClockTime", "System.TimeOnly", typeof(TimeOnly), "12:30:00"),
-            ("Enumeration", "Strategy", null, "Fast"),
+            ("Enumeration", "Strategy", default, "Fast"),
         ];
 
         string declarations = string.Join(
@@ -359,10 +359,10 @@ public sealed partial class WhenExecuted
 
         // Act
         object restored = converter
-            .ConvertFrom(null, culture, text)
+            .ConvertFrom(default, culture, text)
             .ShouldNotBeNull();
 
-        object? actual = converter.ConvertTo(null, culture, restored, typeof(string));
+        object? actual = converter.ConvertTo(default, culture, restored, typeof(string));
 
         // Assert
         restored.ShouldBe(Activator.CreateInstance(type, expectedValue));

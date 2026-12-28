@@ -1,5 +1,6 @@
 namespace Monify.Semantics
 {
+    using System.Collections.Generic;
     using System.Collections.Immutable;
     using System.Linq;
     using Light.GuardClauses;
@@ -85,7 +86,9 @@ namespace Monify.Semantics
                 .HasSetter(hasSetter)
                 .IsIndexer(declaration.IsIndexer)
                 .WithName(declaration.Name)
-                .WithParameters(declaration.Parameters.Select(CreatePassthroughParameter).ToArray())
+                .WithParameters(declaration.Parameters
+                    .Select(CreatePassthroughParameter)
+                    .ToArray())
                 .WithSetterAccessibility(setterAccessibility)
                 .WithType(declaration.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat));
         }
@@ -96,9 +99,11 @@ namespace Monify.Semantics
             INamedTypeSymbol encapsulated,
             INamedTypeSymbol subject)
         {
-            if (accessor is null
-             || !accessor.DeclaredAccessibility.CanForward(encapsulated, subject)
-             || accessor.DeclaredAccessibility == property.DeclaredAccessibility)
+            bool omitAccessibility = accessor is null
+                || !accessor.DeclaredAccessibility.CanForward(encapsulated, subject)
+                || accessor.DeclaredAccessibility == property.DeclaredAccessibility;
+
+            if (omitAccessibility)
             {
                 return string.Empty;
             }
@@ -110,18 +115,28 @@ namespace Monify.Semantics
         {
             IPropertySymbol explicitImplementation = property.ExplicitInterfaceImplementations.FirstOrDefault();
 
-            foreach (IPropertySymbol candidate in subject.GetMembers().OfType<IPropertySymbol>())
+            IEnumerable<IPropertySymbol> candidates = subject
+                .GetMembers()
+                .OfType<IPropertySymbol>();
+
+            foreach (IPropertySymbol candidate in candidates)
             {
-                if (explicitImplementation is object
-                 && candidate.ExplicitInterfaceImplementations.Any(implementation => SymbolEqualityComparer.Default.Equals(implementation, explicitImplementation)))
+                bool implementsInterfaceProperty = explicitImplementation is object
+                    && candidate.ExplicitInterfaceImplementations.Any(implementation => SymbolEqualityComparer.Default.Equals(implementation, explicitImplementation));
+
+                if (implementsInterfaceProperty)
                 {
                     return true;
                 }
 
-                if (explicitImplementation is null
-                 && candidate.Name == property.Name
-                 && candidate.Parameters.Length == property.Parameters.Length
-                 && candidate.Parameters.Zip(property.Parameters, IsEquivalentParameter).All(isEquivalent => isEquivalent))
+                bool matchesSignature = explicitImplementation is null
+                    && candidate.Name == property.Name
+                    && candidate.Parameters.Length == property.Parameters.Length
+                    && candidate.Parameters
+                        .Zip(property.Parameters, IsEquivalentParameter)
+                        .All(isEquivalent => isEquivalent);
+
+                if (matchesSignature)
                 {
                     return true;
                 }
@@ -137,10 +152,12 @@ namespace Monify.Semantics
             ImmutableArray<string> interfaces,
             LanguageVersion languageVersion)
         {
-            if (property.IsStatic
-             || property.ReturnsByRef
-             || property.ReturnsByRefReadonly
-             || !property.HasSourceCompatibleSignature(languageVersion))
+            bool isUnsupportedProperty = property.IsStatic
+                || property.ReturnsByRef
+                || property.ReturnsByRefReadonly
+                || !property.HasSourceCompatibleSignature(languageVersion);
+
+            if (isUnsupportedProperty)
             {
                 return false;
             }

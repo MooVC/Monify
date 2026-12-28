@@ -11,7 +11,7 @@ public sealed class WhenObserveIsCalled
     public void GivenNullInstanceThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => new GenerateConversionOperatorWhenConversionVisited().Observe(null!);
+        Action act = () => new GenerateConversionOperatorWhenConversionVisited().Observe(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
@@ -49,7 +49,9 @@ public sealed class WhenObserveIsCalled
         var visitor = new GenerateConversionOperatorWhenConversionVisited();
 
         // Act
-        Source source = visitor.Observe(ConversionAt(subject, index, conversionIndex: 1)).Single();
+        Source source = visitor
+            .Observe(ConversionAt(subject, index, conversionIndex: 1))
+            .Single();
 
         // Assert
         source.Hint.ShouldBe(hint);
@@ -82,7 +84,9 @@ public sealed class WhenObserveIsCalled
         var visitor = new GenerateConversionOperatorWhenConversionVisited();
 
         // Act
-        Source source = visitor.Observe(ConversionAt(subject)).Single();
+        Source source = visitor
+            .Observe(ConversionAt(subject))
+            .Single();
 
         // Assert
         source.Hint.ShouldBe("Conversions.00");

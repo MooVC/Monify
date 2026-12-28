@@ -8,7 +8,7 @@ public sealed class WhenHasEqualityOperatorIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.HasEqualityOperator(null!);
+        Action act = () => INamedTypeSymbolExtensions.HasEqualityOperator(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", HasEqualityOperatorSubjectRequired);

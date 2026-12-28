@@ -46,25 +46,8 @@ namespace Monify.Semantics
                 && compilation.GetTypeByMetadataName("System.ComponentModel.ITypeDescriptorContext") is object
                 && !values.IsDefaultOrEmpty;
 
-            var converterName = new StringBuilder("ComponentTypeConverter");
-            var typeParameters = new HashSet<string>(StringComparer.Ordinal);
-
-            for (INamedTypeSymbol container = subject; container is object; container = container.ContainingType)
-            {
-                foreach (ITypeParameterSymbol parameter in container.TypeParameters)
-                {
-                    _ = typeParameters.Add(parameter.Name);
-                }
-            }
-
-            while (subject.Name == converterName.ToString()
-                || subject.GetMembers(converterName.ToString()).Length > 0
-                || typeParameters.Contains(converterName.ToString()))
-            {
-                _ = converterName.Append('_');
-            }
-
-            INamedTypeSymbol scalar = values.IsDefaultOrEmpty ? null : values[values.Length - 1] as INamedTypeSymbol;
+            string converterName = GetTypeConverterName(subject);
+            INamedTypeSymbol scalar = values.IsDefaultOrEmpty ? default : values[values.Length - 1] as INamedTypeSymbol;
             bool isNullableScalar = scalar?.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T;
             ITypeSymbol temporal = isNullableScalar ? scalar.TypeArguments[0] : scalar;
 
@@ -79,8 +62,23 @@ namespace Monify.Semantics
                 .SupportsTypeConversion(supportsConversion)
                 .WithTemporalType(GetTemporalConversionType(temporal))
                 .WithTypeConverterAdapterName(supportsConversion && subject.IsGenericType ? GetTypeConverterAdapterName(subject) : string.Empty)
-                .WithTypeConverterName(converterName.ToString())
+                .WithTypeConverterName(converterName)
                 .WithValueTypes(valueTypes);
+        }
+
+        private static string GetAvailableTypeName(string name, Func<string, bool> isTaken)
+        {
+            var candidate = new StringBuilder(name);
+            bool nameInUse = isTaken(name);
+
+            while (nameInUse)
+            {
+                _ = candidate.Append('_');
+                name = candidate.ToString();
+                nameInUse = isTaken(name);
+            }
+
+            return name;
         }
 
         private static string GetTypeConverterAdapterName(INamedTypeSymbol subject)
@@ -108,16 +106,30 @@ namespace Monify.Semantics
                 .ToString(digest)
                 .Replace("-", string.Empty);
 
-            var adapterName = new StringBuilder(subject.Name + "TypeConverterAdapter_" + suffix);
+            return GetAvailableTypeName(
+                subject.Name + "TypeConverterAdapter_" + suffix,
+                name => container
+                    .GetMembers(name)
+                    .Any());
+        }
 
-            while (container
-                .GetMembers(adapterName.ToString())
-                .Any())
+        private static string GetTypeConverterName(INamedTypeSymbol subject)
+        {
+            var typeParameters = new HashSet<string>(StringComparer.Ordinal);
+
+            for (INamedTypeSymbol container = subject; container is object; container = container.ContainingType)
             {
-                _ = adapterName.Append('_');
+                foreach (ITypeParameterSymbol parameter in container.TypeParameters)
+                {
+                    _ = typeParameters.Add(parameter.Name);
+                }
             }
 
-            return adapterName.ToString();
+            return GetAvailableTypeName(
+                "ComponentTypeConverter",
+                name => subject.Name == name
+                    || subject.GetMembers(name).Length > 0
+                    || typeParameters.Contains(name));
         }
 
         private static string GetTemporalConversionType(ITypeSymbol value)
@@ -199,9 +211,7 @@ namespace Monify.Semantics
 
                 if (named.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T)
                 {
-                    return named.TypeArguments[0] is INamedTypeSymbol underlying && IsSupportedConversionScalar(underlying)
-                        ? values.ToImmutable()
-                        : ImmutableArray<ITypeSymbol>.Empty;
+                    return GetNullableConversionValues(named, values);
                 }
 
                 if (IsSupportedConversionScalar(named))
@@ -209,17 +219,19 @@ namespace Monify.Semantics
                     return values.ToImmutable();
                 }
 
-                if (TryGetConversionValue(named, compilation, out ITypeSymbol encapsulated))
-                {
-                    value = encapsulated;
-                }
-                else
-                {
-                    return ImmutableArray<ITypeSymbol>.Empty;
-                }
+                value = GetConversionValue(named, compilation);
             }
 
             return ImmutableArray<ITypeSymbol>.Empty;
+        }
+
+        private static ImmutableArray<ITypeSymbol> GetNullableConversionValues(
+            INamedTypeSymbol nullable,
+            ImmutableArray<ITypeSymbol>.Builder values)
+        {
+            bool supported = nullable.TypeArguments[0] is INamedTypeSymbol underlying && IsSupportedConversionScalar(underlying);
+
+            return supported ? values.ToImmutable() : ImmutableArray<ITypeSymbol>.Empty;
         }
 
         private static bool IsSupportedConversionScalar(INamedTypeSymbol value)
@@ -258,11 +270,11 @@ namespace Monify.Semantics
                 || name == "System.TimeOnly";
         }
 
-        private static bool TryGetConversionValue(INamedTypeSymbol subject, Compilation compilation, out ITypeSymbol value)
+        private static ITypeSymbol GetConversionValue(INamedTypeSymbol subject, Compilation compilation)
         {
-            if (TryGetEncapsulatedValue(subject, out value))
+            if (TryGetEncapsulatedValue(subject, out ITypeSymbol value))
             {
-                return true;
+                return value;
             }
 
             AttributeData attribute = subject
@@ -273,10 +285,10 @@ namespace Monify.Semantics
             {
                 SemanticModel model = compilation.GetSemanticModel(attribute.ApplicationSyntaxReference.SyntaxTree);
 
-                return subject.HasMonify(model, out value);
+                return subject.HasMonify(model, out value) ? value : default;
             }
 
-            return false;
+            return default;
         }
     }
 }

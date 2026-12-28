@@ -10,7 +10,7 @@ public sealed class WhenToSubjectIsCalled
     public void GivenNullSyntaxThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => TypeDeclarationSyntaxExtensions.ToSubject(null!, GuardInputs.Compilation, default);
+        Action act = () => TypeDeclarationSyntaxExtensions.ToSubject(default!, GuardInputs.Compilation, default);
 
         // Act & Assert
         GuardAssertions.Null(act, "syntax", ToSubjectSyntaxRequired);
@@ -20,7 +20,7 @@ public sealed class WhenToSubjectIsCalled
     public void GivenNullCompilationThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => TypeDeclarationSyntaxExtensions.ToSubject(SyntaxFactory.ClassDeclaration("Sample"), null!, default);
+        Action act = () => TypeDeclarationSyntaxExtensions.ToSubject(SyntaxFactory.ClassDeclaration("Sample"), default!, default);
 
         // Act & Assert
         GuardAssertions.Null(act, "compilation", ToSubjectCompilationRequired);

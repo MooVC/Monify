@@ -9,7 +9,7 @@ public sealed class WhenObserveIsCalled
     public void GivenNullInstanceThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => new GenerateToStringOverrideWhenSubjectVisited().Observe(null!);
+        Action act = () => new GenerateToStringOverrideWhenSubjectVisited().Observe(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
@@ -24,7 +24,9 @@ public sealed class WhenObserveIsCalled
         var visitor = new GenerateToStringOverrideWhenSubjectVisited();
 
         // Act
-        Source source = visitor.Observe(new Subject.Graph(subject)).Single();
+        Source source = visitor
+            .Observe(new Subject.Graph(subject))
+            .Single();
 
         // Assert
         source.Hint.ShouldBe(nameof(ToString));

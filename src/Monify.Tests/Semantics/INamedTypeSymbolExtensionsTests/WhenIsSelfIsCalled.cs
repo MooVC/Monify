@@ -8,7 +8,7 @@ public sealed class WhenIsSelfIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.IsSelf(null!, GuardInputs.Symbol);
+        Action act = () => INamedTypeSymbolExtensions.IsSelf(default!, GuardInputs.Symbol);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", IsSelfSubjectRequired);
@@ -18,7 +18,7 @@ public sealed class WhenIsSelfIsCalled
     public void GivenNullValueThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.IsSelf(GuardInputs.Symbol, null!);
+        Action act = () => INamedTypeSymbolExtensions.IsSelf(GuardInputs.Symbol, default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "value", IsSelfValueRequired);

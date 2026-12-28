@@ -8,7 +8,7 @@ public sealed class WhenIsAttributeIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => ISymbolExtensions.IsAttribute(null!, "Sample");
+        Action act = () => ISymbolExtensions.IsAttribute(default!, "Sample");
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", IsAttributeSubjectRequired);

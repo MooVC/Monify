@@ -49,15 +49,21 @@ namespace Monify
                         .Named("GetHashCode")
                         .WithScope(Scopes.Private)
                         .WithExtensibility(Modifiers.Static)
-                        .Accepts(parameter => parameter.Named("Value").OfType(typeof(object)))
+                        .Accepts(parameter => parameter
+                            .Named("Value")
+                            .OfType(typeof(object)))
                         .Returns(Result.Void.OfType(typeof(int)))
                         .WithBody(Snippet.From(Configuration.Options, GetHashCodeBody)))
                     .WithMethods(performCombine => performCombine
                         .Named("PerformCombine")
                         .WithScope(Scopes.Private)
                         .WithExtensibility(Modifiers.Static)
-                        .Accepts(parameter => parameter.Named("Hash").OfType(typeof(int)))
-                        .Accepts(parameter => parameter.Named("Value").OfType(typeof(object)))
+                        .Accepts(parameter => parameter
+                            .Named("Hash")
+                            .OfType(typeof(int)))
+                        .Accepts(parameter => parameter
+                            .Named("Value")
+                            .OfType(typeof(object)))
                         .Returns(Result.Void.OfType(typeof(int)))
                         .WithBody(Snippet.From(Configuration.Options, PerformCombineBody))))
                 .ToSnippet(Configuration.Options);

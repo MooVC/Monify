@@ -180,42 +180,44 @@ namespace Monify.Visitors
                 }
             }
 
-            string scalar = UnwrapValue("subject", conversion, conversion.ValueTypes.Length - 1);
-            string textBody;
-
-            if (IsStringScalar(conversion))
-            {
-                textBody = string.Format(StringFormatBody, scalar);
-            }
-            else if (string.IsNullOrEmpty(conversion.TemporalType))
-            {
-                textBody = string.Format(ScalarFormatBody, conversion.ScalarType, scalar);
-            }
-            else
-            {
-                string receiver = conversion.IsNullableScalar ? "scalar.Value" : "scalar";
-                string format = conversion.TemporalType == "TimeSpan" ? "c" : "O";
-                string expression = string.Format(TemporalFormatSource, receiver, format);
-
-                var statements = new List<string>
-                {
-                    string.Format(ScalarDeclarationSource, conversion.ScalarType, scalar),
-                };
-
-                if (conversion.IsNullableScalar)
-                {
-                    statements.Add(NullableFormatBody);
-                }
-
-                statements.Add(string.Format(ReturnSource, expression));
-                textBody = string.Join("\r\n\r\n", statements);
-            }
-
+            string textBody = CreateFormatBody(conversion);
             string values = branches.Count == 0
                 ? string.Empty
                 : Indent(string.Join("\r\n\r\n", branches)) + "\r\n\r\n";
 
             return string.Format(ConvertToBody, subject.GetSelfType(), values, Indent(Indent(textBody)));
+        }
+
+        private static string CreateFormatBody(TypeConversion conversion)
+        {
+            string scalar = UnwrapValue("subject", conversion, conversion.ValueTypes.Length - 1);
+
+            if (IsStringScalar(conversion))
+            {
+                return string.Format(StringFormatBody, scalar);
+            }
+
+            if (string.IsNullOrEmpty(conversion.TemporalType))
+            {
+                return string.Format(ScalarFormatBody, conversion.ScalarType, scalar);
+            }
+
+            string receiver = conversion.IsNullableScalar ? "scalar.Value" : "scalar";
+            string format = conversion.TemporalType == "TimeSpan" ? "c" : "O";
+            string expression = string.Format(TemporalFormatSource, receiver, format);
+
+            var statements = new List<string>
+            {
+                string.Format(ScalarDeclarationSource, conversion.ScalarType, scalar),
+            };
+
+            if (conversion.IsNullableScalar)
+            {
+                statements.Add(NullableFormatBody);
+            }
+
+            statements.Add(string.Format(ReturnSource, expression));
+            return string.Join("\r\n\r\n", statements);
         }
 
         private static string CreateTemporalParseBody(string self, TypeConversion conversion)

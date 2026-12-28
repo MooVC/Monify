@@ -7,7 +7,8 @@ internal static class JsonCompilation
 {
     private static readonly CSharpParseOptions _options = new(LanguageVersion.CSharp11);
 
-    private static readonly MetadataReference[] _references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!)
+    private static readonly MetadataReference[] _references = ((string)AppContext
+        .GetData("TRUSTED_PLATFORM_ASSEMBLIES")!)
         .Split(Path.PathSeparator)
         .Select(path => MetadataReference.CreateFromFile(path))
         .ToArray();

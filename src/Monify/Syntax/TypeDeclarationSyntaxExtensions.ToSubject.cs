@@ -50,14 +50,19 @@ namespace Monify.Syntax
 
             var type = symbol as INamedTypeSymbol;
 
-            if (type is null
-             || !type.HasMonify(
-                 model,
-                 out ITypeSymbol value,
-                 out bool debuggerDisplay,
-                 out bool passthrough,
-                 out bool typeConverter)
-             || !type.IsSupported(nesting))
+            if (type is null)
+            {
+                return default;
+            }
+
+            bool hasMonify = type.HasMonify(
+                model,
+                out ITypeSymbol value,
+                out bool debuggerDisplay,
+                out bool passthrough,
+                out bool typeConverter);
+
+            if (!hasMonify || !type.IsSupported(nesting))
             {
                 return default;
             }

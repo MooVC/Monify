@@ -44,7 +44,9 @@ namespace Monify.Visitors
             Subject subject = instance._Root;
             Class owner = Class.Undefined.Named(subject.Name);
             Constructor constructor = Constructor.Undefined
-                .WithParameters(parameter => parameter.Named("Value").OfType(TypeReferences.FromRoslyn(encapsulated.Type)))
+                .WithParameters(parameter => parameter
+                    .Named("Value")
+                    .OfType(TypeReferences.FromRoslyn(encapsulated.Type)))
                 .WithBody(Snippet.From(Configuration.Options, string.Format(ConstructorSource, GenerateValueFieldWhenEncapsulatedVisited.Name)));
 
             yield return subject.ToSource(hint, constructor.ToSnippet(Configuration.Options, owner));

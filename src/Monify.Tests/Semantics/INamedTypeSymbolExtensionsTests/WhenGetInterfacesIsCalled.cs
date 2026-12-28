@@ -8,7 +8,7 @@ public sealed class WhenGetInterfacesIsCalled
     public void GivenNullValueThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.GetInterfaces(null!, GuardInputs.Compilation, [], GuardInputs.Symbol);
+        Action act = () => INamedTypeSymbolExtensions.GetInterfaces(default!, GuardInputs.Compilation, [], GuardInputs.Symbol);
 
         // Act & Assert
         GuardAssertions.Null(act, "value", GetInterfacesValueRequired);
@@ -18,7 +18,7 @@ public sealed class WhenGetInterfacesIsCalled
     public void GivenNullCompilationThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.GetInterfaces(GuardInputs.Symbol, null!, [], GuardInputs.Symbol);
+        Action act = () => INamedTypeSymbolExtensions.GetInterfaces(GuardInputs.Symbol, default!, [], GuardInputs.Symbol);
 
         // Act & Assert
         GuardAssertions.Null(act, "compilation", GetInterfacesCompilationRequired);
@@ -38,7 +38,7 @@ public sealed class WhenGetInterfacesIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.GetInterfaces(GuardInputs.Symbol, GuardInputs.Compilation, [], null!);
+        Action act = () => INamedTypeSymbolExtensions.GetInterfaces(GuardInputs.Symbol, GuardInputs.Compilation, [], default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", GetInterfacesSubjectRequired);

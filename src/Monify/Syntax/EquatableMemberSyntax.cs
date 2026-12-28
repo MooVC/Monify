@@ -49,8 +49,11 @@ namespace Monify.Syntax
 
             if (!hasEquatable)
             {
-                Method equals = Method.Undefined.Named(nameof(object.Equals))
-                    .Accepts(parameter => parameter.Named("Other").OfType(operand))
+                Method equals = Method.Undefined
+                    .Named(nameof(object.Equals))
+                    .Accepts(parameter => parameter
+                        .Named("Other")
+                        .OfType(operand))
                     .Returns(Result.Void.OfType(typeof(bool)))
                     .WithBody(Snippet.From(Configuration.Options, string.Format(ImplementationSource, implementation())));
 

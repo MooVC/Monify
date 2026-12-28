@@ -56,18 +56,18 @@ public sealed record Snippets(
             {
                 yield return content;
             }
-        }
-        else
-        {
-            foreach (Content body in Body)
-            {
-                string declaration = Declaration.Body.Replace(BodyTag, body.Body);
-                Content content = new(declaration, body.Minimum, body.Maximum);
 
-                foreach (Content composition in Compose(content))
-                {
-                    yield return composition;
-                }
+            yield break;
+        }
+
+        foreach (Content body in Body)
+        {
+            string declaration = Declaration.Body.Replace(BodyTag, body.Body);
+            Content content = new(declaration, body.Minimum, body.Maximum);
+
+            foreach (Content composition in Compose(content))
+            {
+                yield return composition;
             }
         }
     }

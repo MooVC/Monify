@@ -10,7 +10,7 @@ public sealed class WhenToSourceIsCalled
     public void GivenNullSubjectWhenRenderingMethodThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => SubjectExtensions.ToSource(null!, "Sample", Method.Undefined);
+        Action act = () => SubjectExtensions.ToSource(default!, "Sample", Method.Undefined);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", ToSourceSubjectRequired);
@@ -30,7 +30,7 @@ public sealed class WhenToSourceIsCalled
     public void GivenNullMemberWhenRenderingMethodThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => SubjectExtensions.ToSource(TestSubject.Create(), "Sample", (Method)null!);
+        Action act = () => SubjectExtensions.ToSource(TestSubject.Create(), "Sample", default(Method)!);
 
         // Act & Assert
         GuardAssertions.Null(act, "member", ToSourceMemberRequired);
@@ -40,7 +40,7 @@ public sealed class WhenToSourceIsCalled
     public void GivenNullAttributesWhenRenderingMethodThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => SubjectExtensions.ToSource(TestSubject.Create(), "Sample", Method.Undefined, null!);
+        Action act = () => SubjectExtensions.ToSource(TestSubject.Create(), "Sample", Method.Undefined, default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "attributes", ToSourceAttributesRequired);
@@ -50,7 +50,7 @@ public sealed class WhenToSourceIsCalled
     public void GivenNullSubjectWhenRenderingComparisonThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => SubjectExtensions.ToSource(null!, "Sample", Comparison.Undefined);
+        Action act = () => SubjectExtensions.ToSource(default!, "Sample", Comparison.Undefined);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", ToSourceSubjectRequired);
@@ -70,7 +70,7 @@ public sealed class WhenToSourceIsCalled
     public void GivenNullMemberWhenRenderingComparisonThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => SubjectExtensions.ToSource(TestSubject.Create(), "Sample", (Comparison)null!);
+        Action act = () => SubjectExtensions.ToSource(TestSubject.Create(), "Sample", default(Comparison)!);
 
         // Act & Assert
         GuardAssertions.Null(act, "member", ToSourceMemberRequired);
@@ -80,7 +80,7 @@ public sealed class WhenToSourceIsCalled
     public void GivenNullSubjectWhenRenderingSnippetThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => SubjectExtensions.ToSource(null!, "Sample", Snippet.Empty);
+        Action act = () => SubjectExtensions.ToSource(default!, "Sample", Snippet.Empty);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", ToSourceSubjectRequired);
@@ -100,7 +100,7 @@ public sealed class WhenToSourceIsCalled
     public void GivenNullMemberWhenRenderingSnippetThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => SubjectExtensions.ToSource(TestSubject.Create(), "Sample", (Snippet)null!);
+        Action act = () => SubjectExtensions.ToSource(TestSubject.Create(), "Sample", default(Snippet)!);
 
         // Act & Assert
         GuardAssertions.Null(act, "member", ToSourceMemberRequired);
@@ -110,7 +110,7 @@ public sealed class WhenToSourceIsCalled
     public void GivenNullAttributesWhenRenderingSnippetThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => SubjectExtensions.ToSource(TestSubject.Create(), "Sample", Snippet.Empty, null!);
+        Action act = () => SubjectExtensions.ToSource(TestSubject.Create(), "Sample", Snippet.Empty, default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "attributes", ToSourceAttributesRequired);
@@ -120,7 +120,7 @@ public sealed class WhenToSourceIsCalled
     public void GivenNullSubjectWhenRenderingSymbolThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => SubjectExtensions.ToSource(null!, "Sample", Symbol.Undefined);
+        Action act = () => SubjectExtensions.ToSource(default!, "Sample", Symbol.Undefined);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", ToSourceSubjectRequired);
@@ -140,7 +140,7 @@ public sealed class WhenToSourceIsCalled
     public void GivenNullContractWhenRenderingSymbolThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => SubjectExtensions.ToSource(TestSubject.Create(), "Sample", (Symbol)null!);
+        Action act = () => SubjectExtensions.ToSource(TestSubject.Create(), "Sample", default(Symbol)!);
 
         // Act & Assert
         GuardAssertions.Null(act, "contract", ToSourceContractRequired);
@@ -150,7 +150,7 @@ public sealed class WhenToSourceIsCalled
     public void GivenNullAttributesWhenRenderingSymbolThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => SubjectExtensions.ToSource(TestSubject.Create(), "Sample", Symbol.Undefined, null!);
+        Action act = () => SubjectExtensions.ToSource(TestSubject.Create(), "Sample", Symbol.Undefined, default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "attributes", ToSourceAttributesRequired);

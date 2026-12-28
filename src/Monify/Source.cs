@@ -38,7 +38,9 @@ namespace Monify
         /// <value>
         /// The contents of the source file.
         /// </value>
-        public string Code => Content.ToString().NormalizeLineEndings();
+        public string Code => Content
+            .ToString()
+            .NormalizeLineEndings();
 
         public Snippet Content { get; }
 

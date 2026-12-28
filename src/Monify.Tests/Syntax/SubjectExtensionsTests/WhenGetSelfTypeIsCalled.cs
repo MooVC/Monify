@@ -8,7 +8,7 @@ public sealed class WhenGetSelfTypeIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => SubjectExtensions.GetSelfType(null!);
+        Action act = () => SubjectExtensions.GetSelfType(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", GetSelfTypeSubjectRequired);

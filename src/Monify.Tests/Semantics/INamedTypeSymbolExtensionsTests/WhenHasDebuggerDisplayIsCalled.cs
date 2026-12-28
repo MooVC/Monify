@@ -45,7 +45,7 @@ public sealed class WhenHasDebuggerDisplayIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.HasDebuggerDisplay(null!);
+        Action act = () => INamedTypeSymbolExtensions.HasDebuggerDisplay(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", HasDebuggerDisplaySubjectRequired);

@@ -11,7 +11,7 @@ public sealed class WhenHasConversionIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.HasConversion(null!, GuardInputs.Symbol, GuardInputs.Symbol);
+        Action act = () => INamedTypeSymbolExtensions.HasConversion(default!, GuardInputs.Symbol, GuardInputs.Symbol);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", HasConversionSubjectRequired);
@@ -21,7 +21,7 @@ public sealed class WhenHasConversionIsCalled
     public void GivenNullParameterThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.HasConversion(GuardInputs.Symbol, null!, GuardInputs.Symbol);
+        Action act = () => INamedTypeSymbolExtensions.HasConversion(GuardInputs.Symbol, default!, GuardInputs.Symbol);
 
         // Act & Assert
         GuardAssertions.Null(act, "parameter", HasConversionParameterRequired);
@@ -31,7 +31,7 @@ public sealed class WhenHasConversionIsCalled
     public void GivenNullResultThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.HasConversion(GuardInputs.Symbol, GuardInputs.Symbol, null!);
+        Action act = () => INamedTypeSymbolExtensions.HasConversion(GuardInputs.Symbol, GuardInputs.Symbol, default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "result", HasConversionResultRequired);

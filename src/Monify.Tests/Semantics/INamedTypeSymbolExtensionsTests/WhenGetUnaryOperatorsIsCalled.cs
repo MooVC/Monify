@@ -8,7 +8,7 @@ public sealed class WhenGetUnaryOperatorsIsCalled
     public void GivenNullEncapsulatedThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.GetUnaryOperators(null!, GuardInputs.Compilation, GuardInputs.Symbol);
+        Action act = () => INamedTypeSymbolExtensions.GetUnaryOperators(default!, GuardInputs.Compilation, GuardInputs.Symbol);
 
         // Act & Assert
         GuardAssertions.Null(act, "encapsulated", GetUnaryOperatorsEncapsulatedRequired);
@@ -18,7 +18,7 @@ public sealed class WhenGetUnaryOperatorsIsCalled
     public void GivenNullCompilationThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.GetUnaryOperators(GuardInputs.Symbol, null!, GuardInputs.Symbol);
+        Action act = () => INamedTypeSymbolExtensions.GetUnaryOperators(GuardInputs.Symbol, default!, GuardInputs.Symbol);
 
         // Act & Assert
         GuardAssertions.Null(act, "compilation", GetUnaryOperatorsCompilationRequired);
@@ -28,7 +28,7 @@ public sealed class WhenGetUnaryOperatorsIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.GetUnaryOperators(GuardInputs.Symbol, GuardInputs.Compilation, null!);
+        Action act = () => INamedTypeSymbolExtensions.GetUnaryOperators(GuardInputs.Symbol, GuardInputs.Compilation, default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", GetUnaryOperatorsSubjectRequired);

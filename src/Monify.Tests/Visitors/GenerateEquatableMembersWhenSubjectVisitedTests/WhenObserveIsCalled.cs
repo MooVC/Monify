@@ -9,7 +9,7 @@ public sealed class WhenObserveIsCalled
     public void GivenNullInstanceThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => new GenerateEquatableMembersWhenSubjectVisited().Observe(null!);
+        Action act = () => new GenerateEquatableMembersWhenSubjectVisited().Observe(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
@@ -23,7 +23,9 @@ public sealed class WhenObserveIsCalled
         Subject subject = TestSubject.Create();
 
         // Act
-        Source[] sources = visitor.Observe(new Subject.Graph(subject)).ToArray();
+        Source[] sources = visitor
+            .Observe(new Subject.Graph(subject))
+            .ToArray();
 
         // Assert
         sources.Length.ShouldBe(2);

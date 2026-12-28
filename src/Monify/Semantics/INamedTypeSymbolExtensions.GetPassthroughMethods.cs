@@ -1,6 +1,7 @@
 namespace Monify.Semantics
 {
     using System;
+    using System.Collections.Generic;
     using System.Collections.Immutable;
     using System.Linq;
     using Light.GuardClauses;
@@ -99,20 +100,30 @@ namespace Monify.Semantics
         {
             IMethodSymbol explicitImplementation = method.ExplicitInterfaceImplementations.FirstOrDefault();
 
-            foreach (IMethodSymbol candidate in subject.GetMembers().OfType<IMethodSymbol>())
+            IEnumerable<IMethodSymbol> candidates = subject
+                .GetMembers()
+                .OfType<IMethodSymbol>();
+
+            foreach (IMethodSymbol candidate in candidates)
             {
-                if (explicitImplementation is object
-                 && candidate.ExplicitInterfaceImplementations.Any(IsImplementation(explicitImplementation)))
+                bool implementsInterfaceMethod = explicitImplementation is object
+                    && candidate.ExplicitInterfaceImplementations.Any(IsImplementation(explicitImplementation));
+
+                if (implementsInterfaceMethod)
                 {
                     return true;
                 }
 
-                if (explicitImplementation is null
-                 && candidate.MethodKind == MethodKind.Ordinary
-                 && candidate.Name == method.Name
-                 && candidate.TypeParameters.Length == method.TypeParameters.Length
-                 && candidate.Parameters.Length == method.Parameters.Length
-                 && candidate.Parameters.Zip(method.Parameters, IsEquivalentParameter).All(isEquivalent => isEquivalent))
+                bool matchesSignature = explicitImplementation is null
+                    && candidate.MethodKind == MethodKind.Ordinary
+                    && candidate.Name == method.Name
+                    && candidate.TypeParameters.Length == method.TypeParameters.Length
+                    && candidate.Parameters.Length == method.Parameters.Length
+                    && candidate.Parameters
+                        .Zip(method.Parameters, IsEquivalentParameter)
+                        .All(isEquivalent => isEquivalent);
+
+                if (matchesSignature)
                 {
                     return true;
                 }
@@ -193,14 +204,16 @@ namespace Monify.Semantics
             ImmutableArray<string> interfaces,
             LanguageVersion languageVersion)
         {
-            if (method.IsStatic
-             || method.AssociatedSymbol is object
-             || method.IsAccessor()
-             || (subject.IsRecord && method.Name == nameof(ICloneable.Clone))
-             || method.ReturnsByRef
-             || method.ReturnsByRefReadonly
-             || !method.HasSourceCompatibleSignature(languageVersion)
-             || !method.HasSourceCompatibleTypeParameterConstraints(languageVersion))
+            bool isUnsupportedMethod = method.IsStatic
+                || method.AssociatedSymbol is object
+                || method.IsAccessor()
+                || (subject.IsRecord && method.Name == nameof(ICloneable.Clone))
+                || method.ReturnsByRef
+                || method.ReturnsByRefReadonly
+                || !method.HasSourceCompatibleSignature(languageVersion)
+                || !method.HasSourceCompatibleTypeParameterConstraints(languageVersion);
+
+            if (isUnsupportedMethod)
             {
                 return false;
             }
@@ -225,27 +238,12 @@ namespace Monify.Semantics
 
         private static bool ImplementsForwardedInterfaceMember(this IMethodSymbol method, INamedTypeSymbol encapsulated, ImmutableArray<string> interfaces)
         {
-            foreach (INamedTypeSymbol @interface in encapsulated.AllInterfaces)
-            {
-                string interfaceName = @interface.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
-
-                if (!interfaces.Contains(interfaceName))
-                {
-                    continue;
-                }
-
-                foreach (IMethodSymbol interfaceMember in @interface.GetMembers().OfType<IMethodSymbol>())
-                {
-                    ISymbol implementation = encapsulated.FindImplementationForInterfaceMember(interfaceMember);
-
-                    if (SymbolEqualityComparer.Default.Equals(method, implementation))
-                    {
-                        return true;
-                    }
-                }
-            }
-
-            return false;
+            return encapsulated.AllInterfaces
+                .Where(contract => interfaces.Contains(contract.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)))
+                .SelectMany(contract => contract
+                    .GetMembers()
+                    .OfType<IMethodSymbol>())
+                .Any(member => SymbolEqualityComparer.Default.Equals(method, encapsulated.FindImplementationForInterfaceMember(member)));
         }
     }
 }

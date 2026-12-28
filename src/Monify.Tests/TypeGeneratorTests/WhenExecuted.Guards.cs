@@ -102,7 +102,7 @@ public sealed partial class WhenExecuted
             .ShouldNotBeNull();
 
         // Act
-        Action act = () => constructor.Invoke(BindingFlags.DoNotWrapExceptions, null, [null], null);
+        Action act = () => constructor.Invoke(BindingFlags.DoNotWrapExceptions, default, [default], default);
 
         // Assert
         GuardAssertions.Null(act, "type", "The type of the wrapper cannot be null.");

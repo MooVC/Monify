@@ -1,6 +1,7 @@
 namespace Monify.Semantics
 {
     using System;
+    using System.Collections.Generic;
     using System.Collections.Immutable;
     using System.Linq;
     using Light.GuardClauses;
@@ -26,37 +27,14 @@ namespace Monify.Semantics
 
             ImmutableArray<Conversion>.Builder conversions = ImmutableArray.CreateBuilder<Conversion>();
 
-            foreach (IMethodSymbol method in encapsulated.GetMembers().OfType<IMethodSymbol>())
+            IEnumerable<IMethodSymbol> operators = encapsulated
+                .GetMembers()
+                .OfType<IMethodSymbol>()
+                .Where(method => method.IsOperator() && method.IsConversion());
+
+            foreach (IMethodSymbol method in operators)
             {
-                if (!(method.IsOperator() && method.IsConversion()))
-                {
-                    continue;
-                }
-
-                bool isParameterEncapsulated = method.Parameters[0].Type.Equals(encapsulated, SymbolEqualityComparer.IncludeNullability);
-                bool isReturnEncapsulated = method.ReturnType.Equals(encapsulated, SymbolEqualityComparer.IncludeNullability);
-
-                if (!isParameterEncapsulated && !isReturnEncapsulated)
-                {
-                    continue;
-                }
-
-                ITypeSymbol parameter = isParameterEncapsulated ? subject : method.Parameters[0].Type;
-                ITypeSymbol result = isReturnEncapsulated ? subject : method.ReturnType;
-
-                if (parameter.Equals(result, SymbolEqualityComparer.Default)
-                 || subject.HasConversion(parameter, result, method.Name)
-                 || IsDuplicateOfMonifyConversions(encapsulated, model, method, isParameterEncapsulated, isReturnEncapsulated))
-                {
-                    continue;
-                }
-
-                conversions.Add(new Conversion()
-                    .IsParameterSubject(isParameterEncapsulated)
-                    .IsReturnSubject(isReturnEncapsulated)
-                    .WithOperator(method.Name)
-                    .WithParameter(parameter.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat))
-                    .WithReturn(result.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)));
+                AddConversion(conversions, encapsulated, model, subject, method);
             }
 
             return conversions
@@ -64,6 +42,41 @@ namespace Monify.Semantics
                 .ThenBy(conversion => conversion.Parameter)
                 .ThenBy(conversion => conversion.Return)
                 .ToImmutableArray();
+        }
+
+        private static void AddConversion(
+            ImmutableArray<Conversion>.Builder conversions,
+            INamedTypeSymbol encapsulated,
+            SemanticModel model,
+            INamedTypeSymbol subject,
+            IMethodSymbol method)
+        {
+            bool isParameterEncapsulated = method.Parameters[0].Type.Equals(encapsulated, SymbolEqualityComparer.IncludeNullability);
+            bool isReturnEncapsulated = method.ReturnType.Equals(encapsulated, SymbolEqualityComparer.IncludeNullability);
+
+            if (!isParameterEncapsulated && !isReturnEncapsulated)
+            {
+                return;
+            }
+
+            ITypeSymbol parameter = isParameterEncapsulated ? subject : method.Parameters[0].Type;
+            ITypeSymbol result = isReturnEncapsulated ? subject : method.ReturnType;
+
+            bool alreadyDefined = parameter.Equals(result, SymbolEqualityComparer.Default)
+                || subject.HasConversion(parameter, result, method.Name)
+                || IsDuplicateOfMonifyConversions(encapsulated, model, method, isParameterEncapsulated, isReturnEncapsulated);
+
+            if (alreadyDefined)
+            {
+                return;
+            }
+
+            conversions.Add(new Conversion()
+                .IsParameterSubject(isParameterEncapsulated)
+                .IsReturnSubject(isReturnEncapsulated)
+                .WithOperator(method.Name)
+                .WithParameter(parameter.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat))
+                .WithReturn(result.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)));
         }
 
         private static bool IsConversion(this IMethodSymbol method)

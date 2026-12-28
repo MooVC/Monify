@@ -31,7 +31,8 @@ namespace Monify.Syntax
             {
                 string name = method.IsExplicit ? $"{method.ExplicitInterface}.{method.Name}" : method.Name;
                 Method member = Method.Undefined
-                    .Named(declaration => declaration.Named(name)
+                    .Named(declaration => declaration
+                        .Named(name)
                         .WithArguments(method.TypeParameters.ToArray()))
                     .Accepts(parameters)
                     .Returns(CreateResult(method.Return))
@@ -62,8 +63,13 @@ namespace Monify.Syntax
                 }
 
                 // MooVC indexers have a single parameter and cannot qualify individual accessors.
-                if (!property.IsExplicit && property.Parameters.Length == 1 && property.SetterAccessibility.Length == 0
-                    && TryCreateParameters(property.Parameters, Parameter.Options.Camel, out Parameter[] parameters))
+                Parameter[] parameters = default;
+                bool supportsIndexer = !property.IsExplicit
+                    && property.Parameters.Length == 1
+                    && property.SetterAccessibility.Length == 0
+                    && TryCreateParameters(property.Parameters, Parameter.Options.Camel, out parameters);
+
+                if (supportsIndexer)
                 {
                     return subject.ToSource(hint, CreateIndexer(property, parameters[0], getter, setter));
                 }
@@ -72,7 +78,8 @@ namespace Monify.Syntax
             string declaration = CreatePropertyDeclaration(property);
             string accessors = CreatePropertyAccessors(property, getter, setter);
 
-            return subject.ToSource(hint, ToSnippet(accessors).Block(Configuration.Options, declaration));
+            return subject.ToSource(hint, ToSnippet(accessors)
+                .Block(Configuration.Options, declaration));
         }
 
         private static Snippet CreateIndexer(PassthroughProperty property, Parameter parameter, Snippet getter, Snippet setter)
@@ -223,7 +230,10 @@ namespace Monify.Syntax
 
         private static string CreateConstraints(ImmutableArray<Generic> typeParameters)
         {
-            string[] clauses = typeParameters.Select(parameter => parameter.ToSnippet(Configuration.Options).ToString())
+            string[] clauses = typeParameters
+                .Select(parameter => parameter
+                    .ToSnippet(Configuration.Options)
+                    .ToString())
                 .Where(clause => clause.Length > 0)
                 .ToArray();
 
@@ -312,13 +322,18 @@ namespace Monify.Syntax
             for (int index = 0; index < parameters.Length; index++)
             {
                 PassthroughParameter parameter = parameters[index];
-                syntax[index] = Parameter.Undefined.Named(parameter.Name)
+                syntax[index] = Parameter.Undefined
+                    .Named(parameter.Name)
                     .OfType(TypeReferences.FromRoslyn(parameter.Type))
                     .WithModifier(parameter.DeclarationModifier);
 
                 // MooVC normalizes variable names and moves params to the end of the signature.
-                if (syntax[index].ToSnippet(options).ToString() != CreateParameter(parameter)
-                    || (syntax[index].Modifier.IsParams && index != parameters.Length - 1))
+                bool requiresOriginalSignature = syntax[index]
+                    .ToSnippet(options)
+                    .ToString() != CreateParameter(parameter)
+                    || (syntax[index].Modifier.IsParams && index != parameters.Length - 1);
+
+                if (requiresOriginalSignature)
                 {
                     return false;
                 }

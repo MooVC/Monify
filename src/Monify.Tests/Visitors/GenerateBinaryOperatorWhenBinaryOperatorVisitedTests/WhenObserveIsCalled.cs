@@ -12,7 +12,7 @@ public sealed class WhenObserveIsCalled
     public void GivenNullInstanceThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => new GenerateBinaryOperatorWhenBinaryOperatorVisited().Observe(null!);
+        Action act = () => new GenerateBinaryOperatorWhenBinaryOperatorVisited().Observe(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
@@ -70,9 +70,15 @@ public sealed class WhenObserveIsCalled
         var visitor = new GenerateBinaryOperatorWhenBinaryOperatorVisited();
 
         // Act
-        Source addition = visitor.Observe(OperatorAt(subject, operatorIndex: 0)).Single();
-        Source subtraction = visitor.Observe(OperatorAt(subject, operatorIndex: 1)).Single();
-        Source comparison = visitor.Observe(OperatorAt(subject, operatorIndex: 2)).Single();
+        Source addition = visitor
+            .Observe(OperatorAt(subject, operatorIndex: 0))
+            .Single();
+        Source subtraction = visitor
+            .Observe(OperatorAt(subject, operatorIndex: 1))
+            .Single();
+        Source comparison = visitor
+            .Observe(OperatorAt(subject, operatorIndex: 2))
+            .Single();
         string oneSidedGuardSource = subtraction.Code.Replace("\r\n", "\n");
 
         // Assert
@@ -118,7 +124,9 @@ public sealed class WhenObserveIsCalled
         var visitor = new GenerateBinaryOperatorWhenBinaryOperatorVisited();
 
         // Act
-        Source source = visitor.Observe(OperatorAt(subject, encapsulatedIndex: 1)).Single();
+        Source source = visitor
+            .Observe(OperatorAt(subject, encapsulatedIndex: 1))
+            .Single();
 
         // Assert
         source.Hint.ShouldBe("Binary.Passthrough.Level01.op_Addition.Sample-object");

@@ -8,7 +8,7 @@ public sealed class WhenIsEquatableIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.IsEquatable(null!, GuardInputs.Compilation);
+        Action act = () => INamedTypeSymbolExtensions.IsEquatable(default!, GuardInputs.Compilation);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", IsEquatableSubjectRequired);
@@ -18,7 +18,7 @@ public sealed class WhenIsEquatableIsCalled
     public void GivenNullCompilationThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.IsEquatable(GuardInputs.Symbol, null!);
+        Action act = () => INamedTypeSymbolExtensions.IsEquatable(GuardInputs.Symbol, default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "compilation", IsEquatableCompilationRequired);

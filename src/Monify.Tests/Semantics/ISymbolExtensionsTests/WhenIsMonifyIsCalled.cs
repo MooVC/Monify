@@ -8,7 +8,7 @@ public sealed class WhenIsMonifyIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => ISymbolExtensions.IsMonify(null!);
+        Action act = () => ISymbolExtensions.IsMonify(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", IsMonifySubjectRequired);

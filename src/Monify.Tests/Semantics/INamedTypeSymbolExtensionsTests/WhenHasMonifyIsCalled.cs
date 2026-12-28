@@ -11,7 +11,7 @@ public sealed class WhenHasMonifyIsCalled
     public void GivenNullSubjectWhenReadingTypeThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.HasMonify(null!, GuardInputs.Model, out _);
+        Action act = () => INamedTypeSymbolExtensions.HasMonify(default!, GuardInputs.Model, out _);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", HasMonifySubjectRequired);
@@ -21,7 +21,7 @@ public sealed class WhenHasMonifyIsCalled
     public void GivenNullModelWhenReadingTypeThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.HasMonify(GuardInputs.Symbol, null!, out _);
+        Action act = () => INamedTypeSymbolExtensions.HasMonify(GuardInputs.Symbol, default!, out _);
 
         // Act & Assert
         GuardAssertions.Null(act, "model", HasMonifyModelRequired);
@@ -31,7 +31,7 @@ public sealed class WhenHasMonifyIsCalled
     public void GivenNullSubjectWhenReadingPassthroughThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.HasMonify(null!, GuardInputs.Model, out _, out _);
+        Action act = () => INamedTypeSymbolExtensions.HasMonify(default!, GuardInputs.Model, out _, out _);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", HasMonifySubjectRequired);
@@ -41,7 +41,7 @@ public sealed class WhenHasMonifyIsCalled
     public void GivenNullModelWhenReadingPassthroughThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.HasMonify(GuardInputs.Symbol, null!, out _, out _);
+        Action act = () => INamedTypeSymbolExtensions.HasMonify(GuardInputs.Symbol, default!, out _, out _);
 
         // Act & Assert
         GuardAssertions.Null(act, "model", HasMonifyModelRequired);
@@ -51,7 +51,7 @@ public sealed class WhenHasMonifyIsCalled
     public void GivenNullSubjectWhenReadingDebuggerDisplayThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.HasMonify(null!, GuardInputs.Model, out _, out _, out _);
+        Action act = () => INamedTypeSymbolExtensions.HasMonify(default!, GuardInputs.Model, out _, out _, out _);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", HasMonifySubjectRequired);
@@ -61,7 +61,7 @@ public sealed class WhenHasMonifyIsCalled
     public void GivenNullModelWhenReadingDebuggerDisplayThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.HasMonify(GuardInputs.Symbol, null!, out _, out _, out _);
+        Action act = () => INamedTypeSymbolExtensions.HasMonify(GuardInputs.Symbol, default!, out _, out _, out _);
 
         // Act & Assert
         GuardAssertions.Null(act, "model", HasMonifyModelRequired);
@@ -71,7 +71,7 @@ public sealed class WhenHasMonifyIsCalled
     public void GivenNullSubjectWhenReadingTypeConverterThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.HasMonify(null!, GuardInputs.Model, out _, out _, out _, out _);
+        Action act = () => INamedTypeSymbolExtensions.HasMonify(default!, GuardInputs.Model, out _, out _, out _, out _);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", HasMonifySubjectRequired);
@@ -81,7 +81,7 @@ public sealed class WhenHasMonifyIsCalled
     public void GivenNullModelWhenReadingTypeConverterThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.HasMonify(GuardInputs.Symbol, null!, out _, out _, out _, out _);
+        Action act = () => INamedTypeSymbolExtensions.HasMonify(GuardInputs.Symbol, default!, out _, out _, out _, out _);
 
         // Act & Assert
         GuardAssertions.Null(act, "model", HasMonifyModelRequired);

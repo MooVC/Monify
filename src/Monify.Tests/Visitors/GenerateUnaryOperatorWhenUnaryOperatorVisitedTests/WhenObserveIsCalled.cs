@@ -12,7 +12,7 @@ public sealed class WhenObserveIsCalled
     public void GivenNullInstanceThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => new GenerateUnaryOperatorWhenUnaryOperatorVisited().Observe(null!);
+        Action act = () => new GenerateUnaryOperatorWhenUnaryOperatorVisited().Observe(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
@@ -46,7 +46,9 @@ public sealed class WhenObserveIsCalled
         var visitor = new GenerateUnaryOperatorWhenUnaryOperatorVisited();
 
         // Act
-        Source source = visitor.Observe(OperatorAt(subject, encapsulatedIndex: 1)).Single();
+        Source source = visitor
+            .Observe(OperatorAt(subject, encapsulatedIndex: 1))
+            .Single();
 
         // Assert
         source.Hint.ShouldBe("Unary.Passthrough.Level01.op_LogicalNot.Sample");
@@ -91,9 +93,15 @@ public sealed class WhenObserveIsCalled
         var visitor = new GenerateUnaryOperatorWhenUnaryOperatorVisited();
 
         // Act
-        Source negation = visitor.Observe(OperatorAt(subject, operatorIndex: 0)).Single();
-        Source increment = visitor.Observe(OperatorAt(subject, operatorIndex: 1)).Single();
-        Source truth = visitor.Observe(OperatorAt(subject, operatorIndex: 2)).Single();
+        Source negation = visitor
+            .Observe(OperatorAt(subject, operatorIndex: 0))
+            .Single();
+        Source increment = visitor
+            .Observe(OperatorAt(subject, operatorIndex: 1))
+            .Single();
+        Source truth = visitor
+            .Observe(OperatorAt(subject, operatorIndex: 2))
+            .Single();
 
         // Assert
         negation.Hint.ShouldBe("Unary.op_UnaryNegation.Sample");
@@ -115,11 +123,16 @@ public sealed class WhenObserveIsCalled
         var visitor = new GenerateUnaryOperatorWhenUnaryOperatorVisited();
 
         // Act
-        Action act = () => _ = visitor.Observe(OperatorAt(subject)).Single();
+        Action act = () => _ = visitor
+            .Observe(OperatorAt(subject))
+            .Single();
 
         // Assert
         string expected = string.Format(ApplyOperatorNotSupported, symbol);
-        act.ShouldThrow<NotSupportedException>().Message.ShouldBe(expected);
+        act
+            .ShouldThrow<NotSupportedException>()
+            .Message
+            .ShouldBe(expected);
     }
 
     private static UnaryOperatorsNode.UnaryOperator OperatorAt(Subject subject, int encapsulatedIndex = 0, int operatorIndex = 0)

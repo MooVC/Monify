@@ -149,8 +149,12 @@ public sealed class WhenExecuted
             }
             """);
 
-        test.ExpectedDiagnostics.Add(new DiagnosticResult(AttributeAnalyzer.CapturesStateRule).WithLocation(0).WithArguments("Amount"));
-        test.ExpectedDiagnostics.Add(new DiagnosticResult(AttributeAnalyzer.CapturesStateRule).WithLocation(1).WithArguments("Label"));
+        test.ExpectedDiagnostics.Add(new DiagnosticResult(AttributeAnalyzer.CapturesStateRule)
+            .WithLocation(0)
+            .WithArguments("Amount"));
+        test.ExpectedDiagnostics.Add(new DiagnosticResult(AttributeAnalyzer.CapturesStateRule)
+            .WithLocation(1)
+            .WithArguments("Label"));
 
         // Act
         Func<Task> act = () => test.RunAsync();
@@ -176,7 +180,9 @@ public sealed class WhenExecuted
                 """,
                 Encoding.UTF8));
 
-        test.ExpectedDiagnostics.Add(new DiagnosticResult(AttributeAnalyzer.CapturesStateRule).WithLocation(0).WithArguments("Age"));
+        test.ExpectedDiagnostics.Add(new DiagnosticResult(AttributeAnalyzer.CapturesStateRule)
+            .WithLocation(0)
+            .WithArguments("Age"));
 
         // Act
         Func<Task> act = () => test.RunAsync();

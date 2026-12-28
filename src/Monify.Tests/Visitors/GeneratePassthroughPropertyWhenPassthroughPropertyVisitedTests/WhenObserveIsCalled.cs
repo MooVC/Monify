@@ -11,7 +11,7 @@ public sealed class WhenObserveIsCalled
     public void GivenNullInstanceThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => new GeneratePassthroughPropertyWhenPassthroughPropertyVisited().Observe(null!);
+        Action act = () => new GeneratePassthroughPropertyWhenPassthroughPropertyVisited().Observe(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
@@ -50,8 +50,12 @@ public sealed class WhenObserveIsCalled
         var visitor = new GeneratePassthroughPropertyWhenPassthroughPropertyVisited();
 
         // Act
-        Source name = visitor.Observe(PropertyAt(subject)).Single();
-        Source count = visitor.Observe(PropertyAt(subject, index: 1)).Single();
+        Source name = visitor
+            .Observe(PropertyAt(subject))
+            .Single();
+        Source count = visitor
+            .Observe(PropertyAt(subject, index: 1))
+            .Single();
 
         // Assert
         name.Hint.ShouldBe("Properties.Name");

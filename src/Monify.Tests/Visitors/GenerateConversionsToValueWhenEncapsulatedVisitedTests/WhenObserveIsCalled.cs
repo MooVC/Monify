@@ -9,7 +9,7 @@ public sealed class WhenObserveIsCalled
     public void GivenNullInstanceThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => new GenerateConversionsToValueWhenEncapsulatedVisited().Observe(null!);
+        Action act = () => new GenerateConversionsToValueWhenEncapsulatedVisited().Observe(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
@@ -38,7 +38,9 @@ public sealed class WhenObserveIsCalled
         var visitor = new GenerateConversionsToValueWhenEncapsulatedVisited();
 
         // Act
-        Source source = visitor.Observe(TestSubject.EncapsulatedAt(subject)).Single();
+        Source source = visitor
+            .Observe(TestSubject.EncapsulatedAt(subject))
+            .Single();
 
         // Assert
         source.Hint.ShouldBe("ConvertFrom");
@@ -54,7 +56,9 @@ public sealed class WhenObserveIsCalled
         var visitor = new GenerateConversionsToValueWhenEncapsulatedVisited();
 
         // Act
-        Source source = visitor.Observe(TestSubject.EncapsulatedAt(subject, 1)).Single();
+        Source source = visitor
+            .Observe(TestSubject.EncapsulatedAt(subject, 1))
+            .Single();
 
         // Assert
         source.Hint.ShouldBe("ConvertFrom.Passthrough.Level01");

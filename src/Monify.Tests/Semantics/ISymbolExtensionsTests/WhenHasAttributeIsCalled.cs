@@ -8,7 +8,7 @@ public sealed class WhenHasAttributeIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => ISymbolExtensions.HasAttribute(null!, _ => true);
+        Action act = () => ISymbolExtensions.HasAttribute(default!, _ => true);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", HasAttributeSubjectRequired);
@@ -18,7 +18,7 @@ public sealed class WhenHasAttributeIsCalled
     public void GivenNullPredicateThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => ISymbolExtensions.HasAttribute(GuardInputs.Symbol, null!);
+        Action act = () => ISymbolExtensions.HasAttribute(GuardInputs.Symbol, default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "predicate", HasAttributePredicateRequired);

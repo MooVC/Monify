@@ -39,7 +39,8 @@ namespace Monify.Visitors
                 : $"Conversions.Passthrough.Level{index:D2}";
             string hint = $"{hintPrefix}.{instance._Index:D2}";
 
-            yield return CreateConversion(subject, encapsulated._Value, conversion).ToSource(subject, hint);
+            yield return CreateConversion(subject, encapsulated._Value, conversion)
+                .ToSource(subject, hint);
         }
 
         private static ConversionSyntax CreateConversion(Subject subject, Encapsulated encapsulated, Conversion conversion)

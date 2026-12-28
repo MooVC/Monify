@@ -10,7 +10,7 @@ public sealed class WhenObserveIsCalled
     public void GivenNullInstanceThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => new GenerateJsonConverterWhenSerializationVisited().Observe(null!);
+        Action act = () => new GenerateJsonConverterWhenSerializationVisited().Observe(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
@@ -32,7 +32,9 @@ public sealed class WhenObserveIsCalled
         var visitor = new GenerateJsonConverterWhenSerializationVisited();
 
         // Act
-        Source source = visitor.Observe(new Subject.Graph.Serialization(subject, subject.Serialization)).Single();
+        Source source = visitor
+            .Observe(new Subject.Graph.Serialization(subject, subject.Serialization))
+            .Single();
 
         // Assert
         source.Hint.ShouldBe("JsonConverter");
@@ -90,7 +92,9 @@ public sealed class WhenObserveIsCalled
         var visitor = new GenerateJsonConverterWhenSerializationVisited();
 
         // Act
-        Source[] sources = visitor.Observe(new Subject.Graph.Serialization(subject, subject.Serialization)).ToArray();
+        Source[] sources = visitor
+            .Observe(new Subject.Graph.Serialization(subject, subject.Serialization))
+            .ToArray();
 
         // Assert
         sources.Length.ShouldBe(2);

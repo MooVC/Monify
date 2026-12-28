@@ -9,7 +9,7 @@ public sealed class WhenHasOverrideIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.HasOverride(null!, "Sample", SpecialType.System_Int32);
+        Action act = () => INamedTypeSymbolExtensions.HasOverride(default!, "Sample", SpecialType.System_Int32);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", HasOverrideSubjectRequired);

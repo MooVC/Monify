@@ -12,7 +12,7 @@ public sealed class WhenToSubjectIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.ToSubject(null!, GuardInputs.Compilation, GuardInputs.Model, [], GuardInputs.Symbol);
+        Action act = () => INamedTypeSymbolExtensions.ToSubject(default!, GuardInputs.Compilation, GuardInputs.Model, [], GuardInputs.Symbol);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", ToSubjectSubjectRequired);
@@ -22,7 +22,7 @@ public sealed class WhenToSubjectIsCalled
     public void GivenNullCompilationThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.ToSubject(GuardInputs.Symbol, null!, GuardInputs.Model, [], GuardInputs.Symbol);
+        Action act = () => INamedTypeSymbolExtensions.ToSubject(GuardInputs.Symbol, default!, GuardInputs.Model, [], GuardInputs.Symbol);
 
         // Act & Assert
         GuardAssertions.Null(act, "compilation", ToSubjectCompilationRequired);
@@ -32,7 +32,7 @@ public sealed class WhenToSubjectIsCalled
     public void GivenNullModelThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.ToSubject(GuardInputs.Symbol, GuardInputs.Compilation, null!, [], GuardInputs.Symbol);
+        Action act = () => INamedTypeSymbolExtensions.ToSubject(GuardInputs.Symbol, GuardInputs.Compilation, default!, [], GuardInputs.Symbol);
 
         // Act & Assert
         GuardAssertions.Null(act, "model", ToSubjectModelRequired);
@@ -57,7 +57,7 @@ public sealed class WhenToSubjectIsCalled
     public void GivenNullValueThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.ToSubject(GuardInputs.Symbol, GuardInputs.Compilation, GuardInputs.Model, [], null!);
+        Action act = () => INamedTypeSymbolExtensions.ToSubject(GuardInputs.Symbol, GuardInputs.Compilation, GuardInputs.Model, [], default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "value", ToSubjectValueRequired);
@@ -113,7 +113,9 @@ public sealed class WhenToSubjectIsCalled
         INamedTypeSymbol? outer = compilation.GetTypeByMetadataName("Sample.Outer");
 
         _ = outer.ShouldNotBeNull();
-        outer.HasMonify(model, out ITypeSymbol value).ShouldBeTrue();
+        outer
+            .HasMonify(model, out ITypeSymbol value)
+            .ShouldBeTrue();
 
         // Act
         var subject = outer.ToSubject(compilation, model, [], value);
@@ -177,7 +179,9 @@ public sealed class WhenToSubjectIsCalled
         INamedTypeSymbol? outer = compilation.GetTypeByMetadataName("Sample.Outer");
 
         _ = outer.ShouldNotBeNull();
-        outer.HasMonify(model, out ITypeSymbol value).ShouldBeTrue();
+        outer
+            .HasMonify(model, out ITypeSymbol value)
+            .ShouldBeTrue();
 
         // Act
         var subject = outer.ToSubject(compilation, model, [], value);
@@ -246,7 +250,9 @@ public sealed class WhenToSubjectIsCalled
         INamedTypeSymbol? outer = compilation.GetTypeByMetadataName("Sample.Outer");
 
         _ = outer.ShouldNotBeNull();
-        outer.HasMonify(model, out ITypeSymbol value).ShouldBeTrue();
+        outer
+            .HasMonify(model, out ITypeSymbol value)
+            .ShouldBeTrue();
 
         // Act
         var subject = outer.ToSubject(compilation, model, [], value);
@@ -309,21 +315,39 @@ public sealed class WhenToSubjectIsCalled
             [MetadataReference.CreateFromFile(typeof(object).Assembly.Location)],
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
         SemanticModel model = compilation.GetSemanticModel(tree);
-        INamedTypeSymbol outer = compilation.GetTypeByMetadataName("Sample.Outer").ShouldNotBeNull();
-        outer.HasMonify(model, out ITypeSymbol value).ShouldBeTrue();
+        INamedTypeSymbol outer = compilation
+            .GetTypeByMetadataName("Sample.Outer")
+            .ShouldNotBeNull();
+        outer
+            .HasMonify(model, out ITypeSymbol value)
+            .ShouldBeTrue();
 
         // Act
-        Subject subject = outer.ToSubject(compilation, model, [], value).ShouldNotBeNull();
+        Subject subject = outer
+            .ToSubject(compilation, model, [], value)
+            .ShouldNotBeNull();
 
         // Assert
         subject.EncapsulatedValues.Length.ShouldBe(2);
         Encapsulated nearest = subject.EncapsulatedValues[0];
-        nearest.BinaryOperators.Single().IsRightSubject.ShouldBeTrue();
-        nearest.UnaryOperators.Single().Operator.ShouldBe("op_UnaryNegation");
+        nearest.BinaryOperators
+            .Single()
+            .IsRightSubject
+            .ShouldBeTrue();
+        nearest.UnaryOperators
+            .Single()
+            .Operator
+            .ShouldBe("op_UnaryNegation");
 
         Encapsulated passthrough = subject.EncapsulatedValues[1];
-        passthrough.BinaryOperators.Single().Right.ShouldBe("int");
-        passthrough.UnaryOperators.Single().Operator.ShouldBe("op_UnaryPlus");
+        passthrough.BinaryOperators
+            .Single()
+            .Right
+            .ShouldBe("int");
+        passthrough.UnaryOperators
+            .Single()
+            .Operator
+            .ShouldBe("op_UnaryPlus");
     }
 
     [Test]
@@ -377,7 +401,9 @@ public sealed class WhenToSubjectIsCalled
         INamedTypeSymbol? outer = compilation.GetTypeByMetadataName("Sample.Outer");
 
         _ = outer.ShouldNotBeNull();
-        outer.HasMonify(model, out ITypeSymbol value).ShouldBeTrue();
+        outer
+            .HasMonify(model, out ITypeSymbol value)
+            .ShouldBeTrue();
 
         // Act
         var subject = outer.ToSubject(compilation, model, [], value);
@@ -437,7 +463,9 @@ public sealed class WhenToSubjectIsCalled
         INamedTypeSymbol? outer = compilation.GetTypeByMetadataName("Sample.Outer");
 
         _ = outer.ShouldNotBeNull();
-        outer.HasMonify(model, out ITypeSymbol value, out bool debuggerDisplay, out _).ShouldBeTrue();
+        outer
+            .HasMonify(model, out ITypeSymbol value, out bool debuggerDisplay, out _)
+            .ShouldBeTrue();
 
         // Act
         var subject = outer.ToSubject(compilation, model, [], value, debuggerDisplay: debuggerDisplay);

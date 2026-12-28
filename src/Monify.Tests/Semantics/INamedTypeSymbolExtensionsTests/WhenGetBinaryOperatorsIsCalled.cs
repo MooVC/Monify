@@ -8,7 +8,7 @@ public sealed class WhenGetBinaryOperatorsIsCalled
     public void GivenNullEncapsulatedThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.GetBinaryOperators(null!, GuardInputs.Compilation, GuardInputs.Symbol);
+        Action act = () => INamedTypeSymbolExtensions.GetBinaryOperators(default!, GuardInputs.Compilation, GuardInputs.Symbol);
 
         // Act & Assert
         GuardAssertions.Null(act, "encapsulated", GetBinaryOperatorsEncapsulatedRequired);
@@ -18,7 +18,7 @@ public sealed class WhenGetBinaryOperatorsIsCalled
     public void GivenNullCompilationThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.GetBinaryOperators(GuardInputs.Symbol, null!, GuardInputs.Symbol);
+        Action act = () => INamedTypeSymbolExtensions.GetBinaryOperators(GuardInputs.Symbol, default!, GuardInputs.Symbol);
 
         // Act & Assert
         GuardAssertions.Null(act, "compilation", GetBinaryOperatorsCompilationRequired);
@@ -28,7 +28,7 @@ public sealed class WhenGetBinaryOperatorsIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.GetBinaryOperators(GuardInputs.Symbol, GuardInputs.Compilation, null!);
+        Action act = () => INamedTypeSymbolExtensions.GetBinaryOperators(GuardInputs.Symbol, GuardInputs.Compilation, default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", GetBinaryOperatorsSubjectRequired);

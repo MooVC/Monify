@@ -8,7 +8,7 @@ public sealed class WhenIsSupportedIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.IsSupported(null!, new());
+        Action act = () => INamedTypeSymbolExtensions.IsSupported(default!, new());
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", IsSupportedSubjectRequired);
@@ -18,7 +18,7 @@ public sealed class WhenIsSupportedIsCalled
     public void GivenNullNestingThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.IsSupported(GuardInputs.Symbol, null!);
+        Action act = () => INamedTypeSymbolExtensions.IsSupported(GuardInputs.Symbol, default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "nesting", IsSupportedNestingRequired);

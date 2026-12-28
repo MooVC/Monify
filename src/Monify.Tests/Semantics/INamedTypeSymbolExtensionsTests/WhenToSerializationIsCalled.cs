@@ -8,7 +8,7 @@ public sealed class WhenToSerializationIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.ToSerialization(null!, GuardInputs.Compilation);
+        Action act = () => INamedTypeSymbolExtensions.ToSerialization(default!, GuardInputs.Compilation);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", ToSerializationSubjectRequired);
@@ -18,7 +18,7 @@ public sealed class WhenToSerializationIsCalled
     public void GivenNullCompilationThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.ToSerialization(GuardInputs.Symbol, null!);
+        Action act = () => INamedTypeSymbolExtensions.ToSerialization(GuardInputs.Symbol, default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "compilation", ToSerializationCompilationRequired);

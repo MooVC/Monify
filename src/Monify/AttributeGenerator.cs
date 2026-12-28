@@ -51,6 +51,23 @@ namespace Monify
             });
         }
 
+        private static Class AddGenericProperties(Class declaration)
+        {
+            foreach (string propertyName in new[] { "DebuggerDisplay", "Passthrough", "TypeConverter" })
+            {
+                declaration = declaration
+                    .WithProperties(property => property
+                        .Named(propertyName)
+                        .OfType(typeof(bool))
+                        .WithBehaviours(accessors => accessors
+                            .WithSet(setter => setter
+                                .WithMode(Property.Methods.Setter.Modes.Set)))
+                        .WithDefault(propertyName == "TypeConverter" ? "false;" : "true;"));
+            }
+
+            return declaration;
+        }
+
         private static Class AddProperty(Class declaration, string name, string field, Symbol type, Snippet initialValue)
         {
             return declaration
@@ -95,17 +112,7 @@ namespace Monify
 
             if (isGeneric)
             {
-                foreach (string propertyName in new[] { "DebuggerDisplay", "Passthrough", "TypeConverter" })
-                {
-                    declaration = declaration
-                        .WithProperties(property => property
-                            .Named(propertyName)
-                            .OfType(typeof(bool))
-                            .WithBehaviours(accessors => accessors
-                                .WithSet(setter => setter
-                                    .WithMode(Property.Methods.Setter.Modes.Set)))
-                            .WithDefault(propertyName == "TypeConverter" ? "false;" : "true;"));
-                }
+                declaration = AddGenericProperties(declaration);
             }
             else
             {

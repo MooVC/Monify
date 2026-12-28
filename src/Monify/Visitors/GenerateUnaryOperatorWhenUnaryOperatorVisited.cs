@@ -59,7 +59,9 @@ namespace Monify.Visitors
 
             return Unary.Undefined
                 .WithOperator(unary.Symbol)
-                .WithOperand(parameter => parameter.Named("Subject").OfType(TypeReferences.FromRoslyn(self)))
+                .WithOperand(parameter => parameter
+                    .Named("Subject")
+                    .OfType(TypeReferences.FromRoslyn(self)))
                 .WithResult(TypeReferences.FromRoslyn(returnType))
                 .WithBody(Snippet.From(Configuration.Options, body))
                 .ToSnippet(Configuration.Options);

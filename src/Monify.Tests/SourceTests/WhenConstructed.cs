@@ -9,7 +9,7 @@ public sealed class WhenConstructed
     public void GivenNullCodeThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => _ = new Source(null!, "Sample");
+        Action act = () => _ = new Source(default!, "Sample");
 
         // Act & Assert
         GuardAssertions.Null(act, "code", SourceCodeRequired);

@@ -10,7 +10,7 @@ public sealed class WhenGetPassthroughMethodsIsCalled
     {
         // Arrange
         Action act = () => INamedTypeSymbolExtensions.GetPassthroughMethods(
-            null!,
+            default!,
             GuardInputs.Compilation,
             [],
             [],
@@ -27,7 +27,7 @@ public sealed class WhenGetPassthroughMethodsIsCalled
         // Arrange
         Action act = () => INamedTypeSymbolExtensions.GetPassthroughMethods(
             GuardInputs.Symbol,
-            null!,
+            default!,
             [],
             [],
             LanguageVersion.Default,
@@ -79,7 +79,7 @@ public sealed class WhenGetPassthroughMethodsIsCalled
             [],
             [],
             LanguageVersion.Default,
-            null!);
+            default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", GetPassthroughMethodsSubjectRequired);

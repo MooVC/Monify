@@ -12,7 +12,7 @@ public sealed class WhenHasConstructorForIsCalled
     public void GivenNullValueThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => ITypeSymbolExtensions.HasConstructorFor(null!, []);
+        Action act = () => ITypeSymbolExtensions.HasConstructorFor(default!, []);
 
         // Act & Assert
         GuardAssertions.Null(act, "value", HasConstructorForValueRequired);
@@ -22,7 +22,7 @@ public sealed class WhenHasConstructorForIsCalled
     public void GivenNullConstructorsThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => ITypeSymbolExtensions.HasConstructorFor(GuardInputs.Symbol, null!);
+        Action act = () => ITypeSymbolExtensions.HasConstructorFor(GuardInputs.Symbol, default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "constructors", HasConstructorForConstructorsRequired);

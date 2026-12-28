@@ -8,7 +8,7 @@ public sealed class WhenGetConversionsIsCalled
     public void GivenNullEncapsulatedThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.GetConversions(null!, GuardInputs.Model, GuardInputs.Symbol);
+        Action act = () => INamedTypeSymbolExtensions.GetConversions(default!, GuardInputs.Model, GuardInputs.Symbol);
 
         // Act & Assert
         GuardAssertions.Null(act, "encapsulated", GetConversionsEncapsulatedRequired);
@@ -18,7 +18,7 @@ public sealed class WhenGetConversionsIsCalled
     public void GivenNullModelThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.GetConversions(GuardInputs.Symbol, null!, GuardInputs.Symbol);
+        Action act = () => INamedTypeSymbolExtensions.GetConversions(GuardInputs.Symbol, default!, GuardInputs.Symbol);
 
         // Act & Assert
         GuardAssertions.Null(act, "model", GetConversionsModelRequired);
@@ -28,7 +28,7 @@ public sealed class WhenGetConversionsIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.GetConversions(GuardInputs.Symbol, GuardInputs.Model, null!);
+        Action act = () => INamedTypeSymbolExtensions.GetConversions(GuardInputs.Symbol, GuardInputs.Model, default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", GetConversionsSubjectRequired);

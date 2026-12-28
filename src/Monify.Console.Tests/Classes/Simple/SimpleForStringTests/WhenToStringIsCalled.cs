@@ -9,7 +9,7 @@ public sealed class WhenToStringIsCalled
     public void GivenNullThenEmptyStringIsReturned()
     {
         // Arrange
-        SimpleForString subject = new(null!);
+        SimpleForString subject = new(default!);
 
         // Act
         string result = subject.ToString();

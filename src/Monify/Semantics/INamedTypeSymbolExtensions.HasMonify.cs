@@ -125,7 +125,8 @@ namespace Monify.Semantics
                 passthrough = GetBoolean(data, PassthroughArgumentName, model);
                 typeConverter = GetBoolean(data, TypeConverterArgumentName, model, defaultValue: false);
 
-                return GetEncapsulatedValueType(data.AttributeClass, data, model, out value);
+                return TryGetEncapsulatedValue(data, out value)
+                    || GetTypeFromArgumentSyntax(data, model, ref value);
             }
 
             debuggerDisplay = true;
@@ -134,37 +135,6 @@ namespace Monify.Semantics
             value = subject;
 
             return false;
-        }
-
-        private static bool GetEncapsulatedValueType(INamedTypeSymbol attribute, AttributeData data, SemanticModel model, out ITypeSymbol value)
-        {
-            if (attribute.IsGenericType && attribute.TypeArguments.Length == ExpectedGenericArgumentCountForMonifyAttribute)
-            {
-                value = attribute.TypeArguments.ElementAt(OffsetForEncapsulatedTypeOnMonifyAttribute);
-
-                return true;
-            }
-
-            return GetTypeFromArgument(attribute, data, model, out value);
-        }
-
-        private static bool GetTypeFromArgument(INamedTypeSymbol attribute, AttributeData data, SemanticModel model, out ITypeSymbol value)
-        {
-            foreach (KeyValuePair<string, TypedConstant> argument in data.NamedArguments)
-            {
-                if (argument.Key == EncapsulatedValueTypeArgumentName
-                 && argument.Value.Kind == TypedConstantKind.Type
-                 && argument.Value.Value is ITypeSymbol symbol)
-                {
-                    value = symbol;
-
-                    return true;
-                }
-            }
-
-            value = attribute;
-
-            return GetTypeFromArgumentSyntax(data, model, ref value);
         }
 
         private static bool GetTypeFromArgumentSyntax(AttributeData attribute, SemanticModel model, ref ITypeSymbol value)
@@ -203,14 +173,20 @@ namespace Monify.Semantics
         {
             foreach (KeyValuePair<string, TypedConstant> argument in attribute.NamedArguments)
             {
-                if (argument.Key == name
-                 && argument.Value.Kind == TypedConstantKind.Primitive
-                 && argument.Value.Value is bool value)
+                bool isNamedPrimitive = argument.Key == name
+                    && argument.Value.Kind == TypedConstantKind.Primitive;
+
+                if (isNamedPrimitive && argument.Value.Value is bool value)
                 {
                     return value;
                 }
             }
 
+            return GetBooleanFromSyntax(attribute, name, model, defaultValue);
+        }
+
+        private static bool GetBooleanFromSyntax(AttributeData attribute, string name, SemanticModel model, bool defaultValue)
+        {
             var syntax = attribute.ApplicationSyntaxReference?.GetSyntax() as AttributeSyntax;
 
             AttributeArgumentSyntax expression = syntax?.ArgumentList?.Arguments

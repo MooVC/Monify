@@ -18,7 +18,9 @@ public sealed class WhenIsStatelessIsCalled
         // Arrange
         SyntaxTree tree = CSharpSyntaxTree.ParseText($"class Wrapper {{ {members} }}");
         Compilation compilation = GuardInputs.Compilation.AddSyntaxTrees(tree);
-        INamedTypeSymbol wrapper = compilation.GetTypeByMetadataName("Wrapper").ShouldNotBeNull();
+        INamedTypeSymbol wrapper = compilation
+            .GetTypeByMetadataName("Wrapper")
+            .ShouldNotBeNull();
         INamedTypeSymbol value = compilation.GetSpecialType(SpecialType.System_Int32);
 
         // Act
@@ -33,7 +35,7 @@ public sealed class WhenIsStatelessIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.IsStateless(null!, GuardInputs.Symbol, out _);
+        Action act = () => INamedTypeSymbolExtensions.IsStateless(default!, GuardInputs.Symbol, out _);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", IsStatelessSubjectRequired);
@@ -43,7 +45,7 @@ public sealed class WhenIsStatelessIsCalled
     public void GivenNullValueThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.IsStateless(GuardInputs.Symbol, null!, out _);
+        Action act = () => INamedTypeSymbolExtensions.IsStateless(GuardInputs.Symbol, default!, out _);
 
         // Act & Assert
         GuardAssertions.Null(act, "value", IsStatelessValueRequired);

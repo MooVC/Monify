@@ -8,7 +8,7 @@ public sealed class WhenCreateIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => EqualityOperatorSyntax.Create(null!, "Sample", "int");
+        Action act = () => EqualityOperatorSyntax.Create(default!, "Sample", "int");
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", CreateSubjectRequired);

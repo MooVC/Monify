@@ -8,7 +8,7 @@ public sealed class WhenCanOverrideToStringIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.CanOverrideToString(null!);
+        Action act = () => INamedTypeSymbolExtensions.CanOverrideToString(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", CanOverrideToStringSubjectRequired);

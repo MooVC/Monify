@@ -8,7 +8,7 @@ public sealed class WhenInitializeIsCalled
     public void GivenNullContextThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => new AttributeAnalyzer().Initialize(null!);
+        Action act = () => new AttributeAnalyzer().Initialize(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "context", InitializeContextRequired);

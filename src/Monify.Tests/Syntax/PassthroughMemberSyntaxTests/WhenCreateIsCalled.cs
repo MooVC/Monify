@@ -9,7 +9,7 @@ public sealed class WhenCreateIsCalled
     public void GivenNullSubjectWhenRenderingPassthroughMethodThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => PassthroughMemberSyntax.Create(null!, new PassthroughMethod());
+        Action act = () => PassthroughMemberSyntax.Create(default!, new PassthroughMethod());
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", CreateSubjectRequired);
@@ -19,7 +19,7 @@ public sealed class WhenCreateIsCalled
     public void GivenNullMethodWhenRenderingPassthroughMethodThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => PassthroughMemberSyntax.Create(TestSubject.Create(), (PassthroughMethod)null!);
+        Action act = () => PassthroughMemberSyntax.Create(TestSubject.Create(), default(PassthroughMethod)!);
 
         // Act & Assert
         GuardAssertions.Null(act, "method", CreateMethodRequired);
@@ -29,7 +29,7 @@ public sealed class WhenCreateIsCalled
     public void GivenNullSubjectWhenRenderingPassthroughPropertyThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => PassthroughMemberSyntax.Create(null!, new PassthroughProperty());
+        Action act = () => PassthroughMemberSyntax.Create(default!, new PassthroughProperty());
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", CreateSubjectRequired);
@@ -39,7 +39,7 @@ public sealed class WhenCreateIsCalled
     public void GivenNullPropertyWhenRenderingPassthroughPropertyThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => PassthroughMemberSyntax.Create(TestSubject.Create(), (PassthroughProperty)null!);
+        Action act = () => PassthroughMemberSyntax.Create(TestSubject.Create(), default(PassthroughProperty)!);
 
         // Act & Assert
         GuardAssertions.Null(act, "property", CreatePropertyRequired);

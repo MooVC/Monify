@@ -8,7 +8,7 @@ public sealed class WhenObserveIsCalled
     public void GivenNullInstanceThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => new GenerateTypeConverterWhenTypeConversionVisited().Observe(null!);
+        Action act = () => new GenerateTypeConverterWhenTypeConversionVisited().Observe(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "instance", ObserveInstanceRequired);

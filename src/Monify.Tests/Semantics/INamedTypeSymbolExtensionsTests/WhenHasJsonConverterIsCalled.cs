@@ -42,7 +42,7 @@ public sealed class WhenHasJsonConverterIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.HasJsonConverter(null!);
+        Action act = () => INamedTypeSymbolExtensions.HasJsonConverter(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", HasJsonConverterSubjectRequired);
@@ -56,7 +56,9 @@ public sealed class WhenHasJsonConverterIsCalled
     {
         // Arrange
         CSharpCompilation compilation = JsonCompilation.Create(Declarations);
-        INamedTypeSymbol subject = compilation.GetTypeByMetadataName(typeName).ShouldNotBeNull();
+        INamedTypeSymbol subject = compilation
+            .GetTypeByMetadataName(typeName)
+            .ShouldNotBeNull();
 
         // Act
         bool result = subject.HasJsonConverter();
@@ -72,7 +74,9 @@ public sealed class WhenHasJsonConverterIsCalled
     {
         // Arrange
         CSharpCompilation compilation = JsonCompilation.Create(Declarations);
-        INamedTypeSymbol subject = compilation.GetTypeByMetadataName(typeName).ShouldNotBeNull();
+        INamedTypeSymbol subject = compilation
+            .GetTypeByMetadataName(typeName)
+            .ShouldNotBeNull();
 
         // Act
         bool result = subject.HasJsonConverter();

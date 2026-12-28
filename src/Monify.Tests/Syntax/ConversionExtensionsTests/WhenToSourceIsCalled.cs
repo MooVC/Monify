@@ -9,7 +9,7 @@ public sealed class WhenToSourceIsCalled
     public void GivenNullConversionThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => ConversionExtensions.ToSource(null!, TestSubject.Create(), "Sample");
+        Action act = () => ConversionExtensions.ToSource(default!, TestSubject.Create(), "Sample");
 
         // Act & Assert
         GuardAssertions.Null(act, "conversion", ToSourceConversionRequired);
@@ -19,7 +19,7 @@ public sealed class WhenToSourceIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => ConversionExtensions.ToSource(Conversion.Undefined, null!, "Sample");
+        Action act = () => ConversionExtensions.ToSource(Conversion.Undefined, default!, "Sample");
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", ToSourceSubjectRequired);

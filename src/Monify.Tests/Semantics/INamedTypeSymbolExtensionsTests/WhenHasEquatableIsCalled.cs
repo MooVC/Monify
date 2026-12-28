@@ -8,7 +8,7 @@ public sealed class WhenHasEquatableIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.HasEquatable(null!);
+        Action act = () => INamedTypeSymbolExtensions.HasEquatable(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", HasEquatableSubjectRequired);

@@ -33,7 +33,8 @@ public sealed partial class WhenExecuted
         string source = result.Results
             .SelectMany(generator => generator.GeneratedSources)
             .Single(source => source.HintName.Contains(".Methods.Set.", StringComparison.Ordinal))
-            .SourceText.ToString();
+            .SourceText
+            .ToString();
 
         // Assert
         source.ShouldContain(Expected.NormalizeLineEndings());

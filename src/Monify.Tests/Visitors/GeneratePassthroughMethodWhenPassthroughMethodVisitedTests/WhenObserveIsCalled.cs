@@ -11,7 +11,7 @@ public sealed class WhenObserveIsCalled
     public void GivenNullInstanceThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => new GeneratePassthroughMethodWhenPassthroughMethodVisited().Observe(null!);
+        Action act = () => new GeneratePassthroughMethodWhenPassthroughMethodVisited().Observe(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
@@ -55,8 +55,12 @@ public sealed class WhenObserveIsCalled
         var visitor = new GeneratePassthroughMethodWhenPassthroughMethodVisited();
 
         // Act
-        Source format = visitor.Observe(MethodAt(subject)).Single();
-        Source reset = visitor.Observe(MethodAt(subject, index: 1)).Single();
+        Source format = visitor
+            .Observe(MethodAt(subject))
+            .Single();
+        Source reset = visitor
+            .Observe(MethodAt(subject, index: 1))
+            .Single();
 
         // Assert
         format.Hint.ShouldBe("Methods.Format.int");
@@ -99,7 +103,9 @@ public sealed class WhenObserveIsCalled
         var visitor = new GeneratePassthroughMethodWhenPassthroughMethodVisited();
 
         // Act
-        Source source = visitor.Observe(MethodAt(subject)).Single();
+        Source source = visitor
+            .Observe(MethodAt(subject))
+            .Single();
 
         // Assert
         source.Code.ShouldContain("if (value is Sample)");

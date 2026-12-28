@@ -8,7 +8,7 @@ public sealed class WhenHasBinaryOperatorIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.HasBinaryOperator(null!, "op_Addition", GuardInputs.Symbol, GuardInputs.Symbol);
+        Action act = () => INamedTypeSymbolExtensions.HasBinaryOperator(default!, "op_Addition", GuardInputs.Symbol, GuardInputs.Symbol);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", HasBinaryOperatorSubjectRequired);
@@ -28,7 +28,7 @@ public sealed class WhenHasBinaryOperatorIsCalled
     public void GivenNullLeftThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.HasBinaryOperator(GuardInputs.Symbol, "op_Addition", null!, GuardInputs.Symbol);
+        Action act = () => INamedTypeSymbolExtensions.HasBinaryOperator(GuardInputs.Symbol, "op_Addition", default!, GuardInputs.Symbol);
 
         // Act & Assert
         GuardAssertions.Null(act, "left", HasBinaryOperatorLeftRequired);
@@ -38,7 +38,7 @@ public sealed class WhenHasBinaryOperatorIsCalled
     public void GivenNullRightThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.HasBinaryOperator(GuardInputs.Symbol, "op_Addition", GuardInputs.Symbol, null!);
+        Action act = () => INamedTypeSymbolExtensions.HasBinaryOperator(GuardInputs.Symbol, "op_Addition", GuardInputs.Symbol, default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "right", HasBinaryOperatorRightRequired);

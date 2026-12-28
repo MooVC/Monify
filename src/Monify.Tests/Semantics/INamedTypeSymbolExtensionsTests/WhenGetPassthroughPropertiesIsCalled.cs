@@ -9,7 +9,7 @@ public sealed class WhenGetPassthroughPropertiesIsCalled
     public void GivenNullEncapsulatedThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.GetPassthroughProperties(null!, [], LanguageVersion.Default, GuardInputs.Symbol);
+        Action act = () => INamedTypeSymbolExtensions.GetPassthroughProperties(default!, [], LanguageVersion.Default, GuardInputs.Symbol);
 
         // Act & Assert
         GuardAssertions.Null(
@@ -39,7 +39,7 @@ public sealed class WhenGetPassthroughPropertiesIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.GetPassthroughProperties(GuardInputs.Symbol, [], LanguageVersion.Default, null!);
+        Action act = () => INamedTypeSymbolExtensions.GetPassthroughProperties(GuardInputs.Symbol, [], LanguageVersion.Default, default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", GetPassthroughPropertiesSubjectRequired);

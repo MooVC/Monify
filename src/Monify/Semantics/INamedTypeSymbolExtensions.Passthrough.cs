@@ -177,14 +177,18 @@ namespace Monify.Semantics
 
         private static bool HasSourceCompatibleTypeParameterConstraints(this ITypeParameterSymbol parameter, LanguageVersion languageVersion)
         {
-            if (parameter.HasNotNullConstraint
-             && !SupportsLanguageVersion(languageVersion, MinimumLanguageVersionForNotNullConstraints))
+            bool unsupportedNotNullConstraint = parameter.HasNotNullConstraint
+                && !SupportsLanguageVersion(languageVersion, MinimumLanguageVersionForNotNullConstraints);
+
+            if (unsupportedNotNullConstraint)
             {
                 return false;
             }
 
-            if (parameter.HasUnmanagedTypeConstraint
-             && !SupportsLanguageVersion(languageVersion, MinimumLanguageVersionForUnmanagedConstraints))
+            bool unsupportedUnmanagedConstraint = parameter.HasUnmanagedTypeConstraint
+                && !SupportsLanguageVersion(languageVersion, MinimumLanguageVersionForUnmanagedConstraints);
+
+            if (unsupportedUnmanagedConstraint)
             {
                 return false;
             }

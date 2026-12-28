@@ -8,7 +8,7 @@ public sealed class WhenCreateIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => EquatableMemberSyntax.Create(null!, "int", "Sample", false, false, () => "true");
+        Action act = () => EquatableMemberSyntax.Create(default!, "int", "Sample", false, false, () => "true");
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", CreateSubjectRequired);
@@ -38,7 +38,7 @@ public sealed class WhenCreateIsCalled
     public void GivenNullImplementationThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => EquatableMemberSyntax.Create(TestSubject.Create(), "int", "Sample", false, false, null!);
+        Action act = () => EquatableMemberSyntax.Create(TestSubject.Create(), "int", "Sample", false, false, default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "implementation", CreateImplementationRequired);

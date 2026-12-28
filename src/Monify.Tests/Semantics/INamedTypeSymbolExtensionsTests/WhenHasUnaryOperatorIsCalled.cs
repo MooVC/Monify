@@ -8,7 +8,7 @@ public sealed class WhenHasUnaryOperatorIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.HasUnaryOperator(null!, "op_UnaryNegation", GuardInputs.Symbol);
+        Action act = () => INamedTypeSymbolExtensions.HasUnaryOperator(default!, "op_UnaryNegation", GuardInputs.Symbol);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", HasUnaryOperatorSubjectRequired);
@@ -28,7 +28,7 @@ public sealed class WhenHasUnaryOperatorIsCalled
     public void GivenNullReturnTypeThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.HasUnaryOperator(GuardInputs.Symbol, "op_UnaryNegation", null!);
+        Action act = () => INamedTypeSymbolExtensions.HasUnaryOperator(GuardInputs.Symbol, "op_UnaryNegation", default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "returnType", HasUnaryOperatorReturnTypeRequired);

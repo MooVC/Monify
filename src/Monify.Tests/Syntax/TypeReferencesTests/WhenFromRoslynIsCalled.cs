@@ -13,7 +13,9 @@ public sealed class WhenFromRoslynIsCalled
     public void GivenAnAttributeSuffixThenTheOriginalTypeSpellingIsPreserved(string spelling)
     {
         // Arrange & Act
-        string actual = TypeReferences.FromRoslyn(spelling).ToSnippet(Configuration.Options);
+        string actual = TypeReferences
+            .FromRoslyn(spelling)
+            .ToSnippet(Configuration.Options);
 
         // Assert
         actual.ShouldBe(spelling);

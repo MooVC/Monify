@@ -8,7 +8,7 @@ public sealed class WhenGetConstructorsIsCalled
     public void GivenNullSubjectThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => INamedTypeSymbolExtensions.GetConstructors(null!);
+        Action act = () => INamedTypeSymbolExtensions.GetConstructors(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "subject", GetConstructorsSubjectRequired);

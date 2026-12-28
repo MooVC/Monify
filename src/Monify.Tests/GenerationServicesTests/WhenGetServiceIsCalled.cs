@@ -8,7 +8,7 @@ public sealed class WhenGetServiceIsCalled
     public void GivenNullServiceTypeThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => new GenerationServices().GetService(null!);
+        Action act = () => new GenerationServices().GetService(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "serviceType", GetServiceServiceTypeRequired);

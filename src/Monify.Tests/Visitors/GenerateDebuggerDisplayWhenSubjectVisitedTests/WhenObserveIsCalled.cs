@@ -9,7 +9,7 @@ public sealed class WhenObserveIsCalled
     public void GivenNullInstanceThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => new GenerateDebuggerDisplayWhenSubjectVisited().Observe(null!);
+        Action act = () => new GenerateDebuggerDisplayWhenSubjectVisited().Observe(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
@@ -23,7 +23,9 @@ public sealed class WhenObserveIsCalled
         var visitor = new GenerateDebuggerDisplayWhenSubjectVisited();
 
         // Act
-        Source source = visitor.Observe(new Subject.Graph(subject)).Single();
+        Source source = visitor
+            .Observe(new Subject.Graph(subject))
+            .Single();
 
         // Assert
         source.Hint.ShouldBe("DebuggerDisplay");

@@ -9,7 +9,7 @@ public sealed class WhenObserveIsCalled
     public void GivenNullInstanceThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => new GenerateValueFieldWhenEncapsulatedVisited().Observe(null!);
+        Action act = () => new GenerateValueFieldWhenEncapsulatedVisited().Observe(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
@@ -38,7 +38,9 @@ public sealed class WhenObserveIsCalled
         var visitor = new GenerateValueFieldWhenEncapsulatedVisited();
 
         // Act
-        Source source = visitor.Observe(TestSubject.EncapsulatedAt(subject)).Single();
+        Source source = visitor
+            .Observe(TestSubject.EncapsulatedAt(subject))
+            .Single();
 
         // Assert
         source.Hint.ShouldBe(GenerateValueFieldWhenEncapsulatedVisited.Name);

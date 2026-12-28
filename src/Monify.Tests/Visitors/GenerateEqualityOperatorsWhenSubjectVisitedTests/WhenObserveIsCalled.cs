@@ -9,7 +9,7 @@ public sealed class WhenObserveIsCalled
     public void GivenNullInstanceThenArgumentIsRejected()
     {
         // Arrange
-        Action act = () => new GenerateEqualityOperatorsWhenSubjectVisited().Observe(null!);
+        Action act = () => new GenerateEqualityOperatorsWhenSubjectVisited().Observe(default!);
 
         // Act & Assert
         GuardAssertions.Null(act, "instance", ObserveInstanceRequired);
@@ -38,7 +38,9 @@ public sealed class WhenObserveIsCalled
         var visitor = new GenerateEqualityOperatorsWhenSubjectVisited();
 
         // Act
-        Source source = visitor.Observe(new Subject.Graph(subject)).Single();
+        Source source = visitor
+            .Observe(new Subject.Graph(subject))
+            .Single();
 
         // Assert
         source.Hint.ShouldBe("Equality.Self");

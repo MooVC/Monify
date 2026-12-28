@@ -38,7 +38,9 @@ namespace Monify.Visitors
                 yield break;
             }
 
-            Field field = Field.Undefined.Named(Name).OfType(TypeReferences.FromRoslyn(instance._Value.Type));
+            Field field = Field.Undefined
+                .Named(Name)
+                .OfType(TypeReferences.FromRoslyn(instance._Value.Type));
 
             yield return subject.ToSource(Name, field.ToSnippet(Configuration.Options));
         }

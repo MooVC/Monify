@@ -45,30 +45,16 @@ namespace Monify.Semantics
 
             AddBuiltInUnaryOperators(unaryOperators, compilation, encapsulated, subject);
 
-            foreach (IMethodSymbol method in encapsulated.GetMembers().OfType<IMethodSymbol>())
+            IEnumerable<IMethodSymbol> declaredMethods = encapsulated
+                .GetMembers()
+                .OfType<IMethodSymbol>();
+
+            foreach (IMethodSymbol method in declaredMethods)
             {
-                if (!method.IsUnaryOperatorCandidate(encapsulated, out string symbol))
+                if (method.IsUnaryOperatorCandidate(encapsulated, out string symbol))
                 {
-                    continue;
+                    AddUnaryOperator(unaryOperators, encapsulated, subject, method.Name, symbol, method.ReturnType);
                 }
-
-                bool isReturnSubject = method.ReturnType.Equals(encapsulated, SymbolEqualityComparer.IncludeNullability);
-
-                ITypeSymbol returnType = isReturnSubject
-                    ? subject
-                    : method.ReturnType;
-
-                if (subject.HasUnaryOperator(method.Name, returnType)
-                 || ContainsUnaryOperator(unaryOperators, method.Name, returnType))
-                {
-                    continue;
-                }
-
-                unaryOperators.Add(new UnaryOperator()
-                    .IsReturnSubject(isReturnSubject)
-                    .WithOperator(method.Name)
-                    .WithReturn(returnType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat))
-                    .WithSymbol(symbol));
             }
 
             return unaryOperators
@@ -77,7 +63,7 @@ namespace Monify.Semantics
                 .ToImmutableArray();
         }
 
-        private static void AddBuiltInUnaryOperator(
+        private static void AddUnaryOperator(
             ImmutableArray<UnaryOperator>.Builder unaryOperators,
             INamedTypeSymbol subject,
             string operatorName,
@@ -85,8 +71,10 @@ namespace Monify.Semantics
             ITypeSymbol returnType,
             bool isReturnSubject)
         {
-            if (subject.HasUnaryOperator(operatorName, returnType)
-             || ContainsUnaryOperator(unaryOperators, operatorName, returnType))
+            bool alreadyDefined = subject.HasUnaryOperator(operatorName, returnType)
+                || ContainsUnaryOperator(unaryOperators, operatorName, returnType);
+
+            if (alreadyDefined)
             {
                 return;
             }
@@ -98,7 +86,7 @@ namespace Monify.Semantics
                 .WithSymbol(symbol));
         }
 
-        private static void AddBuiltInUnaryOperator(
+        private static void AddUnaryOperator(
             ImmutableArray<UnaryOperator>.Builder unaryOperators,
             INamedTypeSymbol encapsulated,
             INamedTypeSymbol subject,
@@ -108,7 +96,7 @@ namespace Monify.Semantics
         {
             bool isReturnSubject = returnType.Equals(encapsulated, SymbolEqualityComparer.IncludeNullability);
 
-            AddBuiltInUnaryOperator(
+            AddUnaryOperator(
                 unaryOperators,
                 subject,
                 operatorName,
@@ -125,9 +113,9 @@ namespace Monify.Semantics
         {
             INamedTypeSymbol boolean = compilation.GetSpecialType(SpecialType.System_Boolean);
 
-            AddBuiltInUnaryOperator(unaryOperators, encapsulated, subject, "op_LogicalNot", "!", encapsulated);
-            AddBuiltInUnaryOperator(unaryOperators, subject, "op_False", "false", boolean, isReturnSubject: false);
-            AddBuiltInUnaryOperator(unaryOperators, subject, "op_True", "true", boolean, isReturnSubject: false);
+            AddUnaryOperator(unaryOperators, encapsulated, subject, "op_LogicalNot", "!", encapsulated);
+            AddUnaryOperator(unaryOperators, subject, "op_False", "false", boolean, isReturnSubject: false);
+            AddUnaryOperator(unaryOperators, subject, "op_True", "true", boolean, isReturnSubject: false);
         }
 
         private static void AddBuiltInUnaryOperators(
@@ -158,18 +146,18 @@ namespace Monify.Semantics
             SpecialType promotedType = encapsulated.SpecialType.GetBuiltInPromotedSpecialType();
             INamedTypeSymbol resultType = compilation.GetSpecialType(promotedType);
 
-            AddBuiltInUnaryOperator(unaryOperators, encapsulated, subject, "op_Decrement", "--", encapsulated);
-            AddBuiltInUnaryOperator(unaryOperators, encapsulated, subject, "op_Increment", "++", encapsulated);
-            AddBuiltInUnaryOperator(unaryOperators, encapsulated, subject, "op_UnaryPlus", "+", resultType);
+            AddUnaryOperator(unaryOperators, encapsulated, subject, "op_Decrement", "--", encapsulated);
+            AddUnaryOperator(unaryOperators, encapsulated, subject, "op_Increment", "++", encapsulated);
+            AddUnaryOperator(unaryOperators, encapsulated, subject, "op_UnaryPlus", "+", resultType);
 
             if (encapsulated.SpecialType.IsUnaryNegationSupported())
             {
-                AddBuiltInUnaryOperator(unaryOperators, encapsulated, subject, "op_UnaryNegation", "-", resultType);
+                AddUnaryOperator(unaryOperators, encapsulated, subject, "op_UnaryNegation", "-", resultType);
             }
 
             if (encapsulated.SpecialType.IsBuiltInIntegral())
             {
-                AddBuiltInUnaryOperator(unaryOperators, encapsulated, subject, "op_OnesComplement", "~", resultType);
+                AddUnaryOperator(unaryOperators, encapsulated, subject, "op_OnesComplement", "~", resultType);
             }
         }
 
